@@ -471,6 +471,24 @@ body{font-synthesis:none}
 .ordercopy .ic{color:inherit;width:1.2em;height:1.2em}
 .ordercopy small{color:#d3be94}
 .orderbuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.35}to{transform:none;opacity:1}}
+.sheetBackdrop{position:fixed;inset:0;z-index:40;background:linear-gradient(#0208122e 0 40%,#020812a6);border:0;padding:0;cursor:pointer}
+.sheetBackdrop:active{transform:none}
+.sheetHead .tiger{width:52px;height:52px;flex:none}
+.unitSheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(640px,100%);z-index:41;max-height:58dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--shine,#ffd76a) 15%,#132335),#081421 74%);border-top:2px solid color-mix(in srgb,var(--shine,#ffd76a) 65%,#2a3c52);border-radius:16px 16px 0 0;box-shadow:0 -12px 34px #000b;animation:sheetUp .18s ease-out;color:#e8eff6;text-align:left}
+.sheetHead{display:flex;gap:10px;align-items:center;padding:10px 12px 8px;border-bottom:var(--line)}
+.sheetHead .portrait{width:52px;height:52px;flex:none;border:2px solid #d9b678;border-radius:6px}
+.sheetHead h2{font:700 20px var(--serif);color:#ffe1a8;line-height:1.2}
+.sheetMeta{font-size:13px;color:#c8d4df;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.sheetHead .square{margin-left:auto;min-width:44px;min-height:44px;flex:none}
+.sheetScroll{overflow-y:auto;padding:2px 14px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sheetScroll .trait{font-size:14px}
+.sheetStats{display:flex;gap:14px;flex-wrap:wrap;padding:9px 0 3px;font-size:14px}
+.sheetHint{color:#d3be94;font-size:13px;padding:7px 0 2px;line-height:1.45}
+.passiveLocked{opacity:.55}
+.sheetActions{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:var(--line);background:#081421e8}
+.sheetActions button{flex:1;min-height:44px;font-size:15px;padding:8px 4px}
+.sheetActions .tribute{color:#ffb9a2;border-color:#a46952}
 .orderbuttons button{padding:8px 10px;gap:6px;min-height:clamp(44px,6.2vh,58px);font-size:clamp(14px,1.12vw,19px)}
 .orderbuttons .tribute{grid-column:span 2;min-height:42px;color:#ffb9a2;border-color:#a46952;background:linear-gradient(110deg,#44242a,#261924)}
 .command>.square{align-self:start}
@@ -3818,7 +3836,7 @@ function versus(){
 function showHelp(){
  popup('Binh pháp Hổ Phù',bt('gallery','Diễn võ · 104 chiến pháp · 64 độc quyền S/SR','bolt','gold tryPlans')+'<div style="height:8px"></div>'+bt('ultDemo:'+P.lord,'Xem 8 tuyệt kỹ Chủ công','flag','btn tryPlans')+'<div style="height:8px"></div>'+bt('folio:0','Đồ giám · 20 mật kế & 40 trang bị','fan','btn tryPlans')+'<div class="helptext"><h3>Chốt chủ công, gói khởi đầu & thẻ sở hữu</h3><p>Hồ sơ mới chưa có thẻ nào. Chạm chọn một chủ công ở sảnh và xác nhận chốt: chủ công bị khóa, không đổi được nữa, chỉ Chơi lại từ đầu trong Cài đặt mới chọn lại. Khi chốt, bạn được phát gói random 30 thẻ tướng <b>N/R</b> cả 4 phe kèm 2 thẻ trang bị, bộ bài 30 lá trộn phe được xếp sẵn để xuất trận. Gói đầu không có tướng S/SR. Mục Bộ bài chỉ hiện thẻ đã sở hữu; thẻ chưa có sẽ không xuất hiện để lựa chọn.</p><h3>Thắng trận nhận thẻ mới</h3><p>Sau mỗi trận thắng tính thưởng (Chiến dịch hoặc Đấu tự do thường), bạn có 40% nhận thêm 1 thẻ mới chưa sở hữu, thắng Boss chương là 70%. Thẻ nhận random theo trọng số khoảng 70% tướng mọi phe, 20% trang bị, 10% mật kế; loại nào đã đủ sẽ chuyển sang loại còn thiếu. Khi trúng tướng, độ hiếm quay theo trọng số N 45% · R 35% · S 15% · SR 5% trong số tướng chưa sở hữu, nên S/SR là phần thưởng hiếm dần theo hành trình. Diễn võ, thua và nhận thua không quay thưởng.</p><h3>Bộ bài 30 lá · Tướng, Quân trang & Mật kế</h3><p>Quân trang và Mật kế giờ là thẻ bài chính thức nằm chung trong bộ bài 30 lá (tối thiểu 16 Tướng, tối đa 8 Quân trang, tối đa 4 Mật kế). Tất cả được rút lên tay và sử dụng trực tiếp: Quân trang tốn 1 Hổ phù để gắn lên tướng phe ta (mỗi tướng đeo 1 món mỗi loại Vũ khí/Giáp/Ngựa/Ngọc); Mật kế tốn 1 Hổ phù (Tư Mã Ý miễn phí 3 lá đầu) để đặt úp vào ô Mật kế. Số 1–5 góc ô chỉ thứ tự kề nhau; ô viền vàng sáng đang có thưởng địa hình chương.</p><h3>1 · Đánh hạ chủ công</h3><p>Chủ công là thẻ lớn có 17 sinh lực cơ bản ở cấp 1, mỗi cấp chủ công tăng thêm 1 sinh lực (cấp 13 là 29), phản 2 sát thương khi bị đánh. Phải dọn hết tướng trên sân địch trước khi đánh chủ công. Bên đi trước chưa thể đánh chủ công ở lượt đầu.</p>'+
  '<h3>2 · Triệu hồi hoặc úp bài</h3><p>Mỗi bên bắt đầu với một tướng tiên phong và 5 thẻ trên tay. Bên đi sau được thêm 6 giáp cho tiên phong và 1 Hổ phù lượt đầu, trừ ải mở màn. Mỗi lượt gọi tối đa 2 tướng. Số trên góc thẻ trong tay là chi phí. Thẻ giá 4–5 có thể hiến tế một đồng minh để giảm 3 phí.</p><p>Úp bài để giấu danh tính và nhận 1 giáp. Tướng úp chờ đến lượt sau mới hành động. Địch phải nhắm vào quân úp hoặc Hộ vệ trước. Nếu bị đánh thường khi đang úp, tướng lật lên và tăng 1 sát thương phản đòn.</p>'+
- bondGuide()+'<h3>Độ hiếm & độc quyền S/SR</h3><p>Mỗi phe có 8 tướng SR, 8 S, 12 R và 12 N (tổng 32 SR · 32 S · 48 R · 48 N), nhãn độ hiếm hiện trên thẻ và lọc được trong mục Bộ bài. 16 tướng đầu mỗi phe (64 tướng S/SR) có chiến pháp độc quyền riêng và nội tại độc quyền riêng mở ngay từ cấp 1, thay cho chiến pháp/nội tại cấp 1 dùng chung. Tổng cộng 104 chiến pháp và 108 nội tại. Lọc thẻ bằng mục Độc quyền S/SR hoặc xem trong Diễn võ.</p>'+'<h3>Mật kế & thiên phú cao (v3.5.3)</h3><p>Có 20 mật kế chia theo thời điểm kích hoạt: khi địch đánh thường, khi địch dùng chiến pháp (chiêu phá kế không kích hoạt nhóm này), khi địch gọi hoặc úp tướng, cùng các kế cứu mạng/chặn đòn/lật bài cũ. Xem đủ 20 mật kế và 40 trang bị trong Đồ giám. Chủ công lên tối đa cấp 13, nhận tối đa 12 điểm thiên phú; mỗi nhánh học tối đa 6 bậc, học đủ 3 bậc đầu sẽ mở 3 bậc cao của nhánh đó.</p>'+'<h3>3 · Chọn cách ra đòn</h3><p>Chọn tướng phe ta, chọn Đánh hoặc Chiến pháp rồi chọn mục tiêu. Viền xanh báo tướng sẵn sàng. Biểu tượng màu ở góc trái là chiến pháp, số cạnh mũi tên tròn là lượt chờ. Mỗi tướng chỉ có một hành động trong lượt. Đòn thường chịu phản kích kể cả khi đối phương ngã xuống. Chiến pháp không bị phản đòn. Hiệu ứng đánh lan có thể chạm tuyến sau.</p>'+
+ bondGuide()+'<h3>Độ hiếm & độc quyền S/SR</h3><p>Mỗi phe có 8 tướng SR, 8 S, 12 R và 12 N (tổng 32 SR · 32 S · 48 R · 48 N), nhãn độ hiếm hiện trên thẻ và lọc được trong mục Bộ bài. 16 tướng đầu mỗi phe (64 tướng S/SR) có chiến pháp độc quyền riêng và nội tại độc quyền riêng mở ngay từ cấp 1, thay cho chiến pháp/nội tại cấp 1 dùng chung. Tổng cộng 104 chiến pháp và 108 nội tại. Lọc thẻ bằng mục Độc quyền S/SR hoặc xem trong Diễn võ.</p>'+'<h3>Mật kế & thiên phú cao (v3.5.3)</h3><p>Có 20 mật kế chia theo thời điểm kích hoạt: khi địch đánh thường, khi địch dùng chiến pháp (chiêu phá kế không kích hoạt nhóm này), khi địch gọi hoặc úp tướng, cùng các kế cứu mạng/chặn đòn/lật bài cũ. Xem đủ 20 mật kế và 40 trang bị trong Đồ giám. Chủ công lên tối đa cấp 13, nhận tối đa 12 điểm thiên phú; mỗi nhánh học tối đa 6 bậc, học đủ 3 bậc đầu sẽ mở 3 bậc cao của nhánh đó.</p>'+'<h3>3 · Chọn cách ra đòn</h3><p>Chạm vào tướng trên sân hoặc thẻ tướng trên tay để mở tấm thông tin trượt từ đáy: xem độ hiếm, chiến pháp và mọi nội tại (nội tại chưa mở ghi rõ cấp mở), rồi bấm Đánh / Chiến pháp / Đổi ô hoặc Triệu hồi / Úp bài / Hiến tế ngay trong tấm; chạm ngoài tấm hoặc nút Hủy để đóng. Chọn Đánh hoặc Chiến pháp rồi chọn mục tiêu. Viền xanh báo tướng sẵn sàng. Biểu tượng màu ở góc trái là chiến pháp, số cạnh mũi tên tròn là lượt chờ. Mỗi tướng chỉ có một hành động trong lượt. Đòn thường chịu phản kích kể cả khi đối phương ngã xuống. Chiến pháp không bị phản đòn. Hiệu ứng đánh lan có thể chạm tuyến sau.</p>'+
  '<h3>4 · Mật kế & Quân trang trên tay</h3><p>Khi rút trúng Mật kế trên tay, chạm lá để úp vào ô Mật kế (mỗi bên giữ tối đa 1 kế hoạt động trên sân, tự lật khi thỏa điều kiện). Thẻ chưa dùng cuối lượt sẽ tự xáo lại vào bộ bài để bốc 5 lá mới ở lượt kế. Khi địch có kế úp, cân nhắc dùng tướng yếu dò trước.</p>'+
  '<h3>5 · Kết lượt và trưởng thành</h3><p>Cuối mỗi lượt, toàn bộ bài chưa dùng trên tay được bỏ lại vào bộ bài, xáo đều và bốc mới 5 lá ở đầu lượt sau (giữ thêm bài rút trong lượt địch, tối đa 8 lá). Hổ phù làm mới từ 3 đến 7, không tích lũy. Nếu cạn sạch cả bộ bài lẫn tay bài, đầu lượt mất 2, 4, 6… sinh lực xuyên giáp.</p><p>Mỗi trận thường hoặc Chiến dịch 10 Chương cộng kinh nghiệm cho cả bộ. Tướng ra sân nhận thêm. Một binh thư cho 25 EXP. Mốc 10, 20, 30 tự mở thêm nội tại. Chọn Đấu tự do và Diễn võ để thử ngay các mốc.</p></div>','guide',true);
 }
@@ -4914,15 +4932,18 @@ function duel(){
  '<div class="turnline '+(busy()?'waiting':'')+'"><div class="round">'+bt('battleinfo','<b>Vòng '+B.round+'</b><small>'+(busy()?'Lượt địch':'Lượt bạn')+'</small>','','turninfo')+'</div><div class="hint">'+(!busy()&&B.mulligan&&!focus&&!command?bt('mullOpen','Đổi bài','cards','mullBtn'):'')+(focus?bt('cancel','Hủy','close','cancel'):'')+'<span>'+instruction()+'</span></div>'+bt('end',busy()?'Chờ lượt':'Kết lượt','tally','gold endturn',busy())+'</div>'+
  teamRow(p)+'</div><div class="handarea"><div class="handlabel">'+ic('cards')+'<b>Tay bài</b><small>'+p.hand.length+' / 8 lá</small></div><div class="hand" style="--count:'+Math.max(1,p.hand.length)+'">'+(hand||'<small>'+(p.deck.length?'Đã xáo vào bộ bài · Lượt sau bốc 5 lá mới':'Cạn bộ bài')+'</small>')+'</div>'+
  '<div class="handlabel charges"><b>'+ic('tally')+' '+p.mana+' phù</b><small>Còn '+(2-p.summons)+' lần gọi</small></div></div>';
- if(panel)document.querySelector('.handarea').insertAdjacentHTML('beforeend',panel);
+ if(panel&&command&&isUnit(command.id))$('main').insertAdjacentHTML('beforeend',panel);
+ else if(panel)document.querySelector('.handarea').insertAdjacentHTML('beforeend',panel);
+ if(sheet)$('main').insertAdjacentHTML('beforeend',enemySheetHtml());
  if(offset)document.querySelector('.hand').scrollLeft=offset;
 }
 function brief(u){
  const c=card(u);
  return '<div class="brief">'+picture(u.id)+'<div><b>'+ROLE[c.role]+' · Cấp '+u.lv+'</b><p>'+ic('sword')+' '+strength(B,u)+'　'+ic('heart')+' '+u.hp+'/'+u.max+'　'+ic('shield')+' '+u.armor+'</p></div></div>';
 }
-let command=null;
+let command=null,sheet=null;
 function selectOrder(info){
+ sheet=null;
  if(info?.pos!=null&&command?.pos===info.pos&&focus?.kind==='attack'){command=null;focus=null;duel();return;}
  command=info;
  const p=B.p[0],u=info?.pos!=null?p.board[info.pos]:null;
@@ -4930,6 +4951,36 @@ function selectOrder(info){
  else if(info?.pos==null&&isGear(info.id)&&p.mana>=1&&fields(p).some(x=>canAttach(B,gearIdx(info.id),x.pos,0)))focus={kind:'kit',item:gearIdx(info.id),id:info.id};
  else focus=null;
  duel();
+}
+function passiveLines(c,lv){
+ return c.pass.map((k,i)=>{
+  const open=lv>=MILE[i];
+  return '<div class="trait '+(open?'lit':'passiveLocked')+'">'+ic(open?'check':'lock')+words(PASS[k][0]+(k>=44?' · Độc quyền S/SR':k>=24?' · Mới':'')+(open?' · Đã mở':' · Khóa · mở ở cấp '+MILE[i]),PASS[k][1])+'</div>';
+ }).join('');
+}
+function unitSheet(id,side,u,actions,hint){
+ const c=CARDS[id],lv=u?u.lv:B.p[side].levels[id]||1;
+ const cd=Math.max(1,c.cd-Number(lv>=MILE[c.pass.indexOf(23)]));
+ const skillState=u&&u.wait?'Đang hồi chiêu · còn '+u.wait+' lượt':u&&u.only?'Lượt này chỉ đánh thường':'Hồi '+cd+' lượt sau khi dùng';
+ const status=u?[u.hidden?'Đang mai phục':u.ready?'Sẵn sàng hành động':'Đã hành động',u.freeze||u.frozenTurn?'Bị khóa':null,u.burn?'Đang cháy ('+u.burn+')':null,u.guard||has(u,12)?'Hộ vệ':null].filter(Boolean).join(' · '):'Thẻ trên tay';
+ const stats='<span>'+ic('tally')+' Phí '+c.cost+'</span><span>'+ic('sword')+' Công '+(u?strength(B,u):c.atk)+'</span><span>'+ic('heart')+' Máu '+(u?u.hp+'/'+u.max:c.hp)+'</span><span>'+ic('shield')+' Giáp '+(u?u.armor:0)+'</span><span>Cấp '+lv+'</span>';
+ return '<button class="sheetBackdrop" data-do="sheetClose" aria-label="Đóng thông tin tướng"></button>'+
+ '<section class="unitSheet" style="--shine:'+arts[c.act][1]+'" role="dialog" aria-label="Thông tin '+c.name+'">'+
+ '<div class="sheetHead">'+picture(id)+'<div><h2>'+c.name+'</h2><div class="sheetMeta">'+rarityTag(id)+ftag(c.f)+'<span>'+ROLE[c.role]+' · '+(side?'Phe địch':'Phe ta')+'</span></div></div>'+square('sheetClose','close','Đóng')+'</div>'+
+ '<div class="sheetScroll"><div class="sheetStats">'+stats+'</div><div class="sheetHint">'+status+(hint?' · '+hint:'')+'</div>'+
+ '<div class="trait activeSkill">'+ic(arts[c.act][2])+words(c.skill+(c.act>=40?' · Độc quyền S/SR':'')+' · '+skillState,desc(c))+'</div>'+
+ passiveLines(c,lv)+bondInfo(id,!!u,side)+(u?gearInfo(B.p[side].gear,id):'')+'</div>'+
+ '<div class="sheetActions">'+(actions||bt('sheetClose','Đóng','close','btn'))+'</div></section>';
+}
+function enemySheetHtml(){
+ const u=B.p[1].board[sheet.pos];
+ if(!u){sheet=null;return ''}
+ if(u.hidden)return '<button class="sheetBackdrop" data-do="sheetClose" aria-label="Đóng"></button>'+
+  '<section class="unitSheet" role="dialog" aria-label="Quân mai phục"><div class="sheetHead">'+emblem+'<div><h2>Quân mai phục</h2><div class="sheetMeta"><span>Phe địch · Đang úp bài</span></div></div>'+square('sheetClose','close','Đóng')+'</div>'+
+  '<div class="sheetScroll"><div class="sheetStats"><span>'+ic('shield')+' Giáp '+u.armor+'</span>'+(u.hp<u.max?'<span>'+ic('heart')+' Còn '+u.hp+' máu</span>':'')+(u.burn?'<span>Đang cháy ('+u.burn+')</span>':'')+(u.freeze||u.frozenTurn?'<span>Bị khóa</span>':'')+'</div>'+
+  '<p class="sheetHint">Danh tính, chiến pháp và nội tại được giữ bí mật khi còn úp. Đánh thường khiến tướng úp lật lên và phản thêm 1 sát thương; dùng chiến pháp để tránh phản đòn.</p></div>'+
+  '<div class="sheetActions">'+bt('sheetClose','Đóng','close','btn')+'</div></section>';
+ return unitSheet(u.id,1,u,'','Bấm Hủy hoặc chạm ngoài tấm để đóng.');
 }
 function commandPanel(){
  const {id,pos}=command,u=pos==null?null:B.p[0].board[pos],p=B.p[0];
@@ -4961,21 +5012,14 @@ function commandPanel(){
  const canSwap=u&&!p.swaps&&validSlots(B).length>1;
  const actions=u?bt('aim:'+pos,'Đánh','sword','btn',!attackOK)+bt('skill:'+pos,'Chiến pháp','bolt','gold',!spellOK)+bt('move:'+pos,p.swaps?'Đã đổi ô':'Đổi ô','shield','btn',!canSwap):
  bt('place:'+id+':0','Triệu hồi','sword','gold',!normal)+bt('place:'+id+':1','Úp bài','eye','btn',!normal)+(fee>=4?bt('sac:'+id,'Hiến tế · '+Math.max(0,fee-disc),'fire','btn tribute',!tribute):'');
- const stat=ic('sword')+(u?strength(B,u):c.atk)+' '+ic('heart')+(u?u.hp+'/'+u.max:c.hp)+(u?' '+ic('shield')+u.armor:' '+ic('tally')+fee);
- const traits=c.pass.filter((_,i)=>p.levels[id]>=MILE[i]).map(k=>PASS[k][0]).join(' · ');
- return '<section class="command" style="--shine:'+arts[c.act][1]+'">'+picture(id)+
- '<div class="orderhead"><b>'+c.name+'</b><span>'+stat+'</span>'+bt('inspect:'+id+':0','Chi tiết','eye','moreInfo')+'</div>'+
- '<div class="ordercopy"><b>'+ic(arts[c.act][2])+c.skill+'</b><span>'+desc(c)+'</span><small>'+traits+'</small></div>'+
- '<div class="orderbuttons">'+actions+'</div>'+square('cancel','close','Đóng lệnh')+'</section>';
+ return unitSheet(id,0,u,actions+bt('sheetClose','Hủy','close','btn'),command.hint);
 }
 function inspectHand(id){
  if(!busy()&&B.p[0].hand.includes(id))selectOrder({id});
 }
 function inspectUnit(u){
  if(!u.f)return selectOrder({id:u.id,pos:u.pos});
- if(u.hidden)return popup('Quân mai phục','<p>Đánh thường khiến tướng úp lật lên và phản thêm 1 sát thương. Dùng chiến pháp để tránh phản đòn.</p>');
- const c=card(u);
- popup(c.name+' '+ftag(c.f),brief(u)+bondInfo(u.id,true,u.f)+'<div class="trait activeSkill">'+ic(arts[c.act][2])+words(c.skill+(u.wait?' · Hồi '+u.wait+' lượt':''),desc(c))+'</div><p class="inplay">'+c.pass.filter(k=>has(u,k)).map(k=>PASS[k][0]).join(' · ')+'</p><div class="center">'+bt('inspect:'+u.id+':'+u.f,'Chi tiết','eye')+'</div>','unit');
+ sheet={pos:u.pos};duel();
 }
 function inspectLord(p){
  const l=LORDS[p.lord];
@@ -5079,7 +5123,7 @@ async function order(type,args,bot=false){
   const line=['Phản tiễn bắn trả '+who,'Kim thiền cứu tướng, còn 1 máu và thêm 2 giáp','Không thành chặn đòn của '+who,'Ly gián vô hiệu chiến pháp của '+who][e.trap]||TRAPS[e.trap][3];
   log(B,line);
  }
- command=null;focus=null;dismiss();
+ command=null;focus=null;sheet=null;dismiss();
  if(B.won!==null)finish(P,B);
  save();
  animating=true;
@@ -5440,7 +5484,7 @@ function action(cmd){
   const l=P.lord;B=null;P.match=null;save();return launch('story',true,P.heroes[l].stage)
  }
  if(busy())return;
- if(a==='cancel'){command=null;focus=null;dismiss();return duel()}
+ if(a==='cancel'||a==='sheetClose'){command=null;focus=null;sheet=null;dismiss();return duel()}
  if(a==='equipStart'){
   if(!B.p[0].mana)return toast('Cần 1 Hổ phù để gắn đồ.');
   if(!fields(B.p[0]).some(u=>canAttach(B,i,u.pos,0)))return toast('Chưa có tướng trống ô '+gearTypes[Math.floor(i/10)]+'.');
@@ -5478,7 +5522,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.repeat||modal==='outcome'||aiLock||animating)return;
  if(e.key==='Escape'){
-  if(modal)dismiss();else if(page==='duel'){if(focus||command){command=null;focus=null;duel()}else pause()}else change('home');
+  if(modal)dismiss();else if(page==='duel'){if(focus||command||sheet){command=null;focus=null;sheet=null;duel()}else pause()}else change('home');
  }
  if(!modal&&page==='duel'&&e.key.toLowerCase()==='e')endTurn();
 });
