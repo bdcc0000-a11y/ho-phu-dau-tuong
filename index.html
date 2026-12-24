@@ -2456,11 +2456,11 @@ function rollCardReward(profile,b,rngFn=Math.random){
  const rate=b.replay?(boss?.25:.15):(boss?.7:.4);
  if(b.won!==0||b.mode==='lab'||b.gaveUp)return {card:null,rate,collectionFull:false};
  if(!Array.isArray(profile.pity)||profile.pity.length!==2)profile.pity=[0,0];
- const card=clampRng(rngFn())<rate?pickRewardCard(profile,rngFn):null;
+ const rolled=clampRng(rngFn())<rate,card=rolled?pickRewardCard(profile,rngFn):null;
  const pr=card!=null&&isUnit(card)?rarityOf(card):null;
  profile.pity[0]=pr==='S'||pr==='SR'?0:profile.pity[0]+1;
  profile.pity[1]=pr==='SR'?0:profile.pity[1]+1;
- if(card==null)return {card:null,rate,collectionFull:false};
+ if(card==null)return {card:null,rate,collectionFull:rolled};
  addOwned(profile,[card]);
  return {card,rate,collectionFull:false};
 }
