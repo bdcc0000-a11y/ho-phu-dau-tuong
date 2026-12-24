@@ -6,4 +6,4 @@ Game đấu tướng Tam Quốc một file HTML, chơi trực tiếp trên trìn
 - 8 chủ công: Tào Tháo, Tư Mã Ý, Lưu Bị, Gia Cát Lượng, Tôn Quyền, Tôn Sách, Đổng Trác, Viên Thiệu
 - 10 chương (mỗi chương 5 ải) + Đấu tự do, save tự động trên trình duyệt (localStorage, khóa `ho-phu-dau-tuong-v1`)
 
-Bản hiện tại: v3.5.1 Thiên Phú (2026-12-24) — 64 tướng S/SR chiêu/nội tại độc quyền, 20 mật kế, thiên phú chủ công cấp 13, gói khởi đầu random 30 tướng các phe + 2 trang bị, khóa chủ công, thắng trận có tỷ lệ nhận thẻ mới.
+Bản hiện tại: v3.5.2 Thiên Phú (2026-12-24) — 64 tướng S/SR chiêu/nội tại độc quyền, 20 mật kế, thiên phú chủ công cấp 13, máu chủ công 17 ở cấp 1 +1 mỗi cấp, gói khởi đầu random 30 tướng các phe + 2 trang bị, khóa chủ công, thắng trận có tỷ lệ nhận thẻ mới.
