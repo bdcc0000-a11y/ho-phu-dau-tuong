@@ -1158,15 +1158,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .duel .arena{gap:4px 2%;padding:3px 0}.duel .army .lineup{max-width:100%;gap:5px}
  .duel .lineup .slot{aspect-ratio:1.08}
 }
-.warFilm{position:absolute;inset:0;overflow:hidden;background:linear-gradient(100deg,#080808e3,#09071194 62%,transparent);pointer-events:none}
-.warWing{position:absolute;left:0;top:7%;width:min(75vw,100vh);height:86%;background:linear-gradient(115deg,#170c07,var(--fxColor) 67%,#fff9de 69%,transparent 69.3%);clip-path:polygon(0 12%,100% 0,68% 86%,0 99%)}
-.warWing>:first-child{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:1;mask-image:linear-gradient(115deg,#000 47%,transparent 77%);border:none}
-.warWing .lordface{background-size:cover;background-position:center top}
-.warWing:after{content:"";position:absolute;inset:0;background:linear-gradient(172deg,transparent 52%,#090b14db 76%,var(--fxColor) 92%),repeating-linear-gradient(171deg,transparent 0 38px,#ffe6aa44 39px,transparent 41px);mix-blend-mode:screen}
-.warText{position:absolute;top:51%;left:22%;max-width:75%;padding:1% 6%;background:linear-gradient(95deg,transparent,#0e0b0ae8 14% 76%,transparent);text-shadow:0 3px 3px #120600,0 0 18px #080704;transform:rotate(-6deg)}
-.warText small{font:bold clamp(12px,2vw,25px) var(--sans);color:var(--fxColor)}.warText b{display:block;color:#fff0bf;font:900 clamp(25px,5.2vw,86px)/1.2 var(--serif)}
-.reverse .warWing{left:auto;right:0;scale:-1 1}.reverse .warText{left:auto;right:22%;text-align:right}
-@media(orientation:portrait){.warWing{width:110vw;height:110vw;top:19%}.warText{left:7%;max-width:93%;top:56%}.reverse .warText{right:7%}}
 @media(orientation:landscape) and (max-height:560px) and (min-width:600px){
  .duel .lineup .slot{aspect-ratio:1.58}
  .duel .army .slot .castBadge{width:15px;height:15px;top:1px;left:1px;font-size:11px}
@@ -1177,6 +1168,95 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .duel .army .slot .ward{padding:0;top:0;right:1px}
  .duel .army .unit .paper .portrait{top:-17%}
  .duel .handcard{min-width:72px}.duel .handlabel{display:none}.duel .handarea{grid-template-columns:1fr}.duel .hand{grid-column:1/-1}
+}
+.kitTab,.kitNext{background:linear-gradient(#604124,#342113);border:1px solid #e1ae62;color:#ffe2a4;font:700 13px var(--sans);border-radius:5px;width:100%;min-height:39px}
+.kitList{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:10px 0}
+.planItem{display:grid;place-items:center;padding:3px;border:1px dashed #b28f58;border-radius:4px;opacity:.6;background:#17202c}.planItem.chosen{opacity:1;border:1px solid #ffd071}.planItem .gPic{width:min(7vw,52px)}
+.kitHand{position:absolute;inset:4px 0;display:flex;justify-content:center;gap:clamp(3px,1.2vw,15px);padding:0 4px;align-items:stretch}
+.kitCard{display:flex;flex-flow:column;justify-content:center;align-items:center;gap:3px;min-width:0;width:min(18.5vw,17vh);padding:3px;color:#ffedbb;border:1px solid #cca469;box-shadow:inset 0 0 0 2px #151315,inset 0 0 0 3px #91683a;background:radial-gradient(ellipse at 50% 26%,#75512a,#241b19 47%,#0d1320 80%);border-radius:6px}
+.kitCard .gPic{height:55%;width:auto;max-width:96%;flex-shrink:1;min-height:0}
+.kitCard b{font:700 clamp(11px,1.6vh,16px)/1.1 var(--sans);text-align:center}.kitCard small,.kitNext small{font:600 11px var(--sans);color:#edbd77}.kitCard.selected{transform:translateY(-4px);border:2px solid #fff5a8;box-shadow:0 0 14px #ffc76299}
+.kitNext{width:clamp(38px,8vw,66px);font-size:25px}.kitNext small{display:block}.flyCard .kitCard{height:100%;width:100%}
+.duel .unit.target .paper{box-shadow:0 0 0 2px #fff7b2,0 0 14px #ffba32}
+@media(orientation:landscape) and (max-height:560px){
+ .duel .kitTab{min-height:32px;font-size:11px}.duel .own .supply .deckcount,.kitCard small{display:none}.kitCard .gPic{height:46%}
+}
+@media(orientation:portrait),(max-width:599px){
+ #app.duel{--header:clamp(38px,6.2dvh,58px);background:linear-gradient(#04080fa1,#24140c2e 40%,#050913c9 86%),var(--mapArt) center/auto 100%}
+ main.duel{grid-template-rows:minmax(0,1fr) clamp(106px,18.4dvh,170px)}
+ #app .arena{width:min(97%,76vh);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:clamp(48px,8dvh,80px) minmax(0,1fr) clamp(39px,6.2dvh,56px) clamp(44px,7.2dvh,60px);gap:clamp(4px,.85dvh,9px) 4%;padding:4px 0}
+ #app .army,#app .army.own .supply{display:contents}
+ #app .army.own{--col:1;--back:1;--front:2}
+ #app .army.enemy{--col:2;--back:2;--front:1}
+ #app .army .commander{grid-column:var(--col);grid-row:1;width:100%;height:100%;aspect-ratio:auto;border-width:1px;background:#08121de0}
+ #app .army .commander .lordface{width:43%;height:100%;mask-image:linear-gradient(90deg,#000 62%,transparent)}
+ #app .army .commandername{inset:0 3% 0 38%;justify-content:center;padding:0;gap:1px;background:none}
+ #app .enemy .commander .lordface{left:auto;right:0;mask-image:linear-gradient(-90deg,#000 62%,transparent)}
+ #app .enemy .commandername{inset:0 38% 0 3%}
+ #app .commandername b{font-size:clamp(13px,3.7vw,20px)}
+ #app .commandername small,#app .mobHand,#app .commander .lvtag,#app .kinRay,#app .army .fuel,#app .own .theirHand{display:none}
+ #app .own .commander .ward{right:auto;left:0}
+ #app .army .lineup{grid-row:2;grid-column:var(--col);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(6px,1.3vh,14px) 7%;height:100%;width:100%;padding:0 2px;max-width:100%}
+ #app .army .lineup .slot{grid-row:1;grid-column:var(--front);height:100%;width:auto;max-width:100%;aspect-ratio:.735;z-index:1;position:relative}
+ #app .lineup .slot:is(:nth-child(1),:nth-child(5)){grid-column:var(--back)}
+ #app .lineup .slot:nth-child(3){grid-row:2}
+ #app .lineup .slot:is(:nth-child(4),:nth-child(5)){grid-row:3}
+ #app .lineup .slot.target{z-index:3}
+ #app .lineup .unit .plaque>b,#app .handcard .plaque>b{font-size:clamp(11px,2.92vw,15px)}
+ #app .unit .numbers{font-size:clamp(12px,3.5vw,18px)}
+ #app .army.enemy .supply,#app .own .deckcount{grid-row:2;grid-column:var(--col);align-self:center;justify-self:end;z-index:2;width:46%;height:auto;max-height:31%;margin:0;padding:3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:11px;background:#0b121ce0;border:1px solid #d5ad6759;border-radius:5px}
+ #app .own .deckcount{justify-self:start;gap:4px;min-height:60px;font-size:14px}
+ #app .enemy .deckcount{display:none}
+ #app .army .supHead{display:flex;align-items:center;justify-content:center;gap:2px;font-size:12px}
+ #app .supHead span,#app .supActions .ic,#app .theirHand{display:none}
+ #app .supHead b{font-size:15px}
+ #app .own .supHead,#app .own .supActions,#app .own .kitTab{grid-row:3;height:100%;margin:0;align-self:stretch}
+ #app .own .supHead{grid-column:1;width:36%;border:1px solid #c5954e77;background:#12171ed9;border-radius:4px}
+ #app .own .supActions{grid-column:1/-1;width:44%;justify-self:start;margin-left:19%;gap:4px}
+ #app .own .kitTab{grid-column:2;width:70%;justify-self:end;min-height:0;font-size:clamp(12px,3.3vw,16px)}
+ #app .army .supActions button{min-height:0;height:100%;white-space:normal;font-size:clamp(11px,3vw,15px);padding:2px;line-height:1.15}
+ #app .enemy .supActions{height:34px;min-height:30px}
+ #app .turnline{grid-row:4;grid-column:1/-1;grid-template-columns:16% minmax(0,1fr) 21%;gap:2px}
+ #app .turnline .hint{font-size:clamp(11px,2.94vw,15px);line-height:1.18}
+ #app .turnline .endturn{font-size:clamp(12px,3vw,16px);padding:2px}
+ #app .turnline .hint .cancel{min-width:32px;padding:1px}
+ #app .turnline .cancel .ic{display:none}
+ #app .turninfo{min-width:0;padding:0;font-size:12px}
+ #app .turninfo small{font-size:11px}
+ #app .lineup .badges:not(:empty){font-size:11px}
+ #app .thread{display:block;position:absolute;pointer-events:none;width:36%;height:3px;left:32%;top:16%;background:#ffdc83;box-shadow:0 0 7px #ff9922}
+ #app .thread.t3{top:84%}#app .thread:is(.t1,.t2){width:3px;height:16%;left:76%;top:25%}#app .enemy .thread:is(.t1,.t2){left:24%}#app .thread.t2{top:59%}
+ #app .hand{scrollbar-width:none}
+ #app .handcard{height:100%;width:calc((100% - 28px)/5);aspect-ratio:auto;flex:none}
+}
+.warFilm{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;background:linear-gradient(#01060ba8,#030709e8,#01060ba8);z-index:8;overflow:hidden}
+.scrollFilm{position:relative;isolation:isolate;overflow:hidden;width:100%;height:min(65vh,39vw);background:radial-gradient(ellipse at 25% 90%,color-mix(in srgb,var(--fxColor) 41%,transparent),transparent 66%),linear-gradient(115deg,#19120f,#050810eb),var(--mapArt) center/cover;border-block:2px solid #ebc181;box-shadow:0 0 35px #000}
+.scrollFilm:after{content:"";position:absolute;inset:5px 0;border-block:1px solid #eeb76080;background:linear-gradient(0deg,#070709a6,transparent 16% 82%,#05060955);pointer-events:none}
+.warWing{position:absolute;height:100%;width:min(60%,85vh);left:3%;top:0;mask-image:linear-gradient(90deg,transparent,#000 13% 68%,transparent);transform-origin:35% 30%}
+.warWing>:first-child{position:absolute;top:-8%;width:100%;height:auto;aspect-ratio:1;border:0;border-radius:0;display:block}
+.warWing .lordface{background-size:cover;background-position:center top}
+.goldDial{position:absolute;left:7%;top:-17%;height:135%;aspect-ratio:1;border-radius:50%;border:5px double #edd19888;outline:1px solid #f7c87766;outline-offset:11px;background:repeating-conic-gradient(#ffdf9666 0deg .55deg,transparent .55deg 5deg);mask-image:radial-gradient(transparent 62%,black 63%)}
+.warText{position:absolute;inset:0 4% 0 52%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.5vh,14px);text-align:center;text-shadow:0 2px 5px #000,0 0 15px #000;z-index:2}
+.warText b{font:900 clamp(27px,4.3vw,71px)/1.16 var(--serif);color:#ffdf9e;text-wrap:balance}
+.warText small{font:700 clamp(11px,1.4vw,18px) var(--sans);color:var(--fxColor);letter-spacing:.2em}
+.warText span{font:600 clamp(15px,2vw,32px) var(--serif);color:#fff4de;border-top:1px solid #ecc47b99;padding:6px 12% 0}
+.reverse .warWing{left:auto;right:3%}.reverse .warText{inset:0 52% 0 4%}.reverse .goldDial{left:auto;right:7%}
+.embers{position:absolute;inset:-40%;background:radial-gradient(circle,#fff7c5 0 1px,transparent 2px) 0 0/67px 103px,radial-gradient(circle,#ffba52 0 1px,transparent 2px) 0 0/113px 87px;opacity:.5;mask-image:linear-gradient(transparent 25%,black 65%,transparent)}
+@media(orientation:portrait){
+ .scrollFilm{height:min(106vw,67vh)}
+ .warWing,.reverse .warWing{width:100%;left:0;mask-image:linear-gradient(#000 43%,transparent 80%);top:-2%}
+ .warWing>:first-child{top:0}
+ .warText,.reverse .warText{inset:52% 4% 3%;gap:7px}
+ .warText b{font-size:clamp(27px,8vw,50px)}.warText span{font-size:18px}
+}
+.duel .unit .gChip{left:3px;right:auto;top:28%}
+@media(orientation:landscape) and (max-height:560px){.duel .army .slot .gChip{top:0;left:17px}}
+@media(orientation:portrait) and (min-aspect-ratio: 3/5){
+ #app .army .lineup .slot{aspect-ratio:.84}
+}
+@media(orientation:portrait) and (max-aspect-ratio: 1/2){
+ #app .army .lineup .slot{height:min(100%,30vw)}
+ #app .handcard{max-height:30vw}
 }
 </style>
 </head>
@@ -1656,9 +1736,9 @@ const BONDS=[
 const gearTypes=['Vũ khí','Giáp','Ngựa','Ngọc'];
 const GEAR=[
  ['Thanh Long Đao','+1 Công khi đứng ô giữa.'],['Phương Thiên Kích','+1 Công khi có đồng đội kề bên.'],['Long Đảm Thương','+1 Công khi đầy máu.'],['Thanh Công Kiếm','+1 Công khi còn giáp.'],['Xạ Nhật Cung','+1 Công ở ô 1 hoặc 5.'],['Liệt Diễm Đao','+1 Công khi bị thương.'],['Lưu Tinh Chùy','+1 Công khi phản đòn.'],['Khai Sơn Phủ','+1 Công nếu chỉ còn mình trên sân.'],['Bạch Vũ Phiến','+1 Công khi phe ta đang đặt kế.'],['Thư Hùng Kiếm','+1 Công khi Hợp Kích.'],
- ['Đồng Lân Giáp','Vào sân nhận 1 giáp.'],['Bạch Ngân Giáp','+1 máu tối đa và máu khởi điểm.'],['Bích Lân Giáp','Vào sân cạnh đồng đội nhận 2 giáp.'],['Xích Diệm Giáp','Vào sân bằng hiến tế nhận 3 giáp.'],['Ô Kim Giáp','Vào ô giữa nhận 2 giáp.'],['Huyền Vũ Giáp','Khi úp nhận thêm 2 giáp.'],['Tử Lân Giáp','Vào sân từ vòng 4 nhận 2 giáp.'],['Hoàng Long Giáp','Vào sân cho Chủ công 1 giáp.'],['Thiên Vũ Giáp','Vào sân cho mỗi đồng đội kề 1 giáp.'],['Bì Giáp','Tướng giá 1–2 phù vào sân nhận 2 giáp.'],
- ['Xích Thố','+1 Công trong vòng vào sân.'],['Đích Lư','Đổi ô nhận 1 giáp.'],['Tuyệt Ảnh','+1 Công trong vòng lật ngửa.'],['Trảo Hoàng','Đổi ô hồi 1 máu.'],['Kim Phong','+1 Công khi phe ta đã đổi ô trong lượt.'],['Lãnh Nguyệt','Vào ô 1 hoặc 5 nhận 2 giáp.'],['Tử Điện','Đổi ô giảm 1 lượt hồi chiêu.'],['Thanh Thông','Vào sân với vai trò tiên phong nhận 2 giáp.'],['Phi Sương','Vào sân không kề ai nhận 1 giáp.'],['Hãn Huyết','+1 Công nếu máu còn tối đa một nửa.'],
- ['Bích Tâm','Vào sân hồi Chủ công 1 máu.'],['Hồng Liên','Sau khi đánh thường, nếu sống hồi 1 máu.'],['Lam Hải','Sau khi dùng chiêu thành công nhận 1 giáp.'],['Hoàng Ngọc','Vào sân khi Chủ công còn nửa máu trở xuống, cho Chủ công 2 giáp.'],['Tử Tinh','+1 Công khi đang hồi chiến pháp.'],['Bạch Ngọc','Vào sân hồi mỗi đồng đội kề 1 máu.'],['Hổ Phách','+1 Công khi phe ta có ít nhất 3 tướng.'],['Thủy Kính','Sau khi dùng chiêu thành công hồi Chủ công 1 máu.'],['Đào Hoa','Sau khi dùng chiêu thành công tự hồi 1 máu.'],['Hắc Diệu','+1 Công khi Chủ công còn tối đa nửa máu.']
+ ['Đồng Lân Giáp','Nhận ngay 1 giáp.'],['Bạch Ngân Giáp','+1 máu hiện tại và tối đa.'],['Bích Lân Giáp','Gắn cạnh đồng đội nhận 2 giáp.'],['Xích Diệm Giáp','Tướng được triệu hồi bằng hiến tế nhận 3 giáp.'],['Ô Kim Giáp','Gắn ở ô giữa nhận 2 giáp.'],['Huyền Vũ Giáp','Gắn cho tướng đang úp nhận 2 giáp.'],['Tử Lân Giáp','Gắn từ vòng 4 nhận 2 giáp.'],['Hoàng Long Giáp','Khi gắn, cho Chủ công 1 giáp.'],['Thiên Vũ Giáp','Khi gắn, cho mỗi đồng đội kề 1 giáp.'],['Bì Giáp','Tướng giá 1–2 phù nhận 2 giáp.'],
+ ['Xích Thố','+1 Công nếu vừa vào sân vòng này.'],['Đích Lư','Đổi ô nhận 1 giáp.'],['Tuyệt Ảnh','+1 Công trong vòng lật ngửa.'],['Trảo Hoàng','Đổi ô hồi 1 máu.'],['Kim Phong','+1 Công khi phe ta đã đổi ô trong lượt.'],['Lãnh Nguyệt','Gắn ở ô 1 hoặc 5 nhận 2 giáp.'],['Tử Điện','Đổi ô giảm 1 lượt hồi chiêu.'],['Thanh Thông','Tướng tiên phong nhận 2 giáp khi gắn.'],['Phi Sương','Đứng một mình khi gắn nhận 1 giáp.'],['Hãn Huyết','+1 Công nếu máu còn tối đa một nửa.'],
+ ['Bích Tâm','Khi gắn, hồi Chủ công 1 máu.'],['Hồng Liên','Sau khi đánh thường, nếu sống hồi 1 máu.'],['Lam Hải','Sau khi dùng chiêu thành công nhận 1 giáp.'],['Hoàng Ngọc','Chủ công còn nửa máu trở xuống nhận 2 giáp.'],['Tử Tinh','+1 Công khi đang hồi chiến pháp.'],['Bạch Ngọc','Khi gắn, hồi mỗi đồng đội kề 1 máu.'],['Hổ Phách','+1 Công khi phe ta có ít nhất 3 tướng.'],['Thủy Kính','Sau khi dùng chiêu thành công hồi Chủ công 1 máu.'],['Đào Hoa','Sau khi dùng chiêu thành công tự hồi 1 máu.'],['Hắc Diệu','+1 Công khi Chủ công còn tối đa nửa máu.']
 ];
 </script><script>'use strict';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -1710,7 +1790,7 @@ function deckFor(f,variant=0){
  return [...sort(pool.filter(c=>c.cost<=2)).slice(0,9),...sort(pool.filter(c=>c.cost>2)).slice(0,11)].map(c=>c.id);
 }
 function newProfile(){
- return {v:1,lord:0,gear:Array.from({length:4},()=>noGear()),heroes:Array.from({length:8},()=>({xp:0,tree:[0,0,0],stage:0,relic:[],clears:0})),cards:Array(160).fill(0),decks:[0,1,2,3].map(f=>deckFor(f)),books:9,wins:0,plays:0,volume:.3,fast:false,less:false,match:null};
+ return {v:1,lord:0,kits:Array.from({length:4},()=>[]),gear:Array.from({length:4},()=>noGear()),heroes:Array.from({length:8},()=>({xp:0,tree:[0,0,0],stage:0,relic:[],clears:0})),cards:Array(160).fill(0),decks:[0,1,2,3].map(f=>deckFor(f)),books:9,wins:0,plays:0,volume:.3,fast:false,less:false,match:null};
 }
 function trainHero(profile,id,branch){
  const h=profile.heroes[id];
@@ -1751,7 +1831,7 @@ function startBattle(profile,mode='story',rival=2,training=1,seed=Date.now(),cus
   const hasT=(br,ti)=>tree[br]>ti;
   const max=26+(l===1&&hasT(2,0)?4:0)+(l===2&&hasT(0,0)?4:0)+(l===4&&hasT(2,0)?3:0)+(l===6&&hasT(2,0)?5:0)+(l===7&&hasT(2,0)?3:0)+(rel.includes(1)?5:0)+(f&&sc?sc.hpBonus:0);
   const startArmor=(l===4&&hasT(2,0))?2:0;
-  const p={lord:l,f,pos:-1,gear:f?noGear():profile.gear[g].slice(),hp:max,max,armor:startArmor,tree,relic:rel,lv:mode==='lab'?1:f?sum(tree)+1:lv,levels,board:Array(5).fill(null),hand:[],deck:shuffle(b,deck),grave:[],trap:null,fatigue:0,mana:3,cap:3,summons:0,attacks:0,spells:0,kill:false,placed:0,ultUsed:false,swaps:0,reinforceUsed:0};
+  const p={lord:l,f,pos:-1,gear:noGear(),kitUsed:false,pack:f?[]:packedGear(profile.kits[g]),hp:max,max,armor:startArmor,tree,relic:rel,lv:mode==='lab'?1:f?sum(tree)+1:lv,levels,board:Array(5).fill(null),hand:[],deck:shuffle(b,deck),grave:[],trap:null,fatigue:0,mana:3,cap:3,summons:0,attacks:0,spells:0,kill:false,placed:0,ultUsed:false,swaps:0,reinforceUsed:0};
   b.p.push(p);
  }
  for(const p of b.p){
@@ -1789,7 +1869,7 @@ function aid(b,p,u,n,wounded=false){
 function spawn(b,p,id,pos,hidden=false,tribute=false,vanguard=false,revived=false){
  const c=CARDS[id];
  const u={id,pos,f:p.f,lv:p.levels[id]||1,atk:c.atk,max:c.hp,hp:revived?2:c.hp,armor:0,hidden,ready:!hidden&&!revived,wait:0,burn:0,freeze:0,guard:false,only:false,drew:false,stole:false,born:b.round,revived,tributed:tribute,tributeHit:false,flippedRound:-1};
- p.board[pos]=u;gearEnter(b,p,u,vanguard);
+ p.board[pos]=u;u.lead=vanguard;if(worn(p,u,11)){u.max++;u.hp++}
  if(!p.f&&!b.played.includes(id))b.played.push(id);
  if(revived){u.wait=2;return u}
  if(vanguard&&p.f&&b.stage!==0)armor(u,6);if(!vanguard)p.summons++;
@@ -1831,7 +1911,7 @@ function spawn(b,p,id,pos,hidden=false,tribute=false,vanguard=false,revived=fals
  return u;
 }
 function begin(b,f){
- const p=b.p[f];b.side=f;p.summons=0;p.attacks=0;p.spells=0;p.kill=false;p.swaps=0;p.surviveBuff=false;p.hideRefund=false;p.rushHeal=false;p.ultShield=false;if(b.round>1||f===1)b.mulligan=false;
+ const p=b.p[f];b.side=f;p.summons=0;p.kitUsed=false;p.attacks=0;p.spells=0;p.kill=false;p.swaps=0;p.surviveBuff=false;p.hideRefund=false;p.rushHeal=false;p.ultShield=false;if(b.round>1||f===1)b.mulligan=false;
  const stInfo=b.stage>=0?stageOf(b.stage):null;
  p.cap=Math.min(7,2+b.round)+Number(owns(p,2))+Number(b.round===1&&(lt(p,0,4)||lt(p,3,3)||lt(p,5,1)||(stInfo&&stInfo.rule==='endgame')))-Number(f===1&&b.stage===0&&b.round===1);
  if(f&&b.round===1&&b.stage!==0)p.cap++;p.mana=p.cap;
@@ -2346,7 +2426,7 @@ function doMulligan(b,indices){
  log(b,'Đổi bài đầu trận ('+ret.length+' lá).');
  return true;
 }
-function execute(b,decision){
+function execute(b,decision){if(decision.type==='gear')return attachGear(b,...decision.args);
  if(b.side===0)b.mulligan=false;
  if(decision.type==='end'){end(b);return true}
  if(decision.type==='ult')return castLordPower(b,b.side);
@@ -2407,8 +2487,8 @@ function gearAtk(b,u,def){
  const k=g.indexOf(u.id),test=[u.pos===2,nearby(p,u).length>0,u.hp===u.max,u.armor>0,u.pos===0||u.pos===4,u.hp<u.max,def,fields(p).length===1,p.trap!==null,!!bondMate(b,u)];
  return Number(!!test[k])+Number(g[20]===u.id&&b.round===u.born||g[22]===u.id&&u.flippedRound===b.round||g[24]===u.id&&b.side===u.f&&!!p.swaps||g[29]===u.id&&u.hp*2<=u.max)+Number(g[34]===u.id&&u.wait>0||g[36]===u.id&&fields(p).length>=3||g[39]===u.id&&p.hp*2<=p.max)
 }
-function gearEnter(b,p,u,first){
- const hasGear=i=>worn(p,u,i),near=nearby(p,u);
+function gearEnter(b,p,u,first,item){
+ const hasGear=i=>item===i,near=nearby(p,u);
  if(hasGear(11)){u.hp++;u.max++}
  if(hasGear(10)||hasGear(28)&&!near.length)armor(u,1);
  if(hasGear(12)&&near.length||hasGear(14)&&u.pos===2||hasGear(15)&&u.hidden||hasGear(16)&&b.round>=4||hasGear(19)&&card(u).cost<=2)armor(u,2);
@@ -2416,10 +2496,26 @@ function gearEnter(b,p,u,first){
  if(hasGear(17))armor(p,1);
  if(hasGear(18))near.forEach(x=>armor(x,1));
  if(hasGear(25)&&(u.pos===0||u.pos===4)||hasGear(27)&&first)armor(u,2);
- if(hasGear(28)&&!near.length&&hasGear(10))armor(u,1);
+ 
  if(hasGear(30))heal(b,p,1);
  if(hasGear(33)&&p.hp*2<=p.max)armor(p,2);
  if(hasGear(35))near.forEach(x=>heal(b,x,1))
+}
+
+function packedGear(g){
+ const chosen=g;
+ return [...new Set([...chosen,2,10,20,31,0,11,21,32])].slice(0,8)
+}
+function kitChoices(p){return p.pack.filter(i=>p.gear[i]===-1)}
+function canAttach(b,i,pos){
+ const p=b.p[0],u=p.board[pos];
+ return b.won===null&&b.side===0&&Number.isInteger(pos)&&!!u&&u.hp>0&&p.mana>=1&&!p.kitUsed&&p.pack.includes(i)&&p.gear[i]===-1&&!p.gear.slice(i-i%10,i-i%10+10).includes(u.id)
+}
+function attachGear(b,i,pos){
+ if(!canAttach(b,i,pos))return false;
+ const p=b.p[0],u=p.board[pos];p.gear[i]=u.id;p.mana--;p.kitUsed=true;b.mulligan=false;
+ gearEnter(b,p,u,u.lead,i);
+ log(b,label(u)+' nhận '+GEAR[i][0]);return true
 }
 </script><script>'use strict';
 const $=id=>document.getElementById(id);
@@ -2546,7 +2642,7 @@ function collection(){
 }
 function cardGrid(){
  const deck=P.decks[filterF],matches=CARDS.filter(c=>c.f===filterF&&(!onlyDeck||deck.includes(c.id))&&(filterType===-1||filterType===c.role||filterType===4&&c.act>=20||filterType===5&&c.pass[0]>=24)&&norm([c.name,c.skill,NEW_NAMES[c.act-20],...c.pass.map(k=>PASS[k][0])].join(' ')).includes(norm(search)));
- $('gridcards').innerHTML=matches.map(c=>thumb(c,'detail:'+c.id,gearChip(P.gear[c.f],c.id)+(deck.includes(c.id)?'<span class="checked">'+ic('check')+'</span>':''),deck.includes(c.id)?'in':'')).join('')||'<p class="empty">Chưa có tướng phù hợp.</p>';
+ $('gridcards').innerHTML=matches.map(c=>thumb(c,'detail:'+c.id,(deck.includes(c.id)?'<span class="checked">'+ic('check')+'</span>':''),deck.includes(c.id)?'in':'')).join('')||'<p class="empty">Chưa có tướng phù hợp.</p>';
 }
 function refreshCollection(){
  const y=$('main').scrollTop;header();collection();$('main').scrollTop=y;
@@ -2570,7 +2666,7 @@ function details(id,inMatch=false,side=0){
  const next=Math.min(30,Math.floor(lv/10)*10+10),need=next-lv;
  popup(c.name+' '+ftag(c.f),'<div class="detailwrap"><div class="cardleft">'+cardShell(id,lv,c.atk,c.hp)+'<div>'+ROLE[c.role]+' · Cấp '+lv+'</div>'+
  (inMatch?'':progress(lv===30?25:P.cards[id]%25,25)+'<small>'+(lv===30?'Đã đạt cấp tối đa':P.cards[id]%25+' / 25 EXP · '+P.books+' binh thư')+'</small>')+
- (!inMatch?bt('forge:'+id,'Trang bị','shield','btn'):'')+bt('demo:'+id+':'+(inMatch?side+1:0),'Xem chiêu','bolt','btn testSkill')+'</div><div class="traits">'+gearInfo(inMatch?B.p[side].gear:P.gear[c.f],id)+bondInfo(id,inMatch,side)+skillLines(c,lv)+'</div></div>'+
+ (!inMatch?bt('forge:'+id,'Bộ trang bị','shield','btn'):'')+bt('demo:'+id+':'+(inMatch?side+1:0),'Xem chiêu','bolt','btn testSkill')+'</div><div class="traits">'+(inMatch?gearInfo(B.p[side].gear,id):'')+bondInfo(id,inMatch,side)+skillLines(c,lv)+'</div></div>'+
  (inMatch?'':'<div class="center">'+bt('train:'+id+':1','Tăng 1 cấp','book','btn',lv>=30||P.books<1)+(lv<30?bt('train:'+id+':'+need,'Lên cấp '+next+' · '+need+' sách','','btn',P.books<need):'')+
  bt('toggleCard:'+id,picked?'Bỏ khỏi bộ bài':deck.length>=20?'Đổi vào bộ bài':'Thêm vào bộ bài',picked?'minus':'plus','gold')+'</div>'),'detail',true);
 }
@@ -2618,7 +2714,7 @@ function versus(){
  '<div class="center">'+bt('enterFree','Xuất trận','sword','gold big')+'</div>','versus',true);
 }
 function showHelp(){
- popup('Binh pháp Hổ Phù',bt('gallery','Diễn võ · 40 chiến pháp','bolt','gold tryPlans')+'<div style="height:8px"></div>'+bt('ultDemo:'+P.lord,'Xem 8 tuyệt kỹ Chủ công','flag','btn tryPlans')+'<div style="height:8px"></div>'+bt('planDemo:0','Xem thử 4 mật kế','fan','btn tryPlans')+'<div class="helptext"><h3>Quân trang</h3><p>Vào Bộ bài → Quân trang để gắn tối đa 8 món mỗi phe. Mỗi tướng có 4 ô riêng. Trên sa bàn ngang, ô 1 và 5 ở hàng sau, ô 2–4 ở hàng trước theo thứ tự từ trên xuống. Dấu ◆ cho biết số món đã gắn.</p><h3>1 · Đánh hạ chủ công</h3><p>Chủ công là thẻ lớn có 26 sinh lực cơ bản, phản 2 sát thương khi bị đánh. Phải dọn hết tướng trên sân địch trước khi đánh chủ công. Bên đi trước chưa thể đánh chủ công ở lượt đầu.</p>'+
+ popup('Binh pháp Hổ Phù',bt('gallery','Diễn võ · 40 chiến pháp','bolt','gold tryPlans')+'<div style="height:8px"></div>'+bt('ultDemo:'+P.lord,'Xem 8 tuyệt kỹ Chủ công','flag','btn tryPlans')+'<div style="height:8px"></div>'+bt('planDemo:0','Xem thử 4 mật kế','fan','btn tryPlans')+'<div class="helptext"><h3>Quân trang</h3><p>Chọn 8 thẻ trong Bộ bài → Quân trang. Trong trận, mở Trang bị, chạm lá rồi chạm tướng phe ta. Mỗi lượt gắn tối đa 1 món giá 1 phù. Mỗi tướng giữ 1 món mỗi loại đến hết trận. Ô 1 và 5 ở phía sau, ô 2–4 ở phía trước từ trên xuống. Dấu ◆ cho biết số món đã gắn.</p><h3>1 · Đánh hạ chủ công</h3><p>Chủ công là thẻ lớn có 26 sinh lực cơ bản, phản 2 sát thương khi bị đánh. Phải dọn hết tướng trên sân địch trước khi đánh chủ công. Bên đi trước chưa thể đánh chủ công ở lượt đầu.</p>'+
  '<h3>2 · Triệu hồi hoặc úp bài</h3><p>Mỗi bên bắt đầu với một tướng tiên phong và 5 thẻ trên tay. Bên đi sau được thêm 6 giáp cho tiên phong và 1 Hổ phù lượt đầu, trừ ải mở màn. Mỗi lượt gọi tối đa 2 tướng. Số trên góc thẻ trong tay là chi phí. Thẻ giá 4–5 có thể hiến tế một đồng minh để giảm 3 phí.</p><p>Úp bài để giấu danh tính và nhận 1 giáp. Tướng úp chờ đến lượt sau mới hành động. Địch phải nhắm vào quân úp hoặc Hộ vệ trước. Nếu bị đánh thường khi đang úp, tướng lật lên và tăng 1 sát thương phản đòn.</p>'+
  bondGuide()+'<h3>3 · Chọn cách ra đòn</h3><p>Chọn tướng phe ta, chọn Đánh hoặc Chiến pháp rồi chọn mục tiêu. Viền xanh báo tướng sẵn sàng. Biểu tượng màu ở góc trái là chiến pháp, số cạnh mũi tên tròn là lượt chờ. Mỗi tướng chỉ có một hành động trong lượt. Đòn thường chịu phản kích kể cả khi đối phương ngã xuống. Chiến pháp không bị phản đòn. Hiệu ứng đánh lan có thể chạm tuyến sau.</p>'+
  '<h3>4 · Đặt mật kế</h3><p>Mỗi bên giữ một kế úp riêng, tự lật khi thỏa điều kiện. Mật kế không chiếm chỗ trong bộ 20 thẻ. Khi có kế của địch, cân nhắc dùng tướng yếu để dò trước.</p>'+
@@ -2634,25 +2730,18 @@ function gearInfo(g,id){
  return gearLoad(g,id).map(i=>'<div class="gInfo">'+gearPic(i)+'<span><b>'+GEAR[i][0]+'</b> · '+GEAR[i][1]+'</span></div>').join('')
 }
 function forge(id,t=0,scroll=0){
- const f=CARDS[id].f,g=P.gear[f],deck=P.decks[f],load=gearLoad(g,id),count=g.filter(x=>x>=0).length;
- const options=CARDS.filter(c=>c.f===f).sort((a,b)=>Number(deck.includes(b.id))-Number(deck.includes(a.id))).map(c=>'<option value="'+c.id+'" '+(id===c.id?'selected':'')+'>'+(deck.includes(c.id)?'★ ':'')+c.name+' · '+gearLoad(g,c.id).length+'/4</option>').join('');
- popup('Quân trang · '+FACTIONS[f]+' · '+count+'/8','<div class="gHead">'+picture(id)+'<div><select aria-label="Chọn tướng" id="gearHero">'+options+'</select><small>★ Trong bộ bài · Áp dụng từ trận mới</small></div></div><div class="gSlots">'+gearTypes.map((label,k)=>{
- const i=load.find(x=>Math.floor(x/10)===k);
- return bt('forge:'+id+':'+k,(i==null?'<i>＋</i>':gearPic(i))+'<b>'+label+'</b>','','gSlot '+(k===t?'on':''))
- }).join('')+'</div><div class="gShelf">'+GEAR.map(([name,desc],i)=>{
- if(Math.floor(i/10)!==t)return '';
- const own=g[i]===id,other=g[i]>=0&&!own;
- return bt('wear:'+id+':'+i,gearPic(i)+'<b>'+name+'</b><span>'+desc+'</span><strong>'+(own?'✓ Tháo':other?'Từ '+CARDS[g[i]].name:load.some(x=>Math.floor(x/10)===t)?'Đổi món':'+ Gắn')+'</strong>','','gCard '+(own?'on':''))
- }).join('')+'</div>','forge',true);
- $('gearHero').onchange=e=>forge(+e.target.value,t);
+ const f=CARDS[id].f,g=P.kits[f],count=g.length;
+ popup('Quân trang · '+FACTIONS[f]+' · '+count+'/8','<small>Chọn 8 lá mang vào trận. Ô trống được tự điền. Chạm lá đã chọn để bỏ.</small><div class="kitList">'+packedGear(g).map(i=>bt('wear:'+id+':'+i,gearPic(i),'','planItem '+(g.includes(i)?'chosen':''),false,GEAR[i][0])).join('')+'</div><div class="gSlots">'+gearTypes.map((name,k)=>bt('forge:'+id+':'+k,name,'','gSlot '+(k===t?'on':''))).join('')+'</div><div class="gShelf">'+GEAR.map(([name,desc],i)=>Math.floor(i/10)!==t?'':bt('wear:'+id+':'+i,gearPic(i)+'<b>'+name+'</b><span>'+desc+'</span><strong>'+(g.includes(i)?'✓ Đã chọn':packedGear(g).includes(i)?'Tự điền · Chọn':'+ Chọn')+'</strong>','','gCard '+(g.includes(i)?'on':''))).join('')+'</div>','forge',true);
  $('window').scrollTop=scroll
 }
-function wear(id,i,approved){
- const g=P.gear[CARDS[id].f],t=Math.floor(i/10);
- if(!approved&&g[i]>=0&&g[i]!==id)return popup('Chuyển '+GEAR[i][0]+'?','<p>Từ '+CARDS[g[i]].name+' sang '+CARDS[id].name+'. Món cùng loại đang đeo sẽ về kho.</p><div class="center">'+bt('forge:'+id+':'+t,'Hủy')+bt('transfer:'+id+':'+i,'Chuyển','check','gold')+'</div>');
- const y=$('window').scrollTop;
- if(!equip(g,id,i))return toast('Đã đủ 8 món. Tháo một món của phe này trước.');
- save();if(page==='deck')cardGrid();forge(id,t,y);chime('pick');toast((g[i]===id?'Đã gắn ':'Đã tháo ')+GEAR[i][0]+' · '+CARDS[id].name)
+function wear(id,i){
+ const f=CARDS[id].f,g=P.kits[f],y=$('window').scrollTop;
+ if(g.includes(i))g.splice(g.indexOf(i),1);
+ else{
+ if(g.length>=8)return toast('Đã chọn 8 lá. Bỏ một lá trước.');
+ g.push(i)
+ }
+ save();forge(id,Math.floor(i/10),y);chime('pick')
 }
 </script><script>'use strict';
 // Rendering only. No animation consumes game RNG or changes the battle model.
@@ -3041,10 +3130,8 @@ function placeIntro(seq){
   motion(victim,[{opacity:1,filter:'brightness(2)'},{opacity:0,transform:'scale(.12) rotate(12deg)'}],ms*.7,0,'ease-in',true)
  }
  if(!plan&&!side)document.querySelector('[data-do="hand:'+id+'"]')?.classList.add('sent');
- const msg=plan?(side?'Mật kế đã úp':TRAPS[id][0]):hidden?'Mai phục':c.name;
- announce(msg,label(B.p[side])+' · '+(plan?'Đặt kế':hidden?'Úp tướng':sac>=0?'Hiến tế':'Triệu hồi'),art,ms+650,side,plan||hidden?null:id);
- if(heavy)skillCutin(c.name,(sac>=0?'HIẾN TẾ TRIỆU HỒI · ':'MÃNH TƯỚNG XUẤT TRẬN · ')+label(B.p[side]),art,side,id,null,540);
- battleSound('deal');
+ if(plan)announce(side?'Mật kế đã úp':TRAPS[id][0],'Đặt kế',art,ms+650,side);
+  battleSound('deal');
  sealFX(dest,art,ms+280,0,!plan);
  flyingCard(h,from,dest,ms,hidden,plan,heavy);
  seq.landing=dest;seq.art=art;seq.heavySummon=heavy;seq.isHidden=hidden;return ms
@@ -3244,6 +3331,12 @@ function flashCards(from,targets,art,ms,hero){
 }
 async function present(seq){
  const {args,type,old,side,events}=seq;
+ if(type==='gear'){
+ const [k,pos]=args,from=areaOf(document.querySelector('[data-do="pickKit:'+k+'"]')),dest=areaOf(nodeFor(0,pos)),ms=littleTime(470);
+ battleSound('deal');flyingCard('<span class="kitCard">'+gearPic(k)+'</span>',from,dest,ms,false);
+ warSeal(dest,'#ffc46c',ms*1.35,ms*.47,k);await shortWait(ms);battleSound('land');sparks(dest,'#ffe4a0','hit',420);announce(GEAR[k][0],'Đã gắn · −1 Hổ phù',['gear','#ffda87','shield'],1250);return
+ }
+ 
  if(type==='end'){
   chime('pass');
   if(!side&&seq.held&&seq.held.size&&!minimalMotion()){
@@ -3261,7 +3354,7 @@ async function present(seq){
  if(type==='ult'){
   const lId=B.p[side].lord,lp=LORD_POWERS[lId],art=['ult',['#8aceff','#caa6ff','#71ffd2','#ffcc5a','#ff8756','#ffba59','#fc89b3','#e597ff'][lId],'flag'],lordRect=areaOf(nodeFor(side,-1)),ms=littleTime(1150);
   announce(lp[0],lp[1],art,ms+950,side);
-  skillCutin(lp[0],'HIỆU LỆNH CHỦ CÔNG · '+LORDS[lId].name,art,side,null,lId,915);warSeal(lordRect,art[1],ms*.73,ms*.53,lId);
+  skillCutin(lp[0],'HIỆU LỆNH CHỦ CÔNG · '+LORDS[lId].name,art,side,null,lId,1950);if(!minimalMotion())await shortWait(littleTime(1580));warSeal(lordRect,art[1],ms*.73,ms*.53,lId);
   battleSound('slam');battleSound('trap');battleSound('rally');
   screenFlash('#ffd76a',.34,300,60);
   arenaShake(8,320,100);
@@ -3300,7 +3393,7 @@ async function present(seq){
  seq.art=art;
  if(castMode){
   seq.hit=skillDestinations(seq).filter(Boolean);
-  skillCutin(c.skill,c.name+' · CHIẾN PHÁP',art,side,c.id,null,595);
+  skillCutin(c.skill,c.name+' · CHIẾN PHÁP',art,side,c.id,null,1350);if(!minimalMotion())await shortWait(littleTime(1030));
   battleSound(art[0]);flashCards(source.rect,seq.hit,art,ms,c.id);
   if(['flame','storm','break','finish','blood','frost'].includes(art[0]))screenFlash(art[1],.22,220,ms*.45);
   motion(source.element,[{transform:'scale(1)'},{filter:'brightness(1.6)',transform:'translateY('+(side?1:-1)*11+'px) scale(1.12)',boxShadow:'0 0 36px '+art[1],offset:.48},{transform:'scale(1)'}],ms)
@@ -3449,7 +3542,7 @@ function aftermath(seq){
 function closeDemo(){document.querySelectorAll('.warFilm').forEach(x=>x.remove());
  $('fx').classList.remove('demoFX');inkFX.clear()
 }
-function previewSkill(id,team,reel=false){  inkFX.clear();
+async function previewSkill(id,team,reel=false){  inkFX.clear();
  const c=CARDS[id],a=c.act,art=arts[a],kind=ACT[a][0],enemy=['all','enemy'].includes(kind);
  const other=enemy?((c.f+1)%4)*40:c.f*40+(id%40+1)%40;
  const self=kind==='self'&&![9,11,19,29,35].includes(a);
@@ -3464,8 +3557,8 @@ function previewSkill(id,team,reel=false){  inkFX.clear();
  const targets=multi?[...arena.lastElementChild.children]:[arena.lastElementChild];
  if([9,29,35].includes(a))targets.push(arena.firstElementChild);
  battleSound(art[0]);
- const span=littleTime(740);skillCutin(c.skill,c.name+' · CHIẾN PHÁP',art,0,id,null,535);
- const rects=targets.map(areaOf);
+ const span=littleTime(740);skillCutin(c.skill,c.name+' · CHIẾN PHÁP',art,0,id,null,1350);
+ if(!minimalMotion())await shortWait(littleTime(1030));if(!arena.isConnected)return;const rects=targets.map(areaOf);
 
  flashCards(origin,rects,art,span,id);
  const ms=span*.91;
@@ -3520,23 +3613,28 @@ function warSeal(o,hue,ms,lag,k){
  },lag)
 }
 function cinematic(title,sub,side,portrait,hue,dur){
- document.querySelectorAll('.warFilm').forEach(x=>x.remove());const el=document.createElement('div');el.className='warFilm '+(side?'reverse':'');
+ document.querySelectorAll('.warFilm').forEach(x=>x.remove());
+ const el=document.createElement('div');el.className='warFilm '+(side?'reverse':'');
  el.style.setProperty('--fxColor',hue);
- el.innerHTML='<div class="warWing">'+portrait+'</div><div class="warText"><small>'+esc(sub)+'</small><b>'+esc(title)+'</b></div>';
+ const lord=sub.includes('CHỦ CÔNG'),name=lord?sub.split(' · ').pop():sub.split(' · ')[0];
+ el.innerHTML='<section class="scrollFilm"><div class="goldDial"></div><div class="warWing">'+portrait+'</div><div class="warText"><small>'+(lord?'TUYỆT KỸ':'CHIẾN PHÁP')+'</small><b>'+esc(title)+'</b><span>'+esc(name)+'</span></div><div class="embers"></div></section>';
  $('fx').append(el);
- const d=side?1:-1;
- motion(el,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.72},{opacity:0}],dur,0,'linear',true);
- motion(el.firstChild,[{transform:'translateX('+d*110+'%)'},{transform:'translateX(0)',offset:.24},{transform:'translateX('+(-d*4)+'%)',offset:.76},{transform:'translateX('+(-d*110)+'%)'}],dur,0,'ease-out',true);
- motion(el.firstChild.firstChild,[{transform:'scale(1.32)'},{transform:'scale(1.02)'}],dur);
- motion(el.lastChild,[{opacity:0,transform:'translateX('+(-d*80)+'%) scale(1.35)'},{opacity:1,transform:'none',offset:.26},{transform:'translateX('+d*4+'%)',opacity:1}],dur);
- setTimeout(()=>el.remove(),dur+20)
+ const d=side?1:-1,frame=el.firstChild,wing=frame.children[1],words=frame.children[2];
+ motion(el,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],dur,0,'linear',true);
+ motion(frame,[{clipPath:'inset(49% 0)'},{clipPath:'inset(0% 0)',offset:.16},{clipPath:'inset(0% 0)',offset:.86},{clipPath:'inset(50% 0)'}],dur,0,'ease-in-out',true);
+ motion(wing,[{transform:'translateX('+d*45+'%)',opacity:0},{transform:'none',opacity:1,offset:.22},{transform:'scale(1.06)',opacity:1}],dur);
+ motion(words,[{opacity:0,transform:'translateX('+(-d*18)+'%)'},{opacity:1,transform:'none',offset:.22},{opacity:1,transform:'none'}],dur*.87,dur*.12);
+ motion(frame.firstChild,[{transform:'rotate(-28deg)'},{transform:'rotate(24deg)'}],dur);
+ motion(frame.lastChild,[{transform:'translate(-9%,22%)'},{transform:'translate(9%,-16%)'}],dur);
+ setTimeout(()=>el.remove(),dur+24)
 }
-function previewUlt(i){
+async function previewUlt(i){
  const [name,desc]=LORD_POWERS[i],hue=['#8aceff','#caa6ff','#71ffd2','#ffcc5a','#ff8756','#ffba59','#fc89b3','#e597ff'][i];
  popup('Hiệu lệnh · '+(i+1)+'/8','<div class="practice" style="--shine:'+hue+'">'+face(i)+picture((i>>1)*40)+'</div><p><b class="yellow">'+LORDS[i].name+' · '+name+'</b><br>'+desc+'</p><div class="center">'+bt('help','Trở về')+bt('ultDemo:'+i,'Xem lại','reset','gold')+bt('ultDemo:'+(i+1)%8,'Tiếp','bolt')+'</div>','demo');
  $('fx').classList.add('demoFX');
  const [a,b]=[...document.querySelector('.practice').children].map(areaOf),art=['ult',hue,'flag'],ms=littleTime(1150);
- skillCutin(name,'HIỆU LỆNH CHỦ CÔNG · '+LORDS[i].name,art,0,null,i,915);
+ skillCutin(name,'HIỆU LỆNH CHỦ CÔNG · '+LORDS[i].name,art,0,null,i,1950);
+ const host=document.querySelector('.practice');if(!minimalMotion())await shortWait(littleTime(1580));if(!host.isConnected)return;
  battleSound('slam');warSeal(a,hue,ms*.73,ms*.53,i);trace(a,b,art,ms*.34,ms*.54);warSeal(b,hue,ms*.57,ms*.75,i);impact(b,art,ms*.55,ms*.83)
 }
 </script><script>'use strict';
@@ -3601,7 +3699,7 @@ function supply(p){
  return '<div class="supply"><div class="supHead">'+ic('tally')+'<span>Hổ phù</span><b>'+p.mana+'</b><small>/ '+Math.max(p.mana,p.cap)+'</small></div><div class="fuel">'+bars+'</div>'+
  '<div class="deckcount"><span title="Bài còn lại">'+ic('cards')+p.deck.length+'</span>'+bt('grave',''+p.grave.length,'skull','cemetery',false,'Mộ bài · '+p.grave.length)+'</div>'+
  ('<div class="supActions">'+bt('trap:'+p.f,name,plan?(enemy?'fan':TRAPS[p.trap][1]):enemy?'lock':'plus','trapBtn'+(plan?' armed':''),!!(enemy&&!plan))+(enemy?'':bt('ultOpen',p.ultUsed?'Đã dùng':B.round<2?'Hiệu lệnh (V2)':'Hiệu lệnh · 1','flag','ultBtn'+(canLordPower(B,0)?' ready':''),!canLordPower(B,0)||busy(),LORD_POWERS[p.lord][0]+' · '+LORD_POWERS[p.lord][1]))+'</div>')+
- '<div class="theirHand">'+(enemy?(p.hand.length?p.hand.length+' lá trên tay':'Chờ lượt bốc mới'):plan?'Đã đặt mật kế':trapCost(p)?'Tốn 1 Hổ phù':'Miễn phí')+'</div></div>';
+ (enemy?'':kitBar(p))+'<div class="theirHand">'+(enemy?(p.hand.length?p.hand.length+' lá trên tay':'Chờ lượt bốc mới'):plan?'Đã đặt mật kế':trapCost(p)?'Tốn 1 Hổ phù':'Miễn phí')+'</div></div>';
 }
 function badge(u){
  const c=card(u),wait=u.wait,mark=wait||u.only||!u.ready||!u.f&&!legalSkills(B,u).length;
@@ -3618,7 +3716,7 @@ function teamRow(p){
   if(bondMate(B,u)?.pos===i+1)rays+='<i class="thread t'+i+'"></i><i class="kinRay"  aria-hidden="true" style="grid-column:'+(i+1)+' / span 2"></i>';
   let aim=u&&attackable.includes(u);
   if(!p.f&&s?.kind==='place')aim=!u||s.sac===i;
-  if(!p.f&&s?.kind==='sac')aim=!!u;
+  if(!p.f&&s?.kind==='sac')aim=!!u;if(!p.f&&s?.kind==='kit')aim=canAttach(B,s.item,i);
   if(!p.f&&s?.kind==='move')aim=validSlots(B).includes(i)&&i!==s.pos;
   const bdg=(aim&&u&&(s?.kind==='attack'||s?.kind==='skill')&&sel)?targetPreview(u,s,sel):'';
   return unitButton(p,i,aim,!p.f&&(command?.pos===i||sel&&u===sel),bdg)
@@ -3628,10 +3726,10 @@ function teamRow(p){
 function instruction(){
  const p=B.p[0],e=B.p[1],s=focus;
  if(B.won!==null)return 'Trận đã kết thúc';
- if(B.side)return label(e)+' đang ra lệnh…';
- if(s?.kind==='move')return 'Chọn ô khác ở hàng của bạn để đổi vị trí (miễn phí, 1 lần/lượt).';
+ if(B.side)return label(e)+' đang ra lệnh…';if(s?.kind==='kit')return s.item==null?'Chọn lá rồi chạm tướng ta · 1 phù':GEAR[s.item][1];
+ if(s?.kind==='move')return 'Chọn ô phe ta để đổi vị trí miễn phí.';
  if(command?.pos!=null&&bondMate(B,p.board[command.pos]))return bondIndex.get(command.id).name+' · +1 Công'+(s?.kind==='attack'?' · Chọn địch':'');
- if(command&&s?.kind==='attack')return !fields(e).length?'Chạm chủ công địch để đánh, hoặc chọn Chiến pháp / Đổi ô.':'Chạm địch viền vàng để đánh ngay, hoặc chọn Chiến pháp / Đổi ô.';
+ if(command&&s?.kind==='attack')return !fields(e).length?'Chạm chủ công địch để đánh, hoặc chọn Chiến pháp / Đổi ô.':'Chạm địch viền vàng hoặc chọn chiến pháp.';
  if(command)return command.hint;
  if(s?.kind==='sac')return 'Chọn quân hiến tế, sau đó chọn ô đặt thẻ.';
  if(s?.kind==='place')return 'Chọn ô để '+(s.hide?'úp ':'gọi ')+CARDS[s.id].name+(s.sac>=0?' · Hiến '+label(p.board[s.sac]):'');
@@ -3639,7 +3737,7 @@ function instruction(){
  if(s?.kind==='skill')return 'Chọn mục tiêu cho '+card(p.board[s.pos]).skill+'.';
  if(fields(p).some(u=>u.ready)&&!fields(e).length&&targets(B,0).length)return 'Đã phá tuyến! Chọn một tướng của bạn để đánh chủ công địch.';
  if(B.round===1&&!fields(e).length)return 'Lượt đầu chưa thể đánh chủ công. Đặt kế hoặc kết lượt.';
- if(B.round===1&&p.summons===0)return 'Chọn bài để gọi tướng. Chọn tướng viền xanh để ra đòn.';
+ if(B.round===1&&p.summons===0)return 'Chọn bài gọi quân hoặc mở Trang bị để gắn đồ.';
  if(fields(p).some(u=>u.ready))return 'Chọn tướng viền xanh để đánh hoặc dùng chiến pháp.';
  if(p.summons<2&&free(B,p).length&&p.hand.some(id=>canPay(p,id)))return 'Bạn còn có thể triệu hồi thêm tướng.';
  if(p.trap===null&&p.mana>=trapCost(p))return 'Có thể đặt mật kế trước khi kết lượt.';
@@ -3656,7 +3754,7 @@ function duel(){
  '<div class="turnline '+(busy()?'waiting':'')+'"><div class="round">'+bt('battleinfo','<b>Vòng '+B.round+'</b><small>'+(busy()?'Lượt địch':'Lượt bạn')+'</small>','','turninfo')+'</div><div class="hint">'+(!busy()&&B.mulligan&&!focus&&!command?bt('mullOpen','Đổi bài','cards','mullBtn'):'')+(focus?bt('cancel','Hủy','close','cancel'):'')+'<span>'+instruction()+'</span></div>'+bt('end',busy()?'Chờ lượt':'Kết lượt','tally','gold endturn',busy())+'</div>'+
  teamRow(p)+'</div><div class="handarea"><div class="handlabel">'+ic('cards')+'<b>Tay bài</b><small>'+p.hand.length+' / 8 lá</small></div><div class="hand" style="--count:'+Math.max(1,p.hand.length)+'">'+(hand||'<small>'+(p.deck.length?'Đã xáo vào bộ bài · Lượt sau bốc 5 lá mới':'Cạn bộ bài')+'</small>')+'</div>'+
  '<div class="handlabel charges"><b>'+ic('tally')+' '+p.mana+' phù</b><small>Còn '+(2-p.summons)+' lần gọi</small></div></div>';
- if(panel)document.querySelector('.handarea').insertAdjacentHTML('beforeend',panel);
+ if(panel)document.querySelector('.handarea').insertAdjacentHTML('beforeend',panel);if(focus?.kind==='kit')document.querySelector('.handarea').innerHTML=kitHand(p);
  if(offset)document.querySelector('.hand').scrollLeft=offset;
 }
 function brief(u){
@@ -3714,13 +3812,17 @@ function highlight(kind,pos){
 }
 function clickField(f,pos){
  if(busy())return;
- const s=focus,p=B.p[0],u=unitAt(B,f,pos);
+ const s=focus,p=B.p[0],u=unitAt(B,f,pos);if(s?.kind==='kit'){
+ if(s.item==null)return toast('Chọn lá trang bị trước.');
+ if(f||!canAttach(B,s.item,pos))return toast('Chọn tướng phe ta còn trống ô '+gearTypes[Math.floor(s.item/10)]+'.');
+ return order('gear',[s.item,pos])
+ }
  if(s?.kind==='sac'){
   if(f||pos<0||!u)return toast('Chọn tướng của mình để hiến tế.');
   focus={kind:'place',id:s.id,hide:false,sac:pos};duel();return;
  }
  if(s?.kind==='place'){
-  if(f||pos<0||(u&&pos!==s.sac))return toast('Chọn một ô sáng ở hàng của bạn.');
+  if(f||pos<0||(u&&pos!==s.sac))return toast('Chọn một ô sáng bên phe ta.');
   return order('summon',[s.id,pos,s.hide,s.sac]);
  }
  if(s?.kind==='move'){
@@ -3843,6 +3945,15 @@ function endTurn(){
   return confirmBox('Kết lượt?','Bạn còn '+nr+' tướng có thể hành động. Hổ phù dư không giữ sang lượt sau; bài trên tay sẽ bỏ vào bộ bài xáo bốc mới 5 lá lượt sau.','endNow','Kết lượt');
  order('end',[]);
 }
+
+function kitHand(p){
+ const list=kitChoices(p),off=focus.page&&list.length>4?4:0;
+ return '<div class="kitHand">'+list.slice(off,off+4).map(i=>bt('pickKit:'+i,gearPic(i)+'<b>'+GEAR[i][0]+'</b><small>'+gearTypes[Math.floor(i/10)]+' · 1</small>','','kitCard '+(focus.item===i?'selected':''))).join('')+bt(list.length>4?'kitPage':'cancel',list.length>4?(off?'‹':'›')+'<small>'+(off?2:1)+'/2</small>':'×','','kitNext',false,list.length>4?'Đổi trang':'Đóng')+'</div>'
+}
+function kitBar(p){
+ const n=kitChoices(p).length,open=focus?.kind==='kit';
+ return bt(open?'cancel':'kit',open?'Bài tướng':p.kitUsed?'Đã gắn':n?'Trang bị · '+n:'Hết đồ','','kitTab',!open&&(busy()||!n||p.kitUsed))
+}
 </script><script>'use strict';
 const KEY='ho-phu-dau-tuong-v1';
 function parseSave(raw){
@@ -3857,6 +3968,9 @@ function parseSave(raw){
  }
  if(x.gear===undefined)x.gear=Array.from({length:4},()=>noGear());
  if(!arr(x.gear,4)||!x.gear.every((g,f)=>validGear(g,f)))return null;
+ const kitOK=a=>Array.isArray(a)&&a.length<=8&&new Set(a).size===a.length&&a.every(k=>num(k,39));
+ if(x.kits===undefined)x.kits=x.gear.map(g=>g.flatMap((id,k)=>id<0?[]:[k]));
+ if(!arr(x.kits,4)||!x.kits.every(kitOK))return null;
  const b=x.match;
  if(b){
   if((b.mode==='story'?(b.stage<0):b.stage!==-1)||!['story','quick','lab'].includes(b.mode)||!num(b.side,1)||!num(b.stage,STAGES.length-1,-1)||!num(b.round,200,1)||![null,0,1].includes(b.won)||!arr(b.p,2)||!Array.isArray(b.ev)||!Array.isArray(b.log)||!ids(b.played)||!ids(b.startDeck)||!arr(b.startDeck,20)||!num(b.seed,4294967295)||/[<>]/.test(JSON.stringify(b)))return null;
@@ -3864,9 +3978,12 @@ function parseSave(raw){
   if(!b.log.every(v=>typeof v==='string')||typeof b.endReason!=='string'||(b.training!==undefined&&!MILE.includes(b.training)))return null;
   for(let i=0;i<2;i++){
    const p=b.p[i];if(p.gear===undefined)p.gear=noGear();if(!validGear(p.gear,p.lord>>1))return null;
+ if(p.pack===undefined)p.pack=i?[]:packedGear([...p.gear.flatMap((id,k)=>id<0?[]:[k]),...x.kits[p.lord>>1]]);
+ if(p.kitUsed===undefined)p.kitUsed=false;
+ if(!kitOK(p.pack)||p.pack.length!==(i?0:8)||typeof p.kitUsed!=='boolean'||p.gear.some((id,k)=>id>=0&&!p.pack.includes(k)))return null;
    if(!p.tree.every(n=>num(n,3))||!num(p.lv,7,1)||!num(p.cap,10)||!num(p.fatigue)||p.relic.some(x=>!num(x,5))||p.f!==i||!num(p.lord,7)||!arr(p.board,5)||!ids(p.deck)||!ids(p.grave)||!ids(p.hand)||p.hand.length>8||!arr(p.tree,3)||!ids(p.relic)||!num(p.mana,10)||!num(p.max,65,1)||!num(p.hp,p.max)||!num(p.armor,12)||!num(p.summons,2)||!(p.trap===null||num(p.trap,3)))return null;
    const all=[...p.hand,...p.grave,...p.deck];
-   for(const [slot,u] of p.board.entries())if(u){
+   for(const [slot,u] of p.board.entries())if(u){if(u.lead===undefined)u.lead=u.born===1&&slot===2&&b.round===1;if(typeof u.lead!=='boolean')return null;
     if(!num(u.id,159)||u.pos!==slot||u.f!==i||!num(u.lv,30,1)||!num(u.max,30,1)||!num(u.atk,500,1)||!num(u.armor,12)||!num(u.hp,u.max,1)||!num(u.wait,3))return null;
     all.push(u.id);
    }
@@ -3932,7 +4049,7 @@ function settings(){
  '<div class="setting">Giảm chuyển động'+bt('toggle:less',P.less?'Bật':'Tắt','','tab '+(P.less?'on':''))+'</div>'+
  '<h3>Tiến trình</h3><p>'+(saveOK?'Tự lưu trên trình duyệt sau khi ra lệnh. Hãy xuất bản lưu nếu đổi máy.':'Chưa thể tự lưu. Hãy xuất bản lưu để giữ tiến trình.')+'</p>'+
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v2.8 · Sa bàn · Chiến pháp xuất trận</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v2.9 · Quân trang · Chiến pháp xuất trận</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -4022,6 +4139,10 @@ function action(cmd){
  }
  if(busy())return;
  if(a==='cancel'){command=null;focus=null;dismiss();return duel()}
+ if(a==='kit'){if(!B.p[0].mana)return toast('Cần 1 Hổ phù để gắn đồ.');if(!fields(B.p[0]).length)return toast('Gọi tướng trước khi gắn đồ.');command=null;focus={kind:'kit',page:0};return duel()}
+ if(a==='kitPage'&&focus?.kind==='kit'){focus.page^=1;focus.item=null;return duel()}
+ if(a==='pickKit'&&focus?.kind==='kit'){focus.item=i;duel();if(!fields(B.p[0]).some(u=>canAttach(B,i,u.pos)))toast('Chưa có tướng trống ô '+gearTypes[Math.floor(i/10)]);return}
+ 
  if(a==='inspect')return details(i,true,j||0);
  if(a==='hand'){if(focus){focus=null;duel()}return inspectHand(i)}
  if(a==='place'){command=null;focus={kind:'place',id:i,hide:!!j,sac:-1};dismiss();return duel()}
