@@ -6,4 +6,4 @@ Game đấu tướng Tam Quốc một file HTML, chơi trực tiếp trên trìn
 - 8 chủ công: Tào Tháo, Tư Mã Ý, Lưu Bị, Gia Cát Lượng, Tôn Quyền, Tôn Sách, Đổng Trác, Viên Thiệu
 - 10 chương (mỗi chương 5 ải) + Đấu tự do, save tự động trên trình duyệt (localStorage, khóa `ho-phu-dau-tuong-v1`)
 
-Bản hiện tại: v2.7.2 BattleFX (2026-12-24).
+Bản hiện tại: v2.8 Sa Bàn (2026-12-24).
