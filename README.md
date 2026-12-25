@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.2 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.1 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -19,6 +19,7 @@
 ## v4.1
 - SR/SSR Entrance: tướng SR/SSR xuất trận có cut-in riêng, hiệu ứng hạ sân theo bậc.
 
-## v4.2
-- UI trận đánh chuẩn mobile: thanh lệnh nhanh nổi (Quick Bar) khi chọn tướng, tấm chi tiết 2 tab Trong trận/Tiềm năng kèm dải chỉ số, trạng thái và lưới trang bị 4 ô.
-- Chip lượt gọi tướng còn lại + số lá trên tay địch; cân bằng lại vài mật kế (Chông Sắt phản 2, Lôi Đình giật 3, Thủy Công phá tối đa 3 giáp, Phục Binh bỏ cháy) và trang bị giáp.
+## v4.2.1
+- Trả UI trận đấu về bản v4.1 (tấm thông tin trượt từ đáy, không Quick Bar / tấm chi tiết 2 tab / chip phụ).
+- Giữ cân bằng mật kế: Chông Sắt giảm 3 + phản 2, Lôi Đình giật 3 + tăng hồi chiêu (Chủ công +1 giáp), Đoạt Phù địch hết phù thì Chủ công +2 giáp, Thủy Công phá tối đa 3 giáp, Phục Binh bỏ gây cháy.
+- Giữ buff trang bị: Đồng Lân Giáp gắn nhận 3 giáp; Long Đảm Thương/Hổ Phách gắn +1 giáp; Lãnh Nguyệt/Thanh Thông/Phi Sương tăng giáp khi gắn; Hắc Diệu +2 Công khi Chủ công còn tối đa nửa máu.
