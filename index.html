@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.0.2 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.0.3 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -4535,10 +4535,12 @@ function flyingCard(html,origin,dest,duration,hidden,small=false,heavy=false){
 const dropArt=['drop','#ffd269','cards'],ambushArt=['drop','#c98cff','fan'];
 function placeIntro(seq){
  const {args,type,side,old,origin}=seq,[id,pos,hidden,sac]=args;
- const plan=type==='trap',c=CARDS[id],heavy=!plan&&!hidden&&(c.cost>=4||sac>=0);
- const art=plan||hidden?ambushArt:heavy?['ult','#ffd76a','sword']:dropArt;
+ const plan=type==='trap',c=CARDS[id],tier=(!plan&&!hidden&&c)?rarityOf(id):'N';
+ const isSSR=tier==='SSR',isSR=tier==='SR';
+ const heavy=isSSR||isSR||(!plan&&!hidden&&sac>=0);
+ const art=plan||hidden?ambushArt:isSSR?['ult','#ffd76a','crown']:isSR?['ult','#e08cff','sword']:tier==='S'?['drop','#7be8ff','cards']:heavy?['ult','#ffd76a','sword']:dropArt;
  const dest=areaOf(plan?trapFor(side):nodeFor(side,pos)),from=origin||areaOf(document.querySelector(side?'.enemy .supHead':'.own .supHead'));
- const ms=littleTime(heavy?490:410);
+ const ms=littleTime(isSSR?640:isSR?540:heavy?490:410);
  const h=plan?(side?'<div class="trapToken">'+ic('fan')+'</div>':trapShell(id,trapCost(B.p[0]),'',true)):hidden?'<div class="backcard">'+emblem+'</div>':cardShell(id,(B.p[side].ranks&&B.p[side].ranks[id])||0,c.atk,c.hp,'','',true,'','',true);
  if(!plan&&sac>=0){
   const victim=nodeFor(side,sac),v=areaOf(victim);
@@ -4548,10 +4550,24 @@ function placeIntro(seq){
  }
  if(!side)document.querySelector('[data-do="hand:'+(plan?trapCardId(id):id)+'"]')?.classList.add('sent');
  if(plan)announce(side?'Mật kế đã úp':TRAPS[id][0],'Đặt kế',art,ms+650,side);
-  battleSound('deal');if(heavy){realSound('summon',.55,1.1);realSound('blade',.7,.9,.04)}
- sealFX(dest,art,ms+280,0,!plan);
+ battleSound('deal');
+ if(isSSR){
+  if(!minimalMotion()){
+   arenaDim(ms+260,.62,0);
+   cinematic(c.name,c.name+' · XUẤT TRẬN · '+c.skill,side,picture(id),'#ffd76a',littleTime(980),'SSR');
+  }
+  realSound('ult',.82);realSound('summon',.88,.92,.05);realSound('blade',.65,.88,.08);
+ }else if(isSR){
+  if(!minimalMotion()){
+   cinematic(c.name,c.name+' · XUẤT TRẬN · '+c.skill,side,picture(id),'#e08cff',littleTime(760),'SR');
+  }
+  realSound('summon',.82,1.04);realSound('magicS',.62,1.06,.04);
+ }else if(heavy){
+  realSound('summon',.55,1.1);realSound('blade',.7,.9,.04);
+ }
+ sealFX(dest,art,ms+(isSSR?420:280),0,!plan);
  flyingCard(h,from,dest,ms,hidden,plan,heavy);
- seq.landing=dest;seq.art=art;seq.heavySummon=heavy;seq.isHidden=hidden;return ms
+ seq.landing=dest;seq.art=art;seq.heavySummon=heavy;seq.isHidden=hidden;seq.summonTier=tier;return ms
 }
 function revealPlan(ev,seq,dest){
  const i=ev.trap,art=trapArts[i],source=areaOf(trapFor(ev.f)),ms=littleTime(1080);
@@ -5084,20 +5100,34 @@ function aftermath(seq){
  if(type==='cast'&&seq.hit&&card(args[0]).act===6&&old.get(args[1]).armor)tag(args[1],'Vỡ giáp','def');
  if(seq.landing){
   const dest=type==='trap'?trapFor(side):nodeFor(side,args[1]);
+  const sTier=seq.summonTier||'N';
   impact(seq.landing,seq.art,time);
-  if(type==='summon'&&!seq.isHidden){flourish(seq.landing,seq.art[1],'summon',time*1.25);realSound('summon',.75)}
-  shockwave(seq.landing,seq.art[1],time*.85,0,seq.heavySummon?3:2,true);
-  if(seq.heavySummon){
-   skyPillar(seq.landing,'#ffd76a',time*.95,0);
-   screenFlash('#ffd76a',.28,220,0);
-   arenaShake(6,240,0);
+  if(type==='summon'&&!seq.isHidden){flourish(seq.landing,seq.art[1],'summon',time*(sTier==='SSR'?1.45:1.25));realSound('summon',sTier==='SSR'?.95:.75)}
+  shockwave(seq.landing,seq.art[1],time*(sTier==='SSR'?1.05:.85),0,sTier==='SSR'?3:seq.heavySummon?2:1,true);
+  if(sTier==='SSR'){
+   skyPillar(seq.landing,'#ffd76a',time*1.18,0);
+   sealFX(seq.landing,['ult','#ffd76a','crown'],time*1.12,0,false);
+   sparks(seq.landing,'#ffd76a','fury',time*1.15,0);
+   screenFlash('#ffd76a',.32,260,0);
+   arenaShake(7.5,280,0);
+   battleSound('slam');
+  }else if(sTier==='SR'){
+   skyPillar(seq.landing,'#e08cff',time*.92,0);
+   sparks(seq.landing,'#e08cff','drop',time*.92,0);
+   screenFlash('#e08cff',.2,190,0);
+   arenaShake(4.8,200,0);
+   battleSound('land');
+  }else if(seq.heavySummon){
+   skyPillar(seq.landing,'#ffd76a',time*.92,0);
+   screenFlash('#ffd76a',.22,200,0);
+   arenaShake(5,210,0);
    battleSound('slam');
   }else{
    if(seq.isHidden)sealFX(seq.landing,ambushArt,time*.85,0,false);
-   else arenaShake(2.5,140,0);
+   else arenaShake(2.2,130,0);
    battleSound('land');
   }
-  motion(dest,[{transform:'scale(.82)',filter:'brightness(2.2)'},{transform:'scale(1.09)',offset:.34},{transform:'scale(1)'}],time*.56);
+  motion(dest,[{transform:'scale(.8)',filter:'brightness('+(sTier==='SSR'?2.6:2.1)+')'},{transform:'scale('+(sTier==='SSR'?1.13:1.08)+')',offset:.34},{transform:'scale(1)'}],time*.58);
  }
  if(seq.hit){
   if(type==='attack'){realSound('clash',.95,.94+Math.random()*.12);
@@ -5265,12 +5295,12 @@ function warSeal(o,hue,ms,lag,k){
 }
 function cinematic(title,sub,side,portrait,hue,dur,tier='SR'){
  document.querySelectorAll('.warFilm').forEach(x=>x.remove());
- const lord=sub.includes('CHỦ CÔNG')||tier==='ULT';
+ const lord=sub.includes('CHỦ CÔNG')||tier==='ULT',enter=sub.includes('XUẤT TRẬN');
  const clsTier=lord?'tier-SR':tier==='SSR'?'tier-SSR':tier==='SR'?'tier-SR':'tier-S';
  const el=document.createElement('div');el.className='warFilm '+(side?'reverse ':'')+clsTier;
  el.style.setProperty('--fxColor',hue);
- const name=lord?sub.split(' · ').pop():sub.split(' · ')[0];
- const badgeText=lord?'★ TUYỆT KỸ CHỦ CÔNG ★':tier==='SSR'?'★ SSR · CHIẾN PHÁP ★':tier==='SR'?'★ SR · CHIẾN PHÁP ★':'◆ S · CHIẾN PHÁP ◆';
+ const name=lord?sub.split(' · ').pop():enter?(sub.split(' · ')[2]||sub.split(' · ')[0]):sub.split(' · ')[0];
+ const badgeText=lord?'★ TUYỆT KỸ CHỦ CÔNG ★':enter?(tier==='SSR'?'★ SSR · MÃNH TƯỚNG XUẤT TRẬN ★':'★ SR · DANH TƯỚNG XUẤT TRẬN ★'):tier==='SSR'?'★ SSR · CHIẾN PHÁP ★':tier==='SR'?'★ SR · CHIẾN PHÁP ★':'◆ S · CHIẾN PHÁP ◆';
  el.innerHTML='<section class="scrollFilm"><div class="goldDial"></div><div class="goldDial2"></div><div class="warWing">'+portrait+'</div><div class="warText"><small>'+badgeText+'</small><b>'+esc(title)+'</b><span>'+esc(name)+'</span></div><div class="embers"></div></section>';
  $('fx').append(el);
  const d=side?1:-1,frame=el.firstChild,dial1=frame.children[0],dial2=frame.children[1],wing=frame.children[2],words=frame.children[3],emb=frame.children[4];
@@ -5889,7 +5919,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói random mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu random 30 tướng cả 4 phe + 2 trang bị + 1 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.0.2 · GitHub Pages + BGM · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.0.3 · SR/SSR Entrance + GitHub Pages · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
