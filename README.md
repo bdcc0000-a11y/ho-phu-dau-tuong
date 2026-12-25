@@ -1,9 +1,9 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.1 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.2 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
-- `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha (lazy-load theo chiêu thức)
+- `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook Honkai 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
 - `assets/fonts/` — 3 font WOFF2 subset tiếng Việt (`Inter-400`, `Inter-700`, `Lora-700`)
 - `AI_Handoff_Prompt.md` — Prompt chuẩn bàn giao cho mọi AI sửa tiếp chỉ cần gửi `index.html`
@@ -18,3 +18,7 @@
 
 ## v4.1
 - SR/SSR Entrance: tướng SR/SSR xuất trận có cut-in riêng, hiệu ứng hạ sân theo bậc.
+
+## v4.2
+- UI trận đánh chuẩn mobile: thanh lệnh nhanh nổi (Quick Bar) khi chọn tướng, tấm chi tiết 2 tab Trong trận/Tiềm năng kèm dải chỉ số, trạng thái và lưới trang bị 4 ô.
+- Chip lượt gọi tướng còn lại + số lá trên tay địch; cân bằng lại vài mật kế (Chông Sắt phản 2, Lôi Đình giật 3, Thủy Công phá tối đa 3 giáp, Phục Binh bỏ cháy) và trang bị giáp.
