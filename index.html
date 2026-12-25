@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.0.3 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.1 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1448,6 +1448,13 @@ body.reduce .stageEnv{display:none}
 .folioArt .paper .plaque>b{font-size:clamp(17px,2.5vw,28px)}
 @media(max-width:700px){.studyLayout{padding-top:5px}.fGrid .paper .typePill{font-size:11px;padding:2px}}
 #window.lordReview{width:min(100%,525px);font-size:14px}.lordBio{display:flex;gap:14px;align-items:center;margin-bottom:14px}.lordBio .lordface{width:35%;aspect-ratio:1;height:auto;flex:none;background-size:cover;border:1px solid #eabb71;border-radius:5px}.lordBio b{display:block;font:700 23px var(--serif);color:#ffde99}.lordReview small{font-size:12px;color:#bdcbdc}.lordReview>small{display:block;text-align:center}.lordReview .ability b,.lordReview summary{color:#ffdd95}.lordReview summary{padding:12px 0;cursor:pointer}.lordReview details{border-block:1px solid #b4905455}.lordNav{display:flex;gap:8px;padding:10px 0;background:#0d1826;position:sticky;bottom:0}.lordNav button{min-width:46px;min-height:46px;font-size:22px;padding:4px}.lordNav button:nth-child(2){flex:1;font-size:15px}#window.lordReview p{margin:4px 0 10px;line-height:1.4}@media(max-width:500px){#window.lordReview h2{font-size:17px}}
+
+/* === PATCH v4.1: HONKAI VIP VFX (IMPACT FRAME, RGB SPLIT, CAMERA PUNCH, WEBGL LAYER) === */
+#fx canvas.glLayer{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen}
+.arena.hkImpactInv{filter:invert(1) contrast(2.6) saturate(0) brightness(1.18)!important;transition:none!important}
+.arena.hkImpactNeon{filter:contrast(1.85) saturate(2.4) brightness(1.22)!important;transition:none!important}
+.arena.hkRgbSplit{filter:drop-shadow(-3px 0 0 rgba(255,40,90,.82)) drop-shadow(3px 0 0 rgba(40,235,255,.82)) contrast(1.18)!important}
+.hkRift{position:fixed;left:50%;top:50%;width:150vmax;height:5px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent 0%,var(--hue,#ffd76a) 18%,#ffffff 50%,var(--hue,#ffd76a) 82%,transparent 100%);box-shadow:0 0 26px var(--hue,#ffd76a),0 0 58px var(--hue,#ffd76a);mix-blend-mode:screen}
 </style>
 </head>
 <body>
@@ -2594,6 +2601,7 @@ function startBattle(profile,mode='story',rival=2,training=1,seed=Date.now(),cus
  }
  begin(b,0);
  b.ev.length=0;
+ if(typeof loadHK==='function')Object.keys(HK_FLIPBOOKS).forEach(k=>loadHK(k));
  if(typeof preloadVFX==='function')for(const p of b.p)for(const id of[...p.deck,...p.hand,...p.board.filter(Boolean).map(x=>x.id)])if(isUnit(id)&&CARDS[id].act>=40)preloadVFX(CARDS[id].act);
  return b;
 }
@@ -3731,7 +3739,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.0.1</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.1</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -4949,7 +4957,7 @@ async function present(seq){
   realSound('summon',.9);realSound('ult',1,1,.08);realSound('ultLow',.85,1,.1);realSound('buff',.6,1,.16);
   screenFlash('#ffd76a',.34,300,60);
   arenaShake(8,320,100);
-  if(lordRect){flourish(lordRect,'#ffd76a','flag',ms);skyPillar(lordRect,'#ffd76a',ms+200,0);sealFX(lordRect,art,ms+280,0,false);sparks(lordRect,'#ffd76a','fury',ms+220,40)}
+  if(lordRect){flourish(lordRect,'#ffd76a','flag',ms);cameraPunch(lordRect,1.08,420,40);impactFrame('#ffd76a',true,60);HonkaiGL.pulse(lordRect,'#ffd76a',ms+180,2,1.25,40);honkaiFlipbook(lordRect,'ult','#ffd76a',ms+120,40,true,1.15);skyPillar(lordRect,'#ffd76a',ms+200,0);sealFX(lordRect,art,ms+280,0,false);sparks(lordRect,'#ffd76a','fury',ms+220,40)}
   const aff=events.filter(e=>e.pos>=0&&(e.kind==='ult'||e.kind==='buff'||e.kind==='heal')).map(e=>areaOf(nodeFor(e.f,e.pos))).filter(Boolean);
   for(const r of aff){if(lordRect)trace(lordRect,r,art,ms*.34,ms*.54);impact(r,art,ms*.55,ms*.83);warSeal(r,art[1],ms*.57,ms*.75,lId)}
   await shortWait(ms);return;
@@ -5009,6 +5017,185 @@ async function present(seq){
  await shortWait(ms);
 }
 
+/* === v4.1 HONKAI VIP ENGINE: WebGL HDR Shader + 16-Frame Flipbooks + Camera Punch + Impact Frames === */
+const HonkaiGL=(()=>{
+ let glCanvas,gl,prog,uRes,uCenter,uTime,uColor,uKind,uStr,running=false,bursts=[];
+ const VS=`attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+ const FS=`precision mediump float;varying vec2 v;uniform vec2 uRes,uCenter;uniform float uTime,uKind,uStr;uniform vec3 uColor;
+ void main(){
+  vec2 aspect=vec2(uRes.x/max(1.,uRes.y),1.);
+  vec2 d=(v-uCenter)*aspect;
+  float r=length(d),t=clamp(uTime,0.,1.),p=1.-pow(1.-t,3.),fade=clamp((1.-t)*1.85,0.,1.);
+  vec3 col=vec3(0.);
+  // 1. Chromatic Shockwave Distortion Ring (RGB refraction split!)
+  float rad=0.04+p*0.72,w=0.026*(1.-t*.55)+0.008;
+  float rr=exp(-pow((r-(rad+0.012))/w,2.));
+  float rg=exp(-pow((r-rad)/w,2.));
+  float rb=exp(-pow((r-(rad-0.012))/w,2.));
+  col+=vec3(rr*1.15,rg*1.05,rb*1.25)*mix(uColor,vec3(1.),.38)*fade*uStr;
+  // 2. Honkai Anamorphic Lens Flare (horizontal razor streak + core bloom)
+  float hFlare=exp(-abs(d.y)/(0.016*(1.-t*.5)+0.004))*exp(-abs(d.x)*3.2)*fade;
+  float vFlare=exp(-abs(d.x)/(0.016*(1.-t*.5)+0.004))*exp(-abs(d.y)*4.2)*fade*(uKind>1.5?1.:0.45);
+  float core=exp(-r*r/(0.014+p*0.024))*fade*1.35;
+  col+=(hFlare*1.1+vFlare*0.8+core)*mix(uColor,vec3(1.,0.98,0.92),0.65)*uStr;
+  // 3. Spatial Slash Rift for Blade/SSR/Ult (uKind >= 1.0)
+  if(uKind>=0.5){
+  float ang=uKind>1.5?-0.42:0.52;
+  vec2 rd=vec2(d.x*cos(ang)-d.y*sin(ang),d.x*sin(ang)+d.y*cos(ang));
+  float rift=exp(-abs(rd.y)/(0.011*(1.-t*.55)+0.003))*exp(-abs(rd.x)*1.9)*fade;
+  col+=rift*mix(uColor,vec3(1.),0.72)*1.25*uStr;
+  }
+  gl_FragColor=vec4(clamp(col,0.,1.),clamp(max(max(col.r,col.g),col.b),0.,1.));
+ }`;
+ function initGL(){
+  if(gl)return true;
+  try{
+  glCanvas=document.createElement('canvas');glCanvas.className='glLayer';
+  gl=glCanvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false})||glCanvas.getContext('experimental-webgl',{alpha:true});
+  if(!gl)return false;
+  const mk=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh};
+  prog=gl.createProgram();
+  gl.attachShader(prog,mk(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,FS));
+  gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  uRes=gl.getUniformLocation(prog,'uRes');uCenter=gl.getUniformLocation(prog,'uCenter');
+  uTime=gl.getUniformLocation(prog,'uTime');uColor=gl.getUniformLocation(prog,'uColor');
+  uKind=gl.getUniformLocation(prog,'uKind');uStr=gl.getUniformLocation(prog,'uStr');
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  return true;
+  }catch{gl=null;return false}
+ }
+ function hexToRgb(hex){
+  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})/i.exec(hex||'');
+  return m?[parseInt(m[1],16)/255,parseInt(m[2],16)/255,parseInt(m[3],16)/255]:[1,.84,.4];
+ }
+ function step(now){
+  if(!gl||!glCanvas.isConnected||document.hidden){bursts.length=0}
+  if(!bursts.length){if(glCanvas&&glCanvas.isConnected)glCanvas.remove();running=false;return}
+  gl.viewport(0,0,glCanvas.width,glCanvas.height);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(prog);gl.uniform2f(uRes,glCanvas.width,glCanvas.height);
+  bursts=bursts.filter(b=>{
+  const t=(now-b.start)/b.ms;if(t<0)return true;if(t>=1)return false;
+  gl.uniform2f(uCenter,b.cx,1-b.cy);gl.uniform1f(uTime,t);
+  gl.uniform3f(uColor,b.rgb[0],b.rgb[1],b.rgb[2]);
+  gl.uniform1f(uKind,b.kind);gl.uniform1f(uStr,b.str);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;
+  });
+  requestAnimationFrame(step);
+ }
+ return {
+  pulse(o,hue='#ffd76a',ms=520,kind=1,str=1.0,lag=0){
+  if(!o||minimalMotion()||!initGL())return;
+  if(!running){
+   const sc=Math.min(devicePixelRatio||1,1.25);
+   glCanvas.width=Math.max(1,Math.round(innerWidth*sc));glCanvas.height=Math.max(1,Math.round(innerHeight*sc));
+   $('fx').append(glCanvas);running=true;requestAnimationFrame(step);
+  }
+  bursts.push({cx:o.x/Math.max(1,innerWidth),cy:o.y/Math.max(1,innerHeight),rgb:hexToRgb(hue),ms:littleTime(ms),kind,str,start:performance.now()+littleTime(lag)});
+  },
+  clear(){bursts.length=0;if(glCanvas&&glCanvas.isConnected)glCanvas.remove();running=false}
+ };
+})();
+function cameraPunch(o,zoom=1.06,ms=340,delay=0){
+ if(!o||minimalMotion())return;
+ const el=document.querySelector('.arena')||document.querySelector('.practice');if(!el)return;
+ const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+ const ox=clamp(((o.x-r.left)/r.width)*100,12,88),oy=clamp(((o.y-r.top)/r.height)*100,12,88);
+ el.style.transformOrigin=ox.toFixed(1)+'% '+oy.toFixed(1)+'%';
+ motion(el,[
+  {transform:'scale(1)'},
+  {transform:`scale(${zoom})`,offset:.28},
+  {transform:`scale(${(1+(zoom-1)*.45).toFixed(3)})`,offset:.62},
+  {transform:'scale(1)'}
+ ],littleTime(ms),littleTime(delay),'cubic-bezier(.16,1,.3,1)');
+}
+function impactFrame(hue='#ffd76a',heavy=true,delay=0){
+ if(minimalMotion())return;
+ const el=document.querySelector('.arena')||document.querySelector('.practice');if(!el)return;
+ const d=littleTime(delay);
+ setTimeout(()=>{
+  if(heavy){
+  el.classList.add('hkImpactInv');
+  setTimeout(()=>{
+   el.classList.remove('hkImpactInv');el.classList.add('hkImpactNeon','hkRgbSplit');
+   setTimeout(()=>el.classList.remove('hkImpactNeon','hkRgbSplit'),littleTime(95));
+  },littleTime(48));
+  }else{
+  el.classList.add('hkRgbSplit');
+  setTimeout(()=>el.classList.remove('hkRgbSplit'),littleTime(115));
+  }
+ },d);
+}
+function spatialRift(o,hue='#ffd76a',angle=-26,ms=320,delay=0){
+ if(!o||minimalMotion())return;
+ const el=document.createElement('div');el.className='hkRift';
+ el.style.left=o.x+'px';el.style.top=o.y+'px';el.style.setProperty('--hue',hue);
+ $('fx').append(el);
+ const dur=littleTime(ms),d=littleTime(delay);
+ motion(el,[
+  {opacity:0,transform:`translate(-50%,-50%) rotate(${angle}deg) scaleX(.05) scaleY(3)`},
+  {opacity:1,transform:`translate(-50%,-50%) rotate(${angle}deg) scaleX(1.05) scaleY(1.6)`,offset:.22},
+  {opacity:.92,transform:`translate(-50%,-50%) rotate(${angle}deg) scaleX(1.1) scaleY(.7)`,offset:.65},
+  {opacity:0,transform:`translate(-50%,-50%) rotate(${angle}deg) scaleX(1.2) scaleY(.05)`}
+ ],dur,d,'cubic-bezier(.16,1,.3,1)',true);
+ setTimeout(()=>el.remove(),dur+d+60);
+}
+// 12 studio-grade 16-frame Honkai Flipbooks (pure black additive bg, zero cell bleeding!)
+const HK_FLIPBOOKS={
+ slash:'./assets/vfx/hk_slash.webp',cross:'./assets/vfx/hk_cross.webp',pierce:'./assets/vfx/hk_pierce.webp',
+ fire:'./assets/vfx/hk_fire.webp',storm:'./assets/vfx/hk_storm.webp',frost:'./assets/vfx/hk_frost.webp',
+ vortex:'./assets/vfx/hk_vortex.webp',heal:'./assets/vfx/hk_heal.webp',guard:'./assets/vfx/hk_guard.webp',
+ ult:'./assets/vfx/hk_ult.webp',blood:'./assets/vfx/hk_blood.webp',arrows:'./assets/vfx/hk_arrows.webp'
+};
+const _hkImgs={};
+function loadHK(key){
+ const src=HK_FLIPBOOKS[key];if(!src)return null;
+ if(!_hkImgs[key]){const im=new Image();im.src=src;_hkImgs[key]=im;if(im.decode)im.decode().catch(()=>{})}
+ return _hkImgs[key];
+}
+function pickHKStyle(artKind,actId){
+ if(['flame','fury','burn'].includes(artKind))return 'fire';
+ if(['storm','break'].includes(artKind))return 'storm';
+ if(['frost'].includes(artKind))return 'frost';
+ if(['pierce'].includes(artKind))return 'pierce';
+ if(['blood'].includes(artKind))return 'blood';
+ if(['finish','cut'].includes(artKind))return 'cross';
+ if(['bloom','spring','raise'].includes(artKind))return 'heal';
+ if(['guard','rally','scroll'].includes(artKind))return 'guard';
+ if(['seal','steal','drain','tempo','gust'].includes(artKind))return 'vortex';
+ if(['arrows'].includes(artKind))return 'arrows';
+ if(['ult'].includes(artKind))return 'ult';
+ return (actId%3===0)?'cross':'slash';
+}
+function honkaiFlipbook(o,styleKey,hue='#ffd76a',ms=560,lag=0,isSR=false,scaleMul=1){
+ if(!o||minimalMotion())return false;
+ const img=loadHK(styleKey);if(!img)return false;
+ const frames=16,cell=192;
+ const size=clamp(Math.min((o.w||90)*2.55,(o.h||110)*2.15)*(isSR?1.16:1.0)*scaleMul,132,290);
+ const rot=(Math.random()-.5)*.22;
+ inkFX.run(ms,(c,t)=>{
+  if(!img.complete||!img.naturalWidth)return;
+  // Crisp 16-frame Honkai snap timing (NO blurry ghosting cross-fade!)
+  const p=t<.2?t*1.45:t<.65?.29+(t-.2)*.95:.72+(t-.65)*.8;
+  const fi=Math.min(frames-1,Math.floor(limit01(p)*frames));
+  const sc=t<.18?.76+.34*easeOut(t/.18):1.1+t*.1;
+  const w=size*sc,alpha=t<.06?t/.06:t>.82?(1-t)/.18:1;
+  c.save();c.translate(o.x,o.y);c.rotate(rot);
+  c.globalCompositeOperation='lighter';
+  c.globalAlpha=limit01(alpha)*.96;
+  c.drawImage(img,fi*cell,0,cell,cell,-w/2,-w/2,w,w);
+  // Subtle crisp core reinforcement on peak frames
+  if(isSR&&t>.12&&t<.55){
+  c.globalAlpha=limit01(alpha)*.38;
+  c.drawImage(img,fi*cell,0,cell,cell,-w*.56,-w*.56,w*1.12,w*1.12);
+  }
+  c.restore();
+ },lag);
+ return true;
+}
 /* === VFX PROTOTYPE: sprite sheet 5 frame alpha (Bối Quan Tử Chiến / act 6) === */
 const VFX_SHEETS={40:{src:'./assets/vfx/vfx_40.webp',frames:5,cellW:200,cellH:167},41:{src:'./assets/vfx/vfx_41.webp',frames:5,cellW:200,cellH:167},42:{src:'./assets/vfx/vfx_42.webp',frames:5,cellW:200,cellH:167},43:{src:'./assets/vfx/vfx_43.webp',frames:5,cellW:200,cellH:167},44:{src:'./assets/vfx/vfx_44.webp',frames:5,cellW:200,cellH:167},45:{src:'./assets/vfx/vfx_45.webp',frames:5,cellW:200,cellH:167},46:{src:'./assets/vfx/vfx_46.webp',frames:5,cellW:200,cellH:167},47:{src:'./assets/vfx/vfx_47.webp',frames:5,cellW:200,cellH:167},48:{src:'./assets/vfx/vfx_48.webp',frames:5,cellW:200,cellH:167},49:{src:'./assets/vfx/vfx_49.webp',frames:5,cellW:200,cellH:167},50:{src:'./assets/vfx/vfx_50.webp',frames:5,cellW:200,cellH:167},51:{src:'./assets/vfx/vfx_51.webp',frames:5,cellW:200,cellH:167},52:{src:'./assets/vfx/vfx_52.webp',frames:5,cellW:200,cellH:167},53:{src:'./assets/vfx/vfx_53.webp',frames:5,cellW:200,cellH:167},54:{src:'./assets/vfx/vfx_54.webp',frames:5,cellW:160,cellH:134},55:{src:'./assets/vfx/vfx_55.webp',frames:5,cellW:200,cellH:167},56:{src:'./assets/vfx/vfx_56.webp',frames:5,cellW:200,cellH:167},57:{src:'./assets/vfx/vfx_57.webp',frames:5,cellW:200,cellH:167},58:{src:'./assets/vfx/vfx_58.webp',frames:5,cellW:200,cellH:167},59:{src:'./assets/vfx/vfx_59.webp',frames:5,cellW:200,cellH:167},60:{src:'./assets/vfx/vfx_60.webp',frames:5,cellW:200,cellH:167},61:{src:'./assets/vfx/vfx_61.webp',frames:5,cellW:200,cellH:167},62:{src:'./assets/vfx/vfx_62.webp',frames:5,cellW:200,cellH:167},63:{src:'./assets/vfx/vfx_63.webp',frames:5,cellW:200,cellH:167},64:{src:'./assets/vfx/vfx_64.webp',frames:5,cellW:160,cellH:134},65:{src:'./assets/vfx/vfx_65.webp',frames:5,cellW:200,cellH:167},66:{src:'./assets/vfx/vfx_66.webp',frames:5,cellW:200,cellH:167},67:{src:'./assets/vfx/vfx_67.webp',frames:5,cellW:200,cellH:167},68:{src:'./assets/vfx/vfx_68.webp',frames:5,cellW:200,cellH:167},69:{src:'./assets/vfx/vfx_69.webp',frames:5,cellW:200,cellH:167},70:{src:'./assets/vfx/vfx_70.webp',frames:5,cellW:200,cellH:167},71:{src:'./assets/vfx/vfx_71.webp',frames:5,cellW:200,cellH:167},72:{src:'./assets/vfx/vfx_72.webp',frames:5,cellW:200,cellH:167},73:{src:'./assets/vfx/vfx_73.webp',frames:5,cellW:200,cellH:167},74:{src:'./assets/vfx/vfx_74.webp',frames:5,cellW:200,cellH:167},75:{src:'./assets/vfx/vfx_75.webp',frames:5,cellW:200,cellH:167},76:{src:'./assets/vfx/vfx_76.webp',frames:5,cellW:200,cellH:167},77:{src:'./assets/vfx/vfx_77.webp',frames:5,cellW:200,cellH:167},78:{src:'./assets/vfx/vfx_78.webp',frames:5,cellW:200,cellH:167},79:{src:'./assets/vfx/vfx_79.webp',frames:5,cellW:200,cellH:167},80:{src:'./assets/vfx/vfx_80.webp',frames:5,cellW:200,cellH:167},81:{src:'./assets/vfx/vfx_81.webp',frames:5,cellW:200,cellH:167},82:{src:'./assets/vfx/vfx_82.webp',frames:5,cellW:200,cellH:167},83:{src:'./assets/vfx/vfx_83.webp',frames:5,cellW:200,cellH:167},84:{src:'./assets/vfx/vfx_84.webp',frames:5,cellW:200,cellH:167},85:{src:'./assets/vfx/vfx_85.webp',frames:5,cellW:200,cellH:167},86:{src:'./assets/vfx/vfx_86.webp',frames:5,cellW:200,cellH:167},87:{src:'./assets/vfx/vfx_87.webp',frames:5,cellW:200,cellH:167},88:{src:'./assets/vfx/vfx_88.webp',frames:5,cellW:200,cellH:167},89:{src:'./assets/vfx/vfx_89.webp',frames:5,cellW:200,cellH:167},90:{src:'./assets/vfx/vfx_90.webp',frames:5,cellW:200,cellH:167},91:{src:'./assets/vfx/vfx_91.webp',frames:5,cellW:200,cellH:167},92:{src:'./assets/vfx/vfx_92.webp',frames:5,cellW:200,cellH:167},93:{src:'./assets/vfx/vfx_93.webp',frames:5,cellW:200,cellH:167},94:{src:'./assets/vfx/vfx_94.webp',frames:5,cellW:200,cellH:167},95:{src:'./assets/vfx/vfx_95.webp',frames:5,cellW:200,cellH:167},96:{src:'./assets/vfx/vfx_96.webp',frames:5,cellW:200,cellH:167},97:{src:'./assets/vfx/vfx_97.webp',frames:5,cellW:200,cellH:167},98:{src:'./assets/vfx/vfx_98.webp',frames:5,cellW:200,cellH:167},99:{src:'./assets/vfx/vfx_99.webp',frames:5,cellW:200,cellH:167},100:{src:'./assets/vfx/vfx_100.webp',frames:5,cellW:200,cellH:167},101:{src:'./assets/vfx/vfx_101.webp',frames:5,cellW:200,cellH:167},102:{src:'./assets/vfx/vfx_102.webp',frames:5,cellW:200,cellH:167},103:{src:'./assets/vfx/vfx_103.webp',frames:5,cellW:200,cellH:167}};
 const _vfxImgs={};
@@ -5049,43 +5236,53 @@ function spriteVFX(o,act,ms,lag=0,idx=0,count=1,hue='#ffd76a',isSR=false){
    c.globalAlpha=Math.max(0,alpha)*(1-rise)*(.4+.6*Math.abs(Math.sin(t*18+i*2.4)));
    c.fillStyle=i%3?'#ffffff':hue;c.beginPath();c.arc(mx,my,1.1+2.2*(1-rise),0,tau);c.fill();
   }
-  const drawFrame=(fi,aMul,sc)=>{
+   const drawFrame=(fi,aMul,sc)=>{
    if(aMul<=.01)return;
    c.save();c.translate(cx,cy);c.rotate(tilt*(1-t)-.025*t);c.scale(sc,sc*(.96+.04*Math.min(1,t*3)));
+   // Soft elliptical clip eliminates cell-bleed hard edges on 5-frame sheets!
+   c.beginPath();c.ellipse(0,0,w*.44,h*.44,0,0,tau);c.clip();
    c.globalAlpha=Math.max(0,Math.min(.96,alpha*aMul));
    c.drawImage(img,fi*cfg.cellW,0,cfg.cellW,cfg.cellH,-w/2,-h/2,w,h);
    c.restore();
   };
-  // Soft outer bloom layer + cross-faded crisp core
-  c.globalCompositeOperation='screen';
-  drawFrame(f0,.2*(1-blend),1.06);
-  if(f1!==f0)drawFrame(f1,.2*blend,1.06);
+  // Crisp frame snap (reduces slideshow ghosting) + clean outer glow
   c.globalCompositeOperation='lighter';
-  drawFrame(f0,.88*(1-blend),1);
-  if(f1!==f0)drawFrame(f1,.88*blend,1);
+  drawFrame(f0,.82,1);
+  if(f1!==f0&&blend>.55)drawFrame(f1,.35,1.03);
  },lag);
  return true;
 }
 function skillImpact(targets,art,time,hero){
- const id=arts.indexOf(art),hasSheet=!!VFX_SHEETS[id],tier=hero!=null?rarityOf(hero):'N',isSR=tier==='SR'||tier==='SSR';
- if(hasSheet){
-  targets.forEach((r,i)=>spriteVFX(r,id,time*(isSR?1.08:.92),i*52,i,targets.length,art[1],isSR));
-  screenFlash(art[1],isSR?.15:.1,isSR?200:150,time*.18);
-  arenaShake(isSR?8.5:5.5,isSR?280:200,time*.16);
-  if(isSR){battleSound('srImpact');realSound('impact',.85,.9,.05)}
+ const id=arts.indexOf(art),hasSheet=!!VFX_SHEETS[id],tier=hero!=null?rarityOf(hero):'N',isSSR=tier==='SSR',isSR=tier==='SR'||isSSR;
+ const hkStyle=pickHKStyle(art[0],id);
+ const primary=targets[0];
+ // Honkai Signature Direction: Camera Punch-Zoom + Anime Impact Frame + WebGL Chromatic Shockwave!
+ if(primary){
+  cameraPunch(primary,isSSR?1.085:isSR?1.06:1.035,isSSR?420:320,0);
+  if(isSSR||isSR){
+  impactFrame(art[1],isSSR,20);
+  if(['slash','cross','pierce','blood','ult','storm'].includes(hkStyle)){
+   spatialRift(primary,art[1],hkStyle==='pierce'?-8:hkStyle==='storm'?82:-26,isSSR?380:300,10);
+  }
+  }
  }
  targets.forEach((r,i)=>{
   const hue=id===39&&i===1?'#65ffc7':(signatures[hero]?.[1]||art[1]);
   const skind=['lotus','rain','wings'].includes(forms[id])?'bloom':'hit';
-  if(id===12&&hero!==81)impact(r,art,time*.84);
-  else if(hasSheet){
-   sparks(r,hue,skind,time*(isSR?.78:.62),i*52);
-   shockwave(r,hue,time*(isSR?.88:.72),i*52,isSR?3:2,forms[id]==='fire'||skind==='bloom');
-  }else{
-   sparks(r,hue,skind,time*.87);
-   shockwave(r,hue,time*.82,0,2,forms[id]==='fire');
-  }
- })
+  const lag=i*55;
+  // Layer 1: Smooth 16-frame Honkai Flipbook (0 cell-bleeding, 24fps crisp!)
+  honkaiFlipbook(r,hkStyle,hue,time*(isSSR?1.18:isSR?1.05:.92),lag,isSR,targets.length>1?.86:1.05);
+  // Layer 2: GPU WebGL HDR Chromatic Shockwave + Anamorphic Lens Flare
+  HonkaiGL.pulse(r,hue,time*(isSSR?1.15:.95),['slash','cross','pierce','blood'].includes(hkStyle)?1:isSSR?2:0,isSSR?1.18:isSR?.95:.72,lag);
+  // Layer 3: Accent particles & directional shockwave
+  sparks(r,hue,skind,time*(isSR?.82:.65),lag);
+  shockwave(r,hue,time*(isSR?.9:.74),lag,isSSR?3:2,forms[id]==='fire'||skind==='bloom');
+  // Keep subtle masked sprite accent for exclusive acts without overpowering the crisp 16f flipbook
+  if(hasSheet&&isSR)spriteVFX(r,id,time*.85,lag+35,i,targets.length,hue,isSR);
+ });
+ screenFlash(art[1],isSSR?.24:isSR?.16:.1,isSSR?220:160,30);
+ arenaShake(isSSR?9.5:isSR?7.5:5,isSSR?300:220,30);
+ if(isSR){battleSound('srImpact');realSound('impact',.9,.88,.04)}
 }
 function aftermath(seq){
  const {old,events,type,side,args}=seq;
@@ -5105,6 +5302,7 @@ function aftermath(seq){
   if(type==='summon'&&!seq.isHidden){flourish(seq.landing,seq.art[1],'summon',time*(sTier==='SSR'?1.45:1.25));realSound('summon',sTier==='SSR'?.95:.75)}
   shockwave(seq.landing,seq.art[1],time*(sTier==='SSR'?1.05:.85),0,sTier==='SSR'?3:seq.heavySummon?2:1,true);
   if(sTier==='SSR'){
+   cameraPunch(seq.landing,1.07,360,0);impactFrame('#ffd76a',true,0);HonkaiGL.pulse(seq.landing,'#ffd76a',time*1.15,2,1.2,0);honkaiFlipbook(seq.landing,'ult','#ffd76a',time*1.1,0,true,1.1);
    skyPillar(seq.landing,'#ffd76a',time*1.18,0);
    sealFX(seq.landing,['ult','#ffd76a','crown'],time*1.12,0,false);
    sparks(seq.landing,'#ffd76a','fury',time*1.15,0);
@@ -5112,6 +5310,7 @@ function aftermath(seq){
    arenaShake(7.5,280,0);
    battleSound('slam');
   }else if(sTier==='SR'){
+   cameraPunch(seq.landing,1.045,280,0);HonkaiGL.pulse(seq.landing,'#e08cff',time*.95,1,.95,0);honkaiFlipbook(seq.landing,'vortex','#e08cff',time*.95,0,true,.98);
    skyPillar(seq.landing,'#e08cff',time*.92,0);
    sparks(seq.landing,'#e08cff','drop',time*.92,0);
    screenFlash('#e08cff',.2,190,0);
@@ -5217,7 +5416,7 @@ function aftermath(seq){
 }
 
 
-function closeDemo(){document.querySelectorAll('.warFilm').forEach(x=>x.remove());
+function closeDemo(){HonkaiGL.clear();document.querySelectorAll('.warFilm,.hkRift').forEach(x=>x.remove());
  $('fx').classList.remove('demoFX');inkFX.clear()
 }
 async function previewSkill(id,team,reel=false){  inkFX.clear();
@@ -5919,7 +6118,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói random mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu random 30 tướng cả 4 phe + 2 trang bị + 1 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.0.3 · SR/SSR Entrance + GitHub Pages · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.1 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
