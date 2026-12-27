@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.2 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.3 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -15,6 +15,9 @@
 4. Chờ 30 giây mở link `https://<username>.github.io/<repo>/` trên PC hoặc iPhone SE 2!
 
 > **Lưu ý phát hành:** Mở `index.html` tìm `const DEV_CHEAT=true;` và đổi thành `false` nếu muốn tắt mã mở khóa 160 tướng trước khi phát hành công khai.
+
+## v4.3.3 — Effect nhận trang bị mạnh hơn
+- Gắn trang bị: thẻ tướng và thẻ trang bị cùng nâng cao khỏi ô, xoáy quanh nhau một vòng thu hẹp dần rồi nhập vào; hào quang/vệt sáng theo loại trang bị mạnh hơn, đặt xuống có lực kèm vòng sáng/bụi nhỏ dưới chân thẻ và rung bàn nhẹ. Chỉ số vẫn nhảy dần (lerp) + chữ nổi phần tăng; qua AnimationQueue, giảm chuyển động thì gọn, không đổi logic/UI/save.
 
 ## v4.3.2 — Effect gắn trang bị + nâng cấp mưu kế
 - Gắn trang bị: thẻ tướng nâng lên khỏi ô, thẻ trang bị phát sáng theo loại (Vũ khí/Giáp/Ngựa/Ngọc) bay tới nhập vào thẻ tướng, hào quang quanh thẻ, đặt xuống lại; số Công/Máu nhảy dần và chữ nổi +Công/+Máu/+Giáp hiện rõ. Qua AnimationQueue, khóa thao tác, try/finally mở khóa; giảm chuyển động thì gọn.
