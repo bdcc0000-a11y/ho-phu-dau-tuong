@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.4 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.5 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -15,6 +15,11 @@
 4. Chờ 30 giây mở link `https://<username>.github.io/<repo>/` trên PC hoặc iPhone SE 2!
 
 > **Lưu ý phát hành:** Mở `index.html` tìm `const DEV_CHEAT=true;` và đổi thành `false` nếu muốn tắt mã mở khóa 160 tướng trước khi phát hành công khai.
+
+## v4.3.5 — Kết hợp trang bị xịn sò + thẻ kế hoành tráng
+- Gắn trang bị: nền sân tối nhẹ tập trung, ấn chú/vòng sáng xoay dưới thẻ tướng nâng cao phóng lớn làm tâm, thẻ trang bị phát sáng mạnh bay vòng cung để lại vệt sáng dài mềm, hai thẻ khựng đối diện rồi trang bị hóa vệt sáng xoáy nhập vào — bùng sáng, tia kim loại, vòng xung kích, viền thẻ tướng sáng theo loại trang bị, đặt xuống có lực rung nhẹ; chỉ số nhảy + chữ nổi, tiếng gió/nâng trước, "keng" hùng hồn đúng mốc nhập, trầm đặt xuống sau. Tổng ~1,44s.
+- Thẻ kế: úp kế thẻ bay vào ô có lực, ấn sáng lóe, bụi/vòng sáng dưới viền, nền tối nhẹ; lật kích hoạt làm tối nền, thẻ nâng ra giữa bàn phóng lớn xoay lật 3D, vệt sáng quét mặt bài, viền phát sáng theo loại kế, hào quang tia sáng + cột sáng quanh thẻ, bảng thông tin trượt vào sau khi ổn định, giữ đọc rồi thu về phía mục tiêu bùng hiệu ứng. Tiếng xếp lớp gió → giấy lật → chuông/phép → bùng kích hoạt; không lộ kế úp địch trước kích hoạt.
+- Qua AnimationQueue khóa thao tác/try-finally mở khóa, particle tự dọn, giảm chuyển động thì gọn; không đổi logic/UI phẳng/save, bảo vật chương vẫn đã bỏ.
 
 ## v4.3.4 — Effect gắn trang bị đẹp hơn + tiếng keng
 - Bỏ hẳn bảo vật chương: thắng ải không còn tự cấp 6 buff chương, không hiệu ứng trong trận và không hiển thị ở chiến dịch/thông tin trận/kết quả/Hướng dẫn; save cũ có dữ liệu bảo vật chương vẫn mở được và được dọn an toàn. Bảo vật nâng thẻ Khai Mạch Phù/Thông Linh Ấn/Thiên Mệnh Tỷ giữ nguyên.
