@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.4 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.5 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -18,6 +18,9 @@
 
 ## v4.1
 - SR/SSR Entrance: tướng SR/SSR xuất trận có cut-in riêng, hiệu ứng hạ sân theo bậc.
+
+## v4.2.5
+- Sửa kẹt tấm chi tiết tướng khi dùng chiêu tự buff/toàn quân (và úp mật kế từ bảng lệnh): tấm/bảng lệnh thu xuống trước khi hiệu ứng chiêu chạy, không che sân, ra chiêu xong bấm tiếp bình thường.
 
 ## v4.2.4
 - Cân lại bộ bài địch chiến dịch theo chương: ải 1-1 địch toàn N/R, chương 1 tối đa 1–2 S (Boss 1 SR), SR từ chương 3, SSR từ Boss chương 3; độ hiếm địch tăng dần tới chương 10 (Boss cuối 6 S/4 SR/4 SSR). Đấu tự do/Diễn võ giữ nguyên.
