@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.5 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.6 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -18,6 +18,9 @@
 
 ## v4.1
 - SR/SSR Entrance: tướng SR/SSR xuất trận có cut-in riêng, hiệu ứng hạ sân theo bậc.
+
+## v4.2.6
+- Sửa mất hình thẻ mật kế (và trang bị): hình thẻ plate vẽ bằng URL trực tiếp + background đầy đủ trong inline style (không qua biến CSS/shorthand), bỏ z-index âm của lớp hình thẻ, preload 3 plate khi mở game/vào trận; màn thưởng hiện hình thẻ mới nhận. Mặt úp vẫn giữ bí mật.
 
 ## v4.2.5
 - Sửa kẹt tấm chi tiết tướng khi dùng chiêu tự buff/toàn quân (và úp mật kế từ bảng lệnh): tấm/bảng lệnh thu xuống trước khi hiệu ứng chiêu chạy, không che sân, ra chiêu xong bấm tiếp bình thường.
