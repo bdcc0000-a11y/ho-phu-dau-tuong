@@ -17,6 +17,7 @@
 > **Lưu ý phát hành:** Mở `index.html` tìm `const DEV_CHEAT=true;` và đổi thành `false` nếu muốn tắt mã mở khóa 160 tướng trước khi phát hành công khai.
 
 ## v4.3.4 — Effect gắn trang bị đẹp hơn + tiếng keng
+- Bỏ hẳn bảo vật chương: thắng ải không còn tự cấp 6 buff chương, không hiệu ứng trong trận và không hiển thị ở chiến dịch/thông tin trận/kết quả/Hướng dẫn; save cũ có dữ liệu bảo vật chương vẫn mở được và được dọn an toàn. Bảo vật nâng thẻ Khai Mạch Phù/Thông Linh Ấn/Thiên Mệnh Tỷ giữ nguyên.
 - Làm lại effect gắn trang bị: thẻ tướng lấy đà nhẹ rồi nâng thẳng giữ vững làm tâm, thẻ trang bị bay vòng cung quanh thẻ để lại vệt sáng mềm tan dần, khựng trên đỉnh rồi nhập vào; đúng mốc nhập có chớp sáng gọn, tia lửa kim loại, hào quang theo loại trang bị và tiếng “keng” kim loại hùng hồn xếp lớp va chạm thật + trống trầm. Đặt xuống có lực kèm vòng sáng/bụi dưới chân thẻ; chỉ số lerp/chữ nổi giữ nguyên, qua AnimationQueue, giảm chuyển động thì gọn, không đổi logic/UI/save.
 
 ## v4.3.3 — Effect nhận trang bị mạnh hơn

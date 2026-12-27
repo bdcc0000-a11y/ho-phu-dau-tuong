@@ -155,7 +155,7 @@ body.reduce .paper.tierSSR.ssrBoard{animation:none}
 .trait.locked .ic,.trait.locked .words b{color:#acb7c5}
 .trait.lit .ic{color:var(--aqua)}
 .trait.activeSkill{background:#886a3317;border:1px solid #edc9835c;padding:12px}
-.swapgrid,.opponents,.relics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.swapgrid,.opponents{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .unitrow,.rival{padding:5px;gap:9px}
 .unitrow .portrait{width:44px;height:44px}
 .avatar{gap:18px}.avatar .lordface{width:88px;height:88px}
@@ -297,7 +297,7 @@ main.duel{display:grid;grid-template-rows:minmax(0,1fr) 26.5%;overflow:hidden;--
  .collection{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.paper .plaque>b{font-size:13px}.paper .plaque>b.long{font-size:11px}.numbers{font-size:14px;gap:0}.numbers em{font-size:11px}.plaque small{font-size:11px}
  .branches{grid-template-columns:1fr;gap:15px}.node{min-height:75px;margin-top:12px;padding:12px}.node+.node:before{height:12px;top:-13px}
  .avatar{gap:10px}.avatar .lordface{width:70px;height:80px}.avatar h1{font-size:22px}.treeNote{font-size:13px;gap:6px}.treeNote b{font-size:15px}
- .relics{grid-template-columns:1fr}.rival .lordface{width:42px;height:52px}.rival{gap:5px}.unitrow{font-size:12px;gap:4px}
+.rival .lordface{width:42px;height:52px}.rival{gap:5px}.unitrow{font-size:12px;gap:4px}
  #app.duel{--header:50px}#app.duel #top{padding:0 6px}.duel .brand span,.duel .sound{display:none}.battleName{font-size:15px}.battleName .ic{display:none}
  main.duel{--lane:0px;--rail:0px;--d:0;grid-template-rows:minmax(0,1fr) 19%}
  .arena{padding:5px 0;grid-template-rows:minmax(0,1fr) 56px minmax(0,1fr);gap:6px}
@@ -1773,14 +1773,6 @@ function stripGear(p,id){
 }
 
 const chapterOf=i=>CHAPTERS[stageOf(i).ch];
-const RELICS=[
- ['Hổ ấn','sword','Đòn đánh đầu tiên của bạn mỗi lượt tăng 1 sát thương.'],
- ['Long giáp','shield','Chủ công có thêm 5 sinh lực tối đa.'],
- ['Thần tốc','bolt','Khởi đầu mỗi lượt với thêm 1 Hổ phù.'],
- ['Huyết ngọc','heart','Đòn thường của tướng phe ta hồi 1 sinh lực cho chủ công.'],
- ['Kỳ môn','fan','Giảm 1 lượt hồi tất cả chiến pháp, tối thiểu 1 lượt.'],
- ['Liệt hỏa','fire','Tấn công thường lên tướng đã mất máu gây thêm 2 sát thương.']
-];
 const TRAPS=[
  ['Phản tiễn','bow','Trước đòn thường đầu tiên của địch, gây 4 sát thương cho kẻ đánh. Nếu hắn chết, đòn bị hủy.'],
  ['Kim thiền','wing','Cứu tướng đầu tiên sắp tử trận, giữ lại 1 sinh lực và nhận 2 giáp.'],
@@ -2310,7 +2302,6 @@ const skillBonus=(b,u,v)=>{
  if(p.spells>0&&lt(p,3,5))x+=1;
  return x;
 };
-const owns=(p,n)=>p.relic.includes(n);
 const lordLevel=xp=>Math.min(13,1+Math.floor(xp/100));
 const rankOfXp=xp=>xp>=725?3:xp>=475?2:xp>=225?1:0;
 const GEM_NAMES=['Khai Mạch Phù (Bậc I)','Thông Linh Ấn (Bậc II)','Thiên Mệnh Tỷ (Bậc III)'];
@@ -2552,7 +2543,7 @@ function rollCardReward(profile,b,rngFn=Math.random){
  return {card,rate,collectionFull:false};
 }
 function newProfile(){
- return {v:1,lord:0,kits:Array.from({length:4},()=>[]),gear:Array.from({length:4},()=>noGear()),heroes:Array.from({length:8},()=>({xp:0,advanced:[0,0,0],tree:[0,0,0],stage:0,bestStage:0,relic:[],clears:0})),cards:Array(160).fill(0),decks:[[],[],[],[]],owned:[],starter:[false,false,false,false],lordLocked:false,gems:[0,0,0],pity:[0,0,0],rankV:1,wins:0,plays:0,volume:.3,bgmVol:.26,fast:false,less:false,match:null};
+ return {v:1,lord:0,kits:Array.from({length:4},()=>[]),gear:Array.from({length:4},()=>noGear()),heroes:Array.from({length:8},()=>({xp:0,advanced:[0,0,0],tree:[0,0,0],stage:0,bestStage:0,clears:0})),cards:Array(160).fill(0),decks:[[],[],[],[]],owned:[],starter:[false,false,false,false],lordLocked:false,gems:[0,0,0],pity:[0,0,0],rankV:1,wins:0,plays:0,volume:.3,bgmVol:.26,fast:false,less:false,match:null};
 }
 function trainHero(profile,id,branch){
  const h=profile.heroes[id];
@@ -2613,7 +2604,7 @@ function startBattle(profile,mode='story',rival=2,training=1,seed=Date.now(),cus
  if(rival===lord)rival=(lord+1)%8;
  const sc=stage>=0?enemyScale(stage):null;
  for(let f=0;f<2;f++){
-  const l=f?rival:lord,g=l>>1,rel=!f&&stage!==-1?[...hero.relic]:[];
+  const l=f?rival:lord,g=l>>1;
   const deck=f?buildEnemyDeck(g,stage>=0?stage+1:1,enemyCfg?enemyCfg.mustCards:[],l,stage):profile.decks[g].slice();
   if(!f)b.startDeck=deck.slice();
   const playerUnits=b.startDeck.filter(isUnit);
@@ -2624,9 +2615,9 @@ function startBattle(profile,mode='story',rival=2,training=1,seed=Date.now(),cus
   const tree=mode==='lab'?[0,0,0]:f?(stage===-1?ranks(hero):sc.tr):ranks(hero);
   const hasT=(br,ti)=>tree[br]>ti;
   const sideLv=mode==='lab'?1:f?sum(tree)+1:lv;
-  const max=17+(sideLv-1)+(l===1&&hasT(2,0)?4:0)+(l===2&&hasT(0,0)?4:0)+(l===4&&hasT(2,0)?3:0)+(l===6&&hasT(2,0)?5:0)+(l===7&&hasT(2,0)?3:0)+(rel.includes(1)?5:0)+(f&&sc?sc.hpBonus:0);
+  const max=17+(sideLv-1)+(l===1&&hasT(2,0)?4:0)+(l===2&&hasT(0,0)?4:0)+(l===4&&hasT(2,0)?3:0)+(l===6&&hasT(2,0)?5:0)+(l===7&&hasT(2,0)?3:0)+(f&&sc?sc.hpBonus:0);
   const startArmor=(l===4&&hasT(2,0))?2:0;
-  const p={lord:l,f,pos:-1,gear:noGear(),hp:max,max,armor:startArmor,tree,relic:rel,lv:sideLv,ranks:ranksMap,board:Array(5).fill(null),hand:[],deck:shuffle(b,deck),grave:[],trap:null,fatigue:0,mana:3,cap:3,summons:0,attacks:0,spells:0,kill:false,placed:0,ultUsed:false,swaps:0,reinforceUsed:0};
+  const p={lord:l,f,pos:-1,gear:noGear(),hp:max,max,armor:startArmor,tree,lv:sideLv,ranks:ranksMap,board:Array(5).fill(null),hand:[],deck:shuffle(b,deck),grave:[],trap:null,fatigue:0,mana:3,cap:3,summons:0,attacks:0,spells:0,kill:false,placed:0,ultUsed:false,swaps:0,reinforceUsed:0};
   b.p.push(p);
  }
  for(const p of b.p){
@@ -2829,7 +2820,7 @@ function spawn(b,p,id,pos,hidden=false,tribute=false,vanguard=false,revived=fals
 function begin(b,f){
  const p=b.p[f];b.side=f;if(b.won===null&&b.round>1&&b.p.every(q=>!fields(q).length&&![...q.hand,...q.deck].some(isUnit))){b.won=b.p[0].hp===b.p[1].hp?2:(b.p[0].hp>b.p[1].hp?0:1);b.endReason=b.won===2?'Hết tướng hai bên, sinh lực chủ công ngang nhau — hòa trận.':'Hết tướng hai bên, phân định theo sinh lực chủ công.';log(b,b.endReason);return}p.summons=0;p.attacks=0;p.spells=0;p.kill=false;p.swaps=0;p.surviveBuff=false;p.hideRefund=false;p.rushHeal=false;p.ultShield=false;if(b.round>1||f===1)b.mulligan=false;
  const stInfo=b.stage>=0?stageOf(b.stage):null;
- p.cap=Math.min(7,2+b.round)+Number(owns(p,2))+Number(b.round===1&&(lt(p,0,4)||lt(p,3,3)||lt(p,5,1)||(stInfo&&stInfo.rule==='endgame')))-Number(f===1&&b.stage===0&&b.round===1);
+ p.cap=Math.min(7,2+b.round)+Number(b.round===1&&(lt(p,0,4)||lt(p,3,3)||lt(p,5,1)||(stInfo&&stInfo.rule==='endgame')))-Number(f===1&&b.stage===0&&b.round===1);
  if(f&&b.round===1&&b.stage!==0)p.cap++;p.mana=p.cap;
  if(b.round>1){
   const need=Math.min(5,8-p.hand.length);
@@ -3017,10 +3008,10 @@ function forecast(b,u,v){
  if(has(u,27)&&v.armor)dmg++;
  if(has(u,28)&&p.trap!==null)dmg++;
  const stF=b.stage>=0?stageOf(b.stage):null;
- if(first)dmg+=Number(lt(p,0,0))+Number(owns(p,0))+Number(p.lord===5)+2*Number(lt(p,4,1)&&p.hand.length>=5)+Number(lt(p,6,7)&&p.armor>0)+Number(stF&&stF.rule==='vanguard');
+ if(first)dmg+=Number(lt(p,0,0))+Number(p.lord===5)+2*Number(lt(p,4,1)&&p.hand.length>=5)+Number(lt(p,6,7)&&p.armor>0)+Number(stF&&stF.rule==='vanguard');
  if(v.id!=null&&v.hp<v.max&&stF&&stF.rule==='fervor')dmg++;
  if(v.id==null)dmg+=2*Number(has(u,2))+2*Number(lt(p,5,3))+2*Number(lt(p,7,5)&&fields(p).length>fields(b.p[1-u.f]).length);
- if(v.id!=null&&v.hp<v.max&&(owns(p,5)||lt(p,0,2)))dmg+=2;
+ if(v.id!=null&&v.hp<v.max&&lt(p,0,2))dmg+=2;
  if(v.id!=null&&v.hp>u.hp&&lt(p,5,5))dmg+=2;
  if(has(u,18)&&u.born===b.round)dmg+=2;
  if(u.born===b.round&&!u.lead&&!u.hidden&&lt(p,5,0))dmg++;
@@ -3066,7 +3057,6 @@ function attack(b,u,v){
  if(u.hp>0&&has(u,38))u.wait=Math.max(0,u.wait-1);
  u.elite=u.elite||{};u.elite.atkCount=(u.elite.atkCount||0)+1;eliteAttack(b,u,v,dealt);
  if(has(u,9))heal(b,u,2);if(u.hp>0&&worn(p,u,31))heal(b,u,1);
- if(owns(p,3))heal(b,p,1);
  inspire(b,p,(firstAtk?'A':'')+(v.id==null?'J':''),u);
  log(b,label(u)+' đánh '+label(v)+' · −'+dealt);
  return true;
@@ -3076,7 +3066,7 @@ function cast(b,u,v){
  const c=card(u),p=b.p[u.f],e=b.p[1-u.f],d=power(c);
  reveal(b,u);u.ready=false;
  const first=p.spells++===0;
- u.wait=Math.max(1,c.cd-Number(first&&p.lord===3)-Number(owns(p,4))-Number(has(u,23))-Number(Boolean(u.elite&&u.elite.cdDiscount)));if(u.elite)u.elite.cdDiscount=0;
+ u.wait=Math.max(1,c.cd-Number(first&&p.lord===3)-Number(has(u,23))-Number(Boolean(u.elite&&u.elite.cdDiscount)));if(u.elite)u.elite.cdDiscount=0;
  if(!b.stats)b.stats={dmg:0,kills:0,skills:0,traps:0};
  if(u.f===0)b.stats.skills++;
  log(b,c.name+' · '+c.skill);flash(b,u,c.skill,'spell');
@@ -3583,13 +3573,9 @@ function finish(profile,b,rngFn=Math.random){
  if(won&&b.mode==='story'&&b.stage===h.stage){
   const stDone=stageOf(b.stage);
   if(stDone.boss){
-   h.relic=[];
    if(b.stage>=STAGES.length-1){h.clears++;h.stage=0;b.chapterCleared=stDone.ch;b.allCleared=true}
    else{h.stage=b.stage+1;b.chapterCleared=stDone.ch}
   }else{
-   // Bảo vật chương tự cấp ngẫu nhiên, không còn màn lựa chọn phần thưởng.
-   const pool=[0,1,2,3,4,5].filter(x=>!h.relic.includes(x));
-   if(pool.length){const n=pool[Math.min(pool.length-1,Math.floor(clampRng(rngFn())*pool.length))];h.relic.push(n);b.chapterRelic=n}
    h.stage=Math.min(STAGES.length-1,h.stage+1);
   }
  }
@@ -3992,7 +3978,7 @@ function journey(){
  '<div class="chStrip">'+tabs+'</div>'+
  '<div class="chBanner"><div><b>Chương '+(ch.id+1)+': '+ch.name+' ('+ch.stages.length+' ải)</b><small>'+ch.desc+'</small></div><div class="chBoss">'+face(bossLord.id)+'<div><small>BOSS CHƯƠNG '+(ch.id+1)+'</small><b>'+bossLord.name+'</b></div></div><span class="chState">'+(chCleared?'Đã hoàn thành':chUnlocked?'Đang chinh phạt':'Chưa mở khóa')+'</span></div>'+
  '<div class="quests">'+list+'</div>'+
- '<h2>Bảo vật chương hiện tại ('+h.relic.length+'/6)</h2><div class="relics">'+(h.relic.map(i=>'<div class="trait">'+ic(RELICS[i][1])+words(RELICS[i][0],RELICS[i][2])+'</div>').join('')||'<p>Thắng ải trong chương hiện tại sẽ tự nhận ngẫu nhiên 1 bảo vật chương (làm mới khi sang chương mới).</p>')+'</div></div>';
+ '</div>';
 }
 function versus(){
  const test=duelMode==='lab';
@@ -4006,7 +3992,7 @@ function showHelp(){
  '<h3>2 · Triệu hồi hoặc úp bài</h3><p>Mỗi bên bắt đầu với một tướng tiên phong và 5 thẻ trên tay. Bên đi sau được thêm 6 giáp cho tiên phong và 1 Hổ phù lượt đầu, trừ ải mở màn. Mỗi lượt gọi tối đa 2 tướng. Số trên góc thẻ trong tay là chi phí. Thẻ giá 4–5 có thể hiến tế một đồng minh để giảm 3 phí.</p><p>Úp bài để giấu danh tính và nhận 1 giáp. Tướng úp chờ đến lượt sau mới hành động. Địch phải nhắm vào quân úp hoặc Hộ vệ trước. Nếu bị đánh thường khi đang úp, tướng lật lên và tăng 1 sát thương phản đòn.</p>'+
  bondGuide()+'<h3>Độ hiếm & chiêu độc quyền</h3><p>Mỗi phe có 4 tướng SSR, 4 SR, 8 S, 12 R và 12 N (tổng 16 SSR · 16 SR · 32 S · 48 R · 48 N), viền thẻ báo độ hiếm (N xám · R xanh dương · S tím · SR vàng phát sáng · SSR đỏ-vàng, lên sân viền nhấp nháy) và lọc được trong mục Bộ bài. 16 tướng đầu mỗi phe có chiến pháp độc quyền riêng và nội tại độc quyền riêng mở sẵn ngay từ đầu; vài tướng nổi tiếng được nâng độ hiếm vẫn dùng chiêu hiện tại. Tổng cộng 104 chiến pháp và 108 nội tại. Lọc thẻ bằng mục Chiêu độc quyền hoặc xem trong Diễn võ.</p>'+'<h3>Mật kế & thiên phú cao</h3><p>Có 20 mật kế chia theo thời điểm kích hoạt: khi địch đánh thường, khi địch dùng chiến pháp (chiêu phá kế không kích hoạt nhóm này), khi địch gọi hoặc úp tướng, cùng các kế cứu mạng/chặn đòn/lật bài cũ. Xem đủ 20 mật kế và 40 trang bị trong Đồ giám. Chủ công lên tối đa cấp 13, nhận tối đa 12 điểm thiên phú; mỗi nhánh học tối đa 6 bậc, học đủ 3 bậc đầu sẽ mở 3 bậc cao của nhánh đó.</p>'+'<h3>3 · Chọn cách ra đòn</h3><p>Chạm vào tướng trên sân hoặc thẻ tướng trên tay để mở tấm thông tin trượt từ đáy: xem độ hiếm, chiến pháp và mọi nội tại (nội tại chưa mở ghi rõ bảo vật cần dùng), rồi bấm Đánh / Chiến pháp / Đổi ô hoặc Triệu hồi / Úp bài / Hiến tế ngay trong tấm; chạm ngoài tấm hoặc nút Hủy để đóng. Chọn Đánh hoặc Chiến pháp rồi chọn mục tiêu. Viền xanh báo tướng sẵn sàng. Biểu tượng màu ở góc trái là chiến pháp, số cạnh mũi tên tròn là lượt chờ. Mỗi tướng chỉ có một hành động trong lượt. Đòn thường chịu phản kích kể cả khi đối phương ngã xuống. Chiến pháp không bị phản đòn. Hiệu ứng đánh lan có thể chạm tuyến sau.</p>'+
  '<h3>4 · Mật kế & Quân trang trên tay</h3><p>Khi rút trúng Mật kế trên tay, chạm lá để úp vào ô Mật kế (mỗi bên giữ tối đa 1 kế hoạt động trên sân, tự lật khi thỏa điều kiện). Thẻ chưa dùng cuối lượt sẽ tự xáo lại vào bộ bài để bốc 5 lá mới ở lượt kế. Khi địch có kế úp, cân nhắc dùng tướng yếu dò trước.</p>'+
- '<h3>5 · Kết lượt</h3><p>Cuối mỗi lượt, toàn bộ bài chưa dùng trên tay được bỏ lại vào bộ bài, xáo đều và bốc mới 5 lá ở đầu lượt sau (giữ thêm bài rút trong lượt địch, tối đa 8 lá). Hổ phù làm mới từ 3 đến 7, không tích lũy. Nếu cạn sạch cả bộ bài lẫn tay bài, đầu lượt mất 2, 4, 6… sinh lực xuyên giáp.</p><h3>Bảo vật nâng thẻ · mở nội tại tuần tự</h3><p>Thẻ tướng không có cấp. Nội tại đầu tiên mở sẵn; ba nội tại còn lại mở bằng bảo vật theo thứ tự bắt buộc: <b>Khai Mạch Phù (Bậc I)</b> — mở mạch, khai thông nội tại thứ 2; <b>Thông Linh Ấn (Bậc II)</b> — ấn thông linh, mở nội tại thứ 3; <b>Thiên Mệnh Tỷ (Bậc III)</b> — ngọc tỷ thiên mệnh, mở nội tại thứ 4, hiếm nhất. Chưa mở bậc trước thì không mở được bậc sau, dù đã nhặt sẵn bảo vật bậc cao — cứ giữ trong kho chờ. Bảo vật bậc cao không thay được bậc thấp. Vào chi tiết thẻ trong Bộ bài để mở, thẻ hiện dấu ★ theo bậc đã nâng. Phân tầng độ hiếm ở bậc III: tướng S bậc III vào trận +1 giáp, tướng SR bậc III +1 giáp và +1 máu tối đa, tướng SSR bậc III +2 giáp và +1 máu tối đa; tướng N/R bậc III giữ nguyên, bảo vật bậc II/III vẫn dùng được cho mọi tướng.</p><p>Thắng ải thường quay độc lập: Khai Mạch Phù (Bậc I) 30%, Thông Linh Ấn (Bậc II) 15%, Thiên Mệnh Tỷ (Bậc III) 5%. Thắng Boss chương chắc chắn 1 Thông Linh Ấn, thêm 50% Khai Mạch Phù và 15% Thiên Mệnh Tỷ. Thắng Đấu tự do: Bậc I 20%, II 8%, III 2%. Thua, Diễn võ và nhận thua không rớt bảo vật. Hồ sơ mới bắt đầu với 0 bảo vật. Đánh lại ải đã qua thưởng giảm rõ (bảo vật 15/7/2%, thẻ 15%/Boss 25%, EXP một nửa; Boss đánh lại không chắc chắn Thông Linh Ấn). Trong Kho bảo vật có thể hợp thành 3 bậc thấp thành 1 bậc cao, phân tách 1 bậc cao thành 2 bậc thấp; chi tiết thẻ có nút thu hồi bảo vật đã nâng để hoàn lại đủ. Thắng ải cũng tự nhận ngẫu nhiên 1 bảo vật chương (hiệu ứng riêng trong chương), không còn màn lựa chọn phần thưởng.</p><p>Bảo hộ độ hiếm: mỗi lần rớt tướng không ra S trở lên thì tỷ lệ S tăng thêm 3% (gốc 15%), không ra SR trở lên thì tỷ lệ SR tăng thêm 1,5% (gốc 7%), không ra SSR thì tỷ lệ SSR tăng thêm 0,75% (gốc 3%); trận không rớt tướng không tích bảo hộ. Ra bậc nào thì tích lũy bậc đó và bậc thấp hơn về gốc. 30 lần rớt tướng liên tiếp không ra S thì lần tiếp theo chắc chắn S trở lên; 60 lần không ra SR chắc chắn SR trở lên; 90 lần không ra SSR chắc chắn SSR. Tiến trình xem trong Kho bảo vật.</p></div>','guide',true);
+ '<h3>5 · Kết lượt</h3><p>Cuối mỗi lượt, toàn bộ bài chưa dùng trên tay được bỏ lại vào bộ bài, xáo đều và bốc mới 5 lá ở đầu lượt sau (giữ thêm bài rút trong lượt địch, tối đa 8 lá). Hổ phù làm mới từ 3 đến 7, không tích lũy. Nếu cạn sạch cả bộ bài lẫn tay bài, đầu lượt mất 2, 4, 6… sinh lực xuyên giáp.</p><h3>Bảo vật nâng thẻ · mở nội tại tuần tự</h3><p>Thẻ tướng không có cấp. Nội tại đầu tiên mở sẵn; ba nội tại còn lại mở bằng bảo vật theo thứ tự bắt buộc: <b>Khai Mạch Phù (Bậc I)</b> — mở mạch, khai thông nội tại thứ 2; <b>Thông Linh Ấn (Bậc II)</b> — ấn thông linh, mở nội tại thứ 3; <b>Thiên Mệnh Tỷ (Bậc III)</b> — ngọc tỷ thiên mệnh, mở nội tại thứ 4, hiếm nhất. Chưa mở bậc trước thì không mở được bậc sau, dù đã nhặt sẵn bảo vật bậc cao — cứ giữ trong kho chờ. Bảo vật bậc cao không thay được bậc thấp. Vào chi tiết thẻ trong Bộ bài để mở, thẻ hiện dấu ★ theo bậc đã nâng. Phân tầng độ hiếm ở bậc III: tướng S bậc III vào trận +1 giáp, tướng SR bậc III +1 giáp và +1 máu tối đa, tướng SSR bậc III +2 giáp và +1 máu tối đa; tướng N/R bậc III giữ nguyên, bảo vật bậc II/III vẫn dùng được cho mọi tướng.</p><p>Thắng ải thường quay độc lập: Khai Mạch Phù (Bậc I) 30%, Thông Linh Ấn (Bậc II) 15%, Thiên Mệnh Tỷ (Bậc III) 5%. Thắng Boss chương chắc chắn 1 Thông Linh Ấn, thêm 50% Khai Mạch Phù và 15% Thiên Mệnh Tỷ. Thắng Đấu tự do: Bậc I 20%, II 8%, III 2%. Thua, Diễn võ và nhận thua không rớt bảo vật. Hồ sơ mới bắt đầu với 0 bảo vật. Đánh lại ải đã qua thưởng giảm rõ (bảo vật 15/7/2%, thẻ 15%/Boss 25%, EXP một nửa; Boss đánh lại không chắc chắn Thông Linh Ấn). Trong Kho bảo vật có thể hợp thành 3 bậc thấp thành 1 bậc cao, phân tách 1 bậc cao thành 2 bậc thấp; chi tiết thẻ có nút thu hồi bảo vật đã nâng để hoàn lại đủ.</p><p>Bảo hộ độ hiếm: mỗi lần rớt tướng không ra S trở lên thì tỷ lệ S tăng thêm 3% (gốc 15%), không ra SR trở lên thì tỷ lệ SR tăng thêm 1,5% (gốc 7%), không ra SSR thì tỷ lệ SSR tăng thêm 0,75% (gốc 3%); trận không rớt tướng không tích bảo hộ. Ra bậc nào thì tích lũy bậc đó và bậc thấp hơn về gốc. 30 lần rớt tướng liên tiếp không ra S thì lần tiếp theo chắc chắn S trở lên; 60 lần không ra SR chắc chắn SR trở lên; 90 lần không ra SSR chắc chắn SSR. Tiến trình xem trong Kho bảo vật.</p></div>','guide',true);
 }
 
 const artTile=i=>'<i aria-hidden="true" class="gPic plate" style="background-image:url(\'./assets/img/plate'+Math.floor(i/20)+'.webp\');background-size:500% 400%;background-repeat:no-repeat;background-position:'+i%5*25+'% '+((Math.floor(i/5)%4)*100/3)+'%"></i>';
@@ -6199,9 +6185,8 @@ function showResult(){
  const line=B.gaveUp?'Đã rút khỏi trận. Không nhận thưởng.':B.mode==='lab'?'Trận Diễn võ không ảnh hưởng tiến trình.':r?(r.xp?'Chủ công nhận '+r.xp+' EXP':'Chủ công đã đạt cấp tối đa')+(r.lv?' · Tăng một cấp chủ công!':''):'';
  const replayLine=r&&r.replay?'<p class="info">Đánh lại ải đã qua: thưởng giảm (bảo vật 15/7/2%, thẻ '+(stageOf(B.stage).boss?'25':'15')+'%, EXP một nửa; Boss đánh lại không chắc chắn Thông Linh Ấn).</p>':'';
  const gemLine=r&&win&&B.mode!=='lab'?(gemTxt?'<p class="good">★ Rớt bảo vật nâng thẻ: <b>'+gemTxt+'</b>'+' — vào Bộ bài, mở chi tiết thẻ để nâng tuần tự I → II → III.</p>':'<p class="info">Trận này không rớt bảo vật nâng thẻ.</p>'):'';
- const relicLine=B.chapterRelic!=null?'<p class="good">★ Nhận bảo vật chương: <b>'+RELICS[B.chapterRelic][0]+'</b> — '+RELICS[B.chapterRelic][2]+'</p>':'';
  const cardLine=r?.card!=null?'<div class="setArt">'+anyCardShell(r.card)+'</div><p class="good">★ Nhận thẻ mới: <b>'+cardName(r.card)+'</b> · '+(isUnit(r.card)?'Tướng '+rarityOf(r.card)+' · '+FACTIONS[CARDS[r.card].f]:isGear(r.card)?'Trang bị '+gearTypes[Math.floor(gearIdx(r.card)/10)]:'Mật kế')+'</p>':r?.collectionFull?'<p class="good">★ Đã đủ bộ sưu tập 220 thẻ, không còn thẻ mới để nhận.</p>':win&&B.mode!=='lab'&&!B.gaveUp?'<p class="info">Không nhận thẻ mới lần này'+(r&&r.rate!=null?' (tỷ lệ thẻ '+(Math.round(r.rate*100))+'%)':'')+'.</p>':'<p class="info">Không nhận thẻ mới.</p>';
- const rewardBox='<div class="rewardBox"><h3>Phần thưởng trận này</h3>'+cardLine+(B.mode==='lab'||B.gaveUp?'<p class="info">Không nhận bảo vật / EXP.</p>':gemLine+relicLine+'<p>'+(r&&r.xp?'EXP Chủ công +'+r.xp:'EXP Chủ công +0')+(r&&r.lv?' · Tăng một cấp chủ công!':'')+'</p>')+'</div>';
+ const rewardBox='<div class="rewardBox"><h3>Phần thưởng trận này</h3>'+cardLine+(B.mode==='lab'||B.gaveUp?'<p class="info">Không nhận bảo vật / EXP.</p>':gemLine+'<p>'+(r&&r.xp?'EXP Chủ công +'+r.xp:'EXP Chủ công +0')+(r&&r.lv?' · Tăng một cấp chủ công!':'')+'</p>')+'</div>';
  const bonus=replayLine+rewardBox;
  const st=B.stats||{dmg:0,kills:0,skills:0,traps:0};
  const stHtml='<div class="statRow"><div class="statBox"><b>'+st.dmg+'</b><small>Sát thương</small></div><div class="statBox"><b>'+st.kills+'</b><small>Hạ tướng</small></div><div class="statBox"><b>'+st.skills+'</b><small>Chiến pháp</small></div><div class="statBox"><b>'+st.traps+'</b><small>Mật kế</small></div></div>';
@@ -6311,7 +6296,7 @@ function parseSave(raw){
   if(h.bestStage===undefined)h.bestStage=h.clears>0?STAGES.length:h.stage;
   if(h.advanced===undefined)h.advanced=[0,0,0];
   if(!arr(h.advanced,3)||!h.advanced.every((n,i)=>num(n,3)&&(!n||h.tree?.[i]===3)))return null;
-  if(!num(h.xp,1200)||!num(h.stage,STAGES.length-1)||!num(h.bestStage,STAGES.length)||!num(h.clears)||!arr(h.tree,3)||!h.tree.every(n=>num(n,3))||sum(ranks(h))>lordLevel(h.xp)-1||!Array.isArray(h.relic)||h.relic.length>6||new Set(h.relic).size!==h.relic.length||!h.relic.every(n=>num(n,5)))return null;
+  if(!num(h.xp,1200)||!num(h.stage,STAGES.length-1)||!num(h.bestStage,STAGES.length)||!num(h.clears)||!arr(h.tree,3)||!h.tree.every(n=>num(n,3))||sum(ranks(h))>lordLevel(h.xp)-1||(h.relic!==undefined&&(!Array.isArray(h.relic)||h.relic.length>6||new Set(h.relic).size!==h.relic.length||!h.relic.every(n=>num(n,5)))))return null;
  }
  if(x.gear===undefined)x.gear=Array.from({length:4},()=>noGear());
  if(!arr(x.gear,4)||!x.gear.every((g,f)=>validGear(g,f)))return null;
@@ -6330,7 +6315,7 @@ function parseSave(raw){
   }
  }
  // Sở hữu thẻ + khóa chủ công: migrate save cũ an toàn, không mất bộ bài/tiến trình.
- const hasProgress=x.plays>0||x.wins>0||x.heroes.some(h=>h.xp>0||h.stage>0||h.clears>0||sum(ranks(h))>0||h.relic.length)||x.cards.some(v=>v>0)||!!x.match;
+ const hasProgress=x.plays>0||x.wins>0||x.heroes.some(h=>h.xp>0||h.stage>0||h.clears>0||sum(ranks(h))>0||(h.relic?.length||0))||x.cards.some(v=>v>0)||!!x.match;
  const ensureMainDeck=()=>{
   const main=x.decks[(x.lord>>1)%4];
   if(!main.length){
@@ -6390,6 +6375,7 @@ function parseSave(raw){
   x.cards=x.cards.map(rankOfXp);
   delete x.books;x.rankV=1;
  }
+ for(const h of x.heroes)delete h.relic;
  const b=x.match;
  if(b){
   // Drop incompatible legacy 20-card mid-match state cleanly while preserving full profile progress
@@ -6410,7 +6396,7 @@ function parseSave(raw){
    }
    if(Array.isArray(b.options)&&b.options.length){
     const h=x.heroes[b.p?.[0]?.lord];
-    if(h&&h.stage===b.stage&&!h.relic.includes(b.options[0])){h.relic.push(b.options[0]);b.chapterRelic=b.options[0];h.stage=Math.min(STAGES.length-1,h.stage+1)}
+    if(h&&h.stage===b.stage){h.stage=Math.min(STAGES.length-1,h.stage+1)}
     delete b.options;
    }
    if(b.reward&&typeof b.reward==='object'){b.reward.gems=[0,0,0];delete b.reward.books;delete b.reward.up}
@@ -6418,7 +6404,7 @@ function parseSave(raw){
   }
   for(let i=0;i<2;i++){
    const p=b.p[i];if(p.gear===undefined)p.gear=noGear();if(!validGear(p.gear,p.lord>>1))return null;
-   if(!arr(p.tree,3)||!p.tree.every(n=>num(n,6))||sum(p.tree)>12||!num(p.lv,13,1)||!num(p.cap,10)||!num(p.fatigue)||p.relic.some(x=>!num(x,5))||p.f!==i||!num(p.lord,7)||!arr(p.board,5)||!cardIds(p.deck)||!ids(p.grave)||!cardIds(p.hand)||p.hand.length>8||!arr(p.tree,3)||!ids(p.relic)||!num(p.mana,10)||!num(p.max,65,1)||!num(p.hp,p.max)||!num(p.armor,12)||!num(p.summons,2)||!(p.trap===null||num(p.trap,TRAPS.length-1)))return null;
+   if(!arr(p.tree,3)||!p.tree.every(n=>num(n,6))||sum(p.tree)>12||!num(p.lv,13,1)||!num(p.cap,10)||!num(p.fatigue)||(p.relic!==undefined&&(!Array.isArray(p.relic)||p.relic.some(x=>!num(x,5))))||p.f!==i||!num(p.lord,7)||!arr(p.board,5)||!cardIds(p.deck)||!ids(p.grave)||!cardIds(p.hand)||p.hand.length>8||!arr(p.tree,3)||(p.relic!==undefined&&!ids(p.relic))||!num(p.mana,10)||!num(p.max,65,1)||!num(p.hp,p.max)||!num(p.armor,12)||!num(p.summons,2)||!(p.trap===null||num(p.trap,TRAPS.length-1)))return null;
    const all=[...p.hand,...p.grave,...p.deck];
    for(const [slot,u] of p.board.entries())if(u){if(!u.elite||typeof u.elite!=='object')u.elite={};if(u.lead===undefined)u.lead=u.born===1&&slot===2&&b.round===1;if(typeof u.lead!=='boolean')return null;
     if(u.wait==null||!Number.isSafeInteger(u.wait))u.wait=0;
@@ -6428,6 +6414,14 @@ function parseSave(raw){
    if(all.length>DECK_SIZE||new Set(all).size!==all.length||!p.ranks||typeof p.ranks!=='object'||!all.filter(isUnit).every(id=>num(p.ranks[id],3)))return null;
   }
   if(b.reward&&(!Array.isArray(b.reward.gems)||b.reward.gems.length!==3||!b.reward.gems.every(n=>num(n))||!num(b.reward.xp)||(b.reward.card!==undefined&&b.reward.card!==null&&(!num(b.reward.card,219)||!x.owned.includes(b.reward.card)))))return null;
+  if(Array.isArray(b.p))for(const p of b.p){
+   if(p&&Array.isArray(p.relic)){
+    if(p.f===0&&p.relic.includes(1)){p.max=Math.max(1,p.max-5);p.hp=Math.min(p.hp,p.max)}
+    if(p.f===0&&p.relic.includes(2)){p.cap=Math.max(0,p.cap-1);p.mana=Math.min(p.mana,p.cap)}
+   }
+   if(p)delete p.relic;
+  }
+  delete b.chapterRelic;delete b.options;
  }
  return x;
  }catch{return null}
@@ -6481,7 +6475,7 @@ function logDialog(){
  popup('Chiến báo',B.log.map(t=>'<div class="setting">'+esc(t)+'</div>').join(''),'log');
 }
 function battleInfo(){
- popup(B.stage<0?(B.mode==='lab'?'Diễn võ':'Đấu tự do'):('Ch.'+(stageOf(B.stage).ch+1)+' · Ải '+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name),'<p>'+(B.stage>=0?stageOf(B.stage).desc:'Hạ chủ công địch trước khi chủ công của bạn gục ngã.')+'</p><h3>Bảo vật chương</h3>'+(B.p[0].relic.map(i=>'<div class="trait">'+ic(RELICS[i][1])+words(RELICS[i][0],RELICS[i][2])+'</div>').join('')||'<p>Không có bảo vật chương trong trận này.</p>')+'<div class="center">'+bt('help','Binh pháp','help')+bt('pause','Tạm dừng','flag')+'</div>');
+ popup(B.stage<0?(B.mode==='lab'?'Diễn võ':'Đấu tự do'):('Ch.'+(stageOf(B.stage).ch+1)+' · Ải '+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name),'<p>'+(B.stage>=0?stageOf(B.stage).desc:'Hạ chủ công địch trước khi chủ công của bạn gục ngã.')+'</p><div class="center">'+bt('help','Binh pháp','help')+bt('pause','Tạm dừng','flag')+'</div>');
 }
 function settings(){
  popup('Cài đặt','<div class="setting">Nhạc nền (BGM)<input type="range" id="bgmVol" aria-label="Nhạc nền" min="0" max="100" value="'+Math.round((P.bgmVol??.26)*100)+'"></div>'+
