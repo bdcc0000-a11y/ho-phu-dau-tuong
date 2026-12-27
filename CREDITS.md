@@ -26,3 +26,11 @@ Các file được cắt ngắn, chuẩn hóa độ lớn và nén MP3 để nh�
 - JaggedStone, "Magic Spell SFX", OpenGameArt, CC0 — hào quang hỗ trợ
   và phép chiêu S/SR (magical_1/3/4/7).
   https://opengameart.org/content/magic-spell-sfx
+
+## Hình ảnh và VFX
+- Ảnh atlas/Chủ công/plate trong `assets/img/`, sprite sheet chiêu trong
+  `assets/vfx/vfx_*.webp` và flipbook `assets/vfx/hk_*.webp`: nguồn và
+  giấy phép **chưa được xác nhận trong hồ sơ dự án** — cần chủ dự án bổ
+  sung giấy tờ nguồn trước khi phát hành thương mại rộng rãi. Không ghi
+  nguồn suy đoán tại đây.
+- Font Inter/Lora: giấy phép OFL theo bản phân phối font gốc.

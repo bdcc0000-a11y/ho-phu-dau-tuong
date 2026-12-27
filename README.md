@@ -1,9 +1,9 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.5 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.0 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
-- `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
+- `index.html` (`505.258 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
-- `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook Honkai 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
+- `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
 - `assets/fonts/` — 3 font WOFF2 subset tiếng Việt (`Inter-400`, `Inter-700`, `Lora-700`)
 - `AI_Handoff_Prompt.md` — Prompt chuẩn bàn giao cho mọi AI sửa tiếp chỉ cần gửi `index.html`
@@ -14,7 +14,18 @@
 3. Trên GitHub: vào **Settings → Pages → Source: Deploy from a branch (`main` / `/root`) → Save**.
 4. Chờ 30 giây mở link `https://<username>.github.io/<repo>/` trên PC hoặc iPhone SE 2!
 
-> **Lưu ý phát hành:** Mở `index.html` tìm `const DEV_CHEAT=true;` và đổi thành `false` nếu muốn tắt mã mở khóa 160 tướng trước khi phát hành công khai.
+> **Lưu ý:** Mã mở khóa 160 tướng (`DEV_CHEAT=true`) đang bật theo chốt của chủ dự án để kiểm tra; đổi thành `false` nếu muốn tắt.
+
+## v4.4.0 — Sửa P0+P1 theo báo cáo studio
+- Cân bằng đầu game: gói khởi đầu 30 tướng N/R + 2 trang bị + **2 mật kế**, nhiều tướng R/giá cao hơn; Boss 1 bỏ SR địch và giảm máu Chủ công địch; Boss 8 hạ trần độ hiếm/máu/bậc nội tại địch, đường cong Boss san đều hơn. Chủ công yếu (Tư Mã Ý, Tào Tháo, Lưu Bị, Gia Cát Lượng) được buff nội tại/tuyệt kỹ, Chủ công mạnh (Tôn Sách, Đổng Trác, Tôn Quyền, Viên Thiệu) hạ nhẹ; khóa Chủ công giữ nguyên.
+- Độ hiếm: SSR +1 máu nền, tướng R giá từ 2 +1 máu nền; bậc III phân tầng R +1 giáp, S +1 giáp +1 máu, SR +1 giáp +1 máu, SSR +2 giáp +2 máu.
+- Gỡ chữ thương hiệu ngoài khỏi mọi bề mặt người chơi và mã nguồn hiển thị.
+- Save sai trường được sửa từng trường (lọc id lạ/trùng, vá bộ bài, kẹp số) thay vì loại cả hồ sơ; trận đang dở hỏng thì bỏ trận, giữ tiến trình.
+- VFX SR/SSR giảm lớp/kích thước/độ sáng flipbook, bỏ vẽ chồng lõi và vệt rift ở SR, thấy rõ thẻ và số sát thương.
+- Audio: chuẩn hóa gain theo nhóm tiếng, thêm compressor/limiter cho SFX và nhạc nền, bỏ file ui quá ngắn khỏi vòng phát, chữ ghi đúng tiếng hiệu ứng ghi thật + nhạc nền tổng hợp.
+- Farm đánh lại theo chương: thẻ ải thường 8%→26%, Boss 18%→36% từ chương 1 tới 10; bảo vật đánh lại tăng theo chương, Boss đánh lại cao hơn ải thường. Thưởng lần đầu 50%/Boss chắc chắn thẻ và Đấu tự do 40% giữ nguyên.
+- Thuật ngữ thống nhất máu/thẻ/trang bị, gỡ chữ Anh lọt UI, sửa tên Trương Ngưng; badge số bài địch không đè tên Chủ công ở 375px, nút phụ tối thiểu 36px.
+- Chiến dịch 60 ải (5+6+5+6+6+7+6+6+6+7), thiên phú 3 nhánh, Boss cuối 6 S/4 SR/4 SSR, SSR địch từ chương 4.
 
 ## v4.3.5 — Kết hợp trang bị xịn sò + thẻ kế hoành tráng
 - Gắn trang bị: nền sân tối nhẹ tập trung, ấn chú/vòng sáng xoay dưới thẻ tướng nâng cao phóng lớn làm tâm, thẻ trang bị phát sáng mạnh bay vòng cung để lại vệt sáng dài mềm, hai thẻ khựng đối diện rồi trang bị hóa vệt sáng xoáy nhập vào — bùng sáng, tia kim loại, vòng xung kích, viền thẻ tướng sáng theo loại trang bị, đặt xuống có lực rung nhẹ; chỉ số nhảy + chữ nổi, tiếng gió/nâng trước, "keng" hùng hồn đúng mốc nhập, trầm đặt xuống sau. Tổng ~1,44s.
