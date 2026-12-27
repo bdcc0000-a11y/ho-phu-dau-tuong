@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.1 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.2 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -16,9 +16,14 @@
 
 > **Lưu ý phát hành:** Mở `index.html` tìm `const DEV_CHEAT=true;` và đổi thành `false` nếu muốn tắt mã mở khóa 160 tướng trước khi phát hành công khai.
 
-## v4.3.1 — Giai đoạn 1 VFX (chờ test điện thoại)
+## v4.3.2 — Effect gắn trang bị + nâng cấp mưu kế
+- Gắn trang bị: thẻ tướng nâng lên khỏi ô, thẻ trang bị phát sáng theo loại (Vũ khí/Giáp/Ngựa/Ngọc) bay tới nhập vào thẻ tướng, hào quang quanh thẻ, đặt xuống lại; số Công/Máu nhảy dần và chữ nổi +Công/+Máu/+Giáp hiện rõ. Qua AnimationQueue, khóa thao tác, try/finally mở khóa; giảm chuyển động thì gọn.
+- Mưu kế: úp xuống có lực nhẹ, bụi nhỏ dưới viền dưới thẻ và tiếng rõ; lật kích hoạt thẻ nâng từ ô kế lên giữa bàn vừa nhấc vừa xoay lật, viền sáng theo loại kế, vệt sáng quét mặt bài, bảng thông tin ngắn hiện sau khi thẻ ổn định, giữ đọc rồi thu về phía mục tiêu; tiếng xếp lớp từng nhịp. Không lộ kế úp địch, không đổi logic kích hoạt.
+- Bàn đấu giữ phẳng (không nghiêng 2.5D), core logic/UI trận đấu/save giữ nguyên.
+
+## v4.3.1 — Giai đoạn 1 VFX
 - Tách tầng VFX: `AnimationQueue` (async/await, khóa click/touch bàn đấu khi diễn hoạt, try/finally mở khóa), `VFXCanvas` (Canvas 2D `lighter`, tự dọn particle), `SFXEngine` (khung dùng tiếng thật hiện có). Core logic giữ nguyên 100%.
-- Bàn đấu 2.5D: chỉ mặt bàn (2 hàng tướng) nghiêng `perspective` + `rotateX(24deg)`; bài trên tay, HUD, nút bấm, popup/tấm chi tiết giữ phẳng 2D. Giảm chuyển động tắt nghiêng/slam/rung.
+- Bàn đấu nghiêng 2.5D đã bỏ theo chốt test điện thoại; bàn đấu, bài trên tay, HUD, nút bấm, popup/tấm chi tiết đều phẳng 2D.
 - Đặt bài Summon Slam: bay lên `scale(1.35)` → khựng 60ms trên ô đích → đập xuống `scale(1)` trong 120ms ease-in; chạm bàn shockwave + 16 hạt khói quanh chân thẻ + rung khung bàn ±4px/150ms. Tướng úp/mật kế úp hiệu ứng nhỏ gọn quanh thẻ, không lộ độ hiếm.
 - Chưa làm Giai đoạn 2 (lật bài 3D Focus Reveal) và Giai đoạn 3 (Clash/Cut-in/SFX mới) — chờ test ổn trên điện thoại.
 
