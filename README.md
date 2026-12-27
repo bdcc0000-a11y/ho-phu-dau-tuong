@@ -1,7 +1,7 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.0 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.1 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
-- `index.html` (`505.258 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
+- `index.html` (`508.580 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
 - `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
@@ -15,6 +15,12 @@
 4. Chờ 30 giây mở link `https://<username>.github.io/<repo>/` trên PC hoặc iPhone SE 2!
 
 > **Lưu ý:** Mã mở khóa 160 tướng (`DEV_CHEAT=true`) đang bật theo chốt của chủ dự án để kiểm tra; đổi thành `false` nếu muốn tắt.
+
+## v4.4.1 — Trình diễn thẻ địch rõ hình/tên
+- Địch gắn trang bị: thẻ trang bị phóng lớn giữa màn kèm tên trang bị, tướng nhận và mô tả, giữ khoảng 1,15s (tăng tốc 1,05s, giảm chuyển động 0,95s) rồi mới nhập vào thẻ tướng địch; thẻ trang bị bay sau đó cũng lớn hơn, đọc được tên/mô tả, chữ nổi chỉ số tăng giữ nguyên.
+- Địch úp mật kế: mặt úp phóng lớn kèm nhãn "Địch úp mật kế" giữ khoảng 1,35s (tăng tốc 1,2s, giảm chuyển động 1,05s), không lộ mặt kế.
+- Địch lật/kích hoạt mật kế: hình thẻ kế phóng lớn giữa bàn kèm tên và mô tả đầy đủ, giữ khoảng 1,75s (tăng tốc 1,55s, giảm chuyển động 1,3s) rồi mới bùng hiệu ứng lên mục tiêu; sửa easing làm thẻ mờ sớm.
+- Không đổi logic/cân bằng/save/UI phẳng; cheat giữ nguyên.
 
 ## v4.4.0 — Sửa P0+P1 theo báo cáo studio
 - Cân bằng đầu game: gói khởi đầu 30 tướng N/R + 2 trang bị + **2 mật kế**, nhiều tướng R/giá cao hơn; Boss 1 bỏ SR địch và giảm máu Chủ công địch; Boss 8 hạ trần độ hiếm/máu/bậc nội tại địch, đường cong Boss san đều hơn. Chủ công yếu (Tư Mã Ý, Tào Tháo, Lưu Bị, Gia Cát Lượng) được buff nội tại/tuyệt kỹ, Chủ công mạnh (Tôn Sách, Đổng Trác, Tôn Quyền, Viên Thiệu) hạ nhẹ; khóa Chủ công giữ nguyên.
