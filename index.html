@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.2.2 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
+<title>Hổ Phù v4.2.3 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -3741,7 +3741,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.2.2</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.2.3</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -5152,10 +5152,40 @@ const HK_FLIPBOOKS={
  vortex:'./assets/vfx/hk_vortex.webp',heal:'./assets/vfx/hk_heal.webp',guard:'./assets/vfx/hk_guard.webp',
  ult:'./assets/vfx/hk_ult.webp',blood:'./assets/vfx/hk_blood.webp',arrows:'./assets/vfx/hk_arrows.webp'
 };
-const _hkImgs={};
+const _hkImgs={},_hkQueue=[];let _hkBusy=false;
+// hk_ flipbooks are opaque RGB on pure black. Drawing them with 'lighter' onto the
+// transparent ink canvas keeps alpha=1 black pixels, which the page then composites
+// as a solid black square. Un-black each sheet once at load: alpha from brightness,
+// colour un-multiplied, so black becomes truly transparent on every browser.
+function _hkProcess(entry,im){
+ try{
+  const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0);
+  const id=cx.getImageData(0,0,cv.width,cv.height),d=id.data;
+  for(let i=0;i<d.length;i+=4){
+   const r=d[i],g=d[i+1],b=d[i+2],m=r>g?(r>b?r:b):(g>b?g:b);
+   if(m<=6){d[i+3]=0;continue}
+   const inv=255/m;
+   d[i]=r*inv>255?255:r*inv;d[i+1]=g*inv>255?255:g*inv;d[i+2]=b*inv>255?255:b*inv;
+   d[i+3]=255*Math.pow((m-6)/249,.82);
+  }
+  cx.putImageData(id,0,0);entry.canvas=cv;
+ }catch{entry.canvas=im}
+ entry.ready=true;
+}
+function _hkPump(){
+ if(_hkBusy)return;const job=_hkQueue.shift();if(!job)return;_hkBusy=true;
+ setTimeout(()=>{_hkProcess(job[0],job[1]);_hkBusy=false;_hkPump()},0);
+}
 function loadHK(key){
  const src=HK_FLIPBOOKS[key];if(!src)return null;
- if(!_hkImgs[key]){const im=new Image();im.src=src;_hkImgs[key]=im;if(im.decode)im.decode().catch(()=>{})}
+ if(!_hkImgs[key]){
+  const entry={ready:false,canvas:null};_hkImgs[key]=entry;
+  const im=new Image();
+  im.onload=()=>{_hkQueue.push([entry,im]);_hkPump()};
+  im.onerror=()=>{entry.ready=false};
+  im.src=src;
+ }
  return _hkImgs[key];
 }
 function pickHKStyle(artKind,actId){
@@ -5174,12 +5204,12 @@ function pickHKStyle(artKind,actId){
 }
 function honkaiFlipbook(o,styleKey,hue='#ffd76a',ms=560,lag=0,isSR=false,scaleMul=1){
  if(!o||minimalMotion())return false;
- const img=loadHK(styleKey);if(!img)return false;
+ const hk=loadHK(styleKey);if(!hk)return false;
  const frames=16,cell=192;
  const size=clamp(Math.min((o.w||90)*2.55,(o.h||110)*2.15)*(isSR?1.16:1.0)*scaleMul,132,290);
  const rot=(Math.random()-.5)*.22;
  inkFX.run(ms,(c,t)=>{
-  if(!img.complete||!img.naturalWidth)return;
+  if(!hk.ready||!hk.canvas)return;const img=hk.canvas;
   // Crisp 16-frame Honkai snap timing (NO blurry ghosting cross-fade!)
   const p=t<.2?t*1.45:t<.65?.29+(t-.2)*.95:.72+(t-.65)*.8;
   const fi=Math.min(frames-1,Math.floor(limit01(p)*frames));
@@ -5201,19 +5231,43 @@ function honkaiFlipbook(o,styleKey,hue='#ffd76a',ms=560,lag=0,isSR=false,scaleMu
 /* === VFX PROTOTYPE: sprite sheet 5 frame alpha (Bối Quan Tử Chiến / act 6) === */
 const VFX_SHEETS={40:{src:'./assets/vfx/vfx_40.webp',frames:5,cellW:200,cellH:167},41:{src:'./assets/vfx/vfx_41.webp',frames:5,cellW:200,cellH:167},42:{src:'./assets/vfx/vfx_42.webp',frames:5,cellW:200,cellH:167},43:{src:'./assets/vfx/vfx_43.webp',frames:5,cellW:200,cellH:167},44:{src:'./assets/vfx/vfx_44.webp',frames:5,cellW:200,cellH:167},45:{src:'./assets/vfx/vfx_45.webp',frames:5,cellW:200,cellH:167},46:{src:'./assets/vfx/vfx_46.webp',frames:5,cellW:200,cellH:167},47:{src:'./assets/vfx/vfx_47.webp',frames:5,cellW:200,cellH:167},48:{src:'./assets/vfx/vfx_48.webp',frames:5,cellW:200,cellH:167},49:{src:'./assets/vfx/vfx_49.webp',frames:5,cellW:200,cellH:167},50:{src:'./assets/vfx/vfx_50.webp',frames:5,cellW:200,cellH:167},51:{src:'./assets/vfx/vfx_51.webp',frames:5,cellW:200,cellH:167},52:{src:'./assets/vfx/vfx_52.webp',frames:5,cellW:200,cellH:167},53:{src:'./assets/vfx/vfx_53.webp',frames:5,cellW:200,cellH:167},54:{src:'./assets/vfx/vfx_54.webp',frames:5,cellW:160,cellH:134},55:{src:'./assets/vfx/vfx_55.webp',frames:5,cellW:200,cellH:167},56:{src:'./assets/vfx/vfx_56.webp',frames:5,cellW:200,cellH:167},57:{src:'./assets/vfx/vfx_57.webp',frames:5,cellW:200,cellH:167},58:{src:'./assets/vfx/vfx_58.webp',frames:5,cellW:200,cellH:167},59:{src:'./assets/vfx/vfx_59.webp',frames:5,cellW:200,cellH:167},60:{src:'./assets/vfx/vfx_60.webp',frames:5,cellW:200,cellH:167},61:{src:'./assets/vfx/vfx_61.webp',frames:5,cellW:200,cellH:167},62:{src:'./assets/vfx/vfx_62.webp',frames:5,cellW:200,cellH:167},63:{src:'./assets/vfx/vfx_63.webp',frames:5,cellW:200,cellH:167},64:{src:'./assets/vfx/vfx_64.webp',frames:5,cellW:160,cellH:134},65:{src:'./assets/vfx/vfx_65.webp',frames:5,cellW:200,cellH:167},66:{src:'./assets/vfx/vfx_66.webp',frames:5,cellW:200,cellH:167},67:{src:'./assets/vfx/vfx_67.webp',frames:5,cellW:200,cellH:167},68:{src:'./assets/vfx/vfx_68.webp',frames:5,cellW:200,cellH:167},69:{src:'./assets/vfx/vfx_69.webp',frames:5,cellW:200,cellH:167},70:{src:'./assets/vfx/vfx_70.webp',frames:5,cellW:200,cellH:167},71:{src:'./assets/vfx/vfx_71.webp',frames:5,cellW:200,cellH:167},72:{src:'./assets/vfx/vfx_72.webp',frames:5,cellW:200,cellH:167},73:{src:'./assets/vfx/vfx_73.webp',frames:5,cellW:200,cellH:167},74:{src:'./assets/vfx/vfx_74.webp',frames:5,cellW:200,cellH:167},75:{src:'./assets/vfx/vfx_75.webp',frames:5,cellW:200,cellH:167},76:{src:'./assets/vfx/vfx_76.webp',frames:5,cellW:200,cellH:167},77:{src:'./assets/vfx/vfx_77.webp',frames:5,cellW:200,cellH:167},78:{src:'./assets/vfx/vfx_78.webp',frames:5,cellW:200,cellH:167},79:{src:'./assets/vfx/vfx_79.webp',frames:5,cellW:200,cellH:167},80:{src:'./assets/vfx/vfx_80.webp',frames:5,cellW:200,cellH:167},81:{src:'./assets/vfx/vfx_81.webp',frames:5,cellW:200,cellH:167},82:{src:'./assets/vfx/vfx_82.webp',frames:5,cellW:200,cellH:167},83:{src:'./assets/vfx/vfx_83.webp',frames:5,cellW:200,cellH:167},84:{src:'./assets/vfx/vfx_84.webp',frames:5,cellW:200,cellH:167},85:{src:'./assets/vfx/vfx_85.webp',frames:5,cellW:200,cellH:167},86:{src:'./assets/vfx/vfx_86.webp',frames:5,cellW:200,cellH:167},87:{src:'./assets/vfx/vfx_87.webp',frames:5,cellW:200,cellH:167},88:{src:'./assets/vfx/vfx_88.webp',frames:5,cellW:200,cellH:167},89:{src:'./assets/vfx/vfx_89.webp',frames:5,cellW:200,cellH:167},90:{src:'./assets/vfx/vfx_90.webp',frames:5,cellW:200,cellH:167},91:{src:'./assets/vfx/vfx_91.webp',frames:5,cellW:200,cellH:167},92:{src:'./assets/vfx/vfx_92.webp',frames:5,cellW:200,cellH:167},93:{src:'./assets/vfx/vfx_93.webp',frames:5,cellW:200,cellH:167},94:{src:'./assets/vfx/vfx_94.webp',frames:5,cellW:200,cellH:167},95:{src:'./assets/vfx/vfx_95.webp',frames:5,cellW:200,cellH:167},96:{src:'./assets/vfx/vfx_96.webp',frames:5,cellW:200,cellH:167},97:{src:'./assets/vfx/vfx_97.webp',frames:5,cellW:200,cellH:167},98:{src:'./assets/vfx/vfx_98.webp',frames:5,cellW:200,cellH:167},99:{src:'./assets/vfx/vfx_99.webp',frames:5,cellW:200,cellH:167},100:{src:'./assets/vfx/vfx_100.webp',frames:5,cellW:200,cellH:167},101:{src:'./assets/vfx/vfx_101.webp',frames:5,cellW:200,cellH:167},102:{src:'./assets/vfx/vfx_102.webp',frames:5,cellW:200,cellH:167},103:{src:'./assets/vfx/vfx_103.webp',frames:5,cellW:200,cellH:167}};
 const _vfxImgs={};
+// Sheets carry real alpha, but some frames are a near-rectangular blob of art;
+// feather each cell's alpha with an elliptical falloff (and fade near-black
+// fringe) once at load so the glow dissolves instead of ending on a hard edge.
+function _vfxProcess(entry,cfg,im){
+ try{
+  const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0);
+  const id=cx.getImageData(0,0,cv.width,cv.height),d=id.data,cw=cfg.cellW,ch=cfg.cellH;
+  for(let y=0;y<cv.height;y++){
+   const ny=(y/ch)*2-1;
+   for(let x=0;x<cv.width;x++){
+    const i=(y*cv.width+x)*4;if(!d[i+3])continue;
+    const nx=((x%cw)/cw)*2-1,r=Math.sqrt((nx/.94)*(nx/.94)+(ny/.94)*(ny/.94));
+    let f=r<=.7?1:r>=1?0:1-(r-.7)/.3;f=f*f*(3-2*f);
+    const m=Math.max(d[i],d[i+1],d[i+2]);if(m<28)f*=m/28;
+    d[i+3]*=f;
+   }
+  }
+  cx.putImageData(id,0,0);entry.canvas=cv;
+ }catch{entry.canvas=im}
+ entry.ready=true;
+}
 function preloadVFX(act){
  const cfg=VFX_SHEETS[act];if(!cfg||_vfxImgs[act])return;
- const img=new Image();img.src=cfg.src;_vfxImgs[act]=img;
- if(img.decode)img.decode().catch(()=>{});
+ const entry={ready:false,canvas:null};_vfxImgs[act]=entry;
+ const img=new Image();
+ img.onload=()=>_vfxProcess(entry,cfg,img);
+ img.src=cfg.src;
 }
 function spriteVFX(o,act,ms,lag=0,idx=0,count=1,hue='#ffd76a',isSR=false){
  const cfg=VFX_SHEETS[act];if(!o||!cfg||minimalMotion())return false;
- preloadVFX(act);const img=_vfxImgs[act];
+ preloadVFX(act);const entry=_vfxImgs[act];
  const multi=count>1?.84:1,boost=isSR?1.04:.98;
  const size=clamp(Math.min((o.w||90)*2.15,(o.h||110)*1.7)*multi*boost,116,240);
  const tilt=((act%5)-2)*.055+(idx%3-1)*.02;const popScale=.92+(act%4)*.06;
  inkFX.run(ms,(c,t)=>{
-  if(!img.complete||!img.naturalWidth)return;
+  if(!entry.ready||!entry.canvas)return;const img=entry.canvas;
   // Smooth continuous frame index with cross-fade between adjacent frames
   const ft=t<.14?t/.14:t<.34?1+(t-.14)/.2:t<.58?2+(t-.34)/.24:t<.8?3+(t-.58)/.22:4;
   const f0=Math.min(cfg.frames-1,Math.floor(ft)),f1=Math.min(cfg.frames-1,f0+1),blend=ft-f0;
@@ -5241,8 +5295,8 @@ function spriteVFX(o,act,ms,lag=0,idx=0,count=1,hue='#ffd76a',isSR=false){
    const drawFrame=(fi,aMul,sc)=>{
    if(aMul<=.01)return;
    c.save();c.translate(cx,cy);c.rotate(tilt*(1-t)-.025*t);c.scale(sc,sc*(.96+.04*Math.min(1,t*3)));
-   // Soft elliptical clip eliminates cell-bleed hard edges on 5-frame sheets!
-   c.beginPath();c.ellipse(0,0,w*.44,h*.44,0,0,tau);c.clip();
+   // Sheets already carry real alpha with clean cell edges; no clip, so the
+   // glow feathers out instead of ending on a hard elliptical arc.
    c.globalAlpha=Math.max(0,Math.min(.96,alpha*aMul));
    c.drawImage(img,fi*cfg.cellW,0,cfg.cellW,cfg.cellH,-w/2,-h/2,w,h);
    c.restore();
@@ -6120,7 +6174,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói random mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu random 30 tướng cả 4 phe + 2 trang bị + 1 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.2.2 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.2.3 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
