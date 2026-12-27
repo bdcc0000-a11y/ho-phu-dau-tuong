@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.0 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.3.1 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -16,7 +16,7 @@
 
 > **Lưu ý phát hành:** Mở `index.html` tìm `const DEV_CHEAT=true;` và đổi thành `false` nếu muốn tắt mã mở khóa 160 tướng trước khi phát hành công khai.
 
-## v4.3.0 — Giai đoạn 1 VFX (chờ test điện thoại)
+## v4.3.1 — Giai đoạn 1 VFX (chờ test điện thoại)
 - Tách tầng VFX: `AnimationQueue` (async/await, khóa click/touch bàn đấu khi diễn hoạt, try/finally mở khóa), `VFXCanvas` (Canvas 2D `lighter`, tự dọn particle), `SFXEngine` (khung dùng tiếng thật hiện có). Core logic giữ nguyên 100%.
 - Bàn đấu 2.5D: chỉ mặt bàn (2 hàng tướng) nghiêng `perspective` + `rotateX(24deg)`; bài trên tay, HUD, nút bấm, popup/tấm chi tiết giữ phẳng 2D. Giảm chuyển động tắt nghiêng/slam/rung.
 - Đặt bài Summon Slam: bay lên `scale(1.35)` → khựng 60ms trên ô đích → đập xuống `scale(1)` trong 120ms ease-in; chạm bàn shockwave + 16 hạt khói quanh chân thẻ + rung khung bàn ±4px/150ms. Tướng úp/mật kế úp hiệu ứng nhỏ gọn quanh thẻ, không lộ độ hiếm.

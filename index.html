@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.3.0 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
+<title>Hổ Phù v4.3.1 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1456,8 +1456,8 @@ body.reduce .stageEnv{display:none}
 .arena.hkImpactNeon{filter:contrast(1.85) saturate(2.4) brightness(1.22)!important;transition:none!important}
 .arena.hkRgbSplit{filter:drop-shadow(-3px 0 0 rgba(255,40,90,.82)) drop-shadow(3px 0 0 rgba(40,235,255,.82)) contrast(1.18)!important}
 .hkRift{position:fixed;left:50%;top:50%;width:150vmax;height:5px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent 0%,var(--hue,#ffd76a) 18%,#ffffff 50%,var(--hue,#ffd76a) 82%,transparent 100%);box-shadow:0 0 26px var(--hue,#ffd76a),0 0 58px var(--hue,#ffd76a);mix-blend-mode:screen}
-/* === v4.3.0 GIAI DOAN 1: ban dau 2.5D (chi mat ban/lineup nghieng, tay bai/HUD/popup phang 2D) === */
-.arena .lineup{transform:perspective(1100px) rotateX(24deg) scale(.88) translateY(-3%);transform-origin:50% 50%;transform-style:preserve-3d}
+/* === v4.3.1 GIAI DOAN 1: ban dau 2.5D (chi mat ban/lineup nghieng, tay bai/HUD/popup phang 2D) === */
+.arena .lineup{transform:none}
 .arena .lineup::before{content:'';position:absolute;inset:-3% -1.5%;background:linear-gradient(180deg,#1a2c42a6,#0a1626c9),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 72px);border:1px solid #d8b97838;border-radius:8px;box-shadow:inset 0 0 28px #0009,0 10px 24px #0007;transform:translateZ(-2px);pointer-events:none;z-index:0}
 .arena .lineup .slot{position:relative;z-index:1}
 #fx canvas.vfxCanvasLayer{z-index:0;pointer-events:none}
@@ -3784,7 +3784,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.3.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.3.1</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -4538,7 +4538,7 @@ function impact(o,art,ms=580,lag=0){
  },lag)
 }
 
-/* === v4.3.0 GIAI DOAN 1: tang VFX tach rieng (chi nghe su kien tran, khong dung core logic) ===
+/* === v4.3.1 GIAI DOAN 1: tang VFX tach rieng (chi nghe su kien tran, khong dung core logic) ===
    Diem moc noi hien tai:
    - Ra bai: order('summon'|'trap') -> execute() -> summon()/setTrap() -> beforeOrder() chup vi tri -> present() -> placeIntro()
    - Lat bai: reveal() (tuong up), popTrap()/respond() (mat ke) -> present()/revealPlan(); flash() ghi event vao b.ev
@@ -6342,7 +6342,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói random mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu random 30 tướng cả 4 phe + 2 trang bị + 1 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.3.0 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.3.1 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
