@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.2.6 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
+<title>Hổ Phù v4.2.7 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1419,7 +1419,8 @@ body.reduce .stageEnv{display:none}
 .readPlan small{font-size:13px;color:#ccd9df}
 .studyDemo{display:flex;align-items:center;justify-content:center;gap:9px;border-block:1px solid #ceac6a55;margin:15px 0;padding:10px 2px;color:var(--shine);font-size:14px}
 .studyDemo :is(.portrait,.lordface){width:clamp(46px,8vh,86px);aspect-ratio:1;height:auto;border:1px solid var(--shine);border-radius:50%;flex:none}
-.setArt{margin:6px auto;width:min(185px,33vh)}.setArt .cost{display:none}
+.setArt{margin:6px auto;width:min(150px,28vh)}.setArt .cost{display:none}
+.rewardBox{border:1px solid #d9b47288;border-radius:8px;background:#101826cc;padding:8px 10px;margin:8px 0;text-align:center}.rewardBox h3{margin:2px 0 6px;color:#ffd984}.rewardBox p{margin:4px 0}.outcomeBtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.outcomeBtns button{min-height:44px}
 .trapCenter{display:flex;isolation:isolate;flex-direction:column;justify-content:flex-end;aspect-ratio:.73;width:min(52vw,38vh,254px);overflow:hidden;padding:10px}
 .trapCenter:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,#0a0415c9 61%,#130924);z-index:1}.trapCenter>*:not(.plate){position:relative;z-index:2}
 .trapCenter .plate{z-index:0}
@@ -3775,7 +3776,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.2.6</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.2.7</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -5926,8 +5927,9 @@ function showResult(){
  const replayLine=r&&r.replay?'<p class="info">Đánh lại ải đã qua: thưởng giảm (bảo vật 15/7/2%, thẻ '+(stageOf(B.stage).boss?'25':'15')+'%, EXP một nửa; Boss đánh lại không chắc chắn Thông Linh Ấn).</p>':'';
  const gemLine=r&&win&&B.mode!=='lab'?(gemTxt?'<p class="good">★ Rớt bảo vật nâng thẻ: <b>'+gemTxt+'</b>'+' — vào Bộ bài, mở chi tiết thẻ để nâng tuần tự I → II → III.</p>':'<p class="info">Trận này không rớt bảo vật nâng thẻ.</p>'):'';
  const relicLine=B.chapterRelic!=null?'<p class="good">★ Nhận bảo vật chương: <b>'+RELICS[B.chapterRelic][0]+'</b> — '+RELICS[B.chapterRelic][2]+'</p>':'';
- const cardLine=r?.card!=null?'<div class="setArt">'+anyCardShell(r.card)+'</div><p class="good">★ Nhận thẻ mới: <b>'+cardName(r.card)+'</b> · '+(isUnit(r.card)?'Tướng '+rarityOf(r.card)+' · '+FACTIONS[CARDS[r.card].f]:isGear(r.card)?'Trang bị '+gearTypes[Math.floor(gearIdx(r.card)/10)]:'Mật kế')+' — vào mục Bộ bài để lựa chọn.</p>':r?.collectionFull?'<p class="good">★ Đã đủ bộ sưu tập 220 thẻ, không còn thẻ mới để nhận.</p>':'';
- const bonus=replayLine+gemLine+relicLine+cardLine;
+ const cardLine=r?.card!=null?'<div class="setArt">'+anyCardShell(r.card)+'</div><p class="good">★ Nhận thẻ mới: <b>'+cardName(r.card)+'</b> · '+(isUnit(r.card)?'Tướng '+rarityOf(r.card)+' · '+FACTIONS[CARDS[r.card].f]:isGear(r.card)?'Trang bị '+gearTypes[Math.floor(gearIdx(r.card)/10)]:'Mật kế')+'</p>':r?.collectionFull?'<p class="good">★ Đã đủ bộ sưu tập 220 thẻ, không còn thẻ mới để nhận.</p>':win&&B.mode!=='lab'&&!B.gaveUp?'<p class="info">Không nhận thẻ mới lần này'+(r&&r.rate!=null?' (tỷ lệ thẻ '+(Math.round(r.rate*100))+'%)':'')+'.</p>':'<p class="info">Không nhận thẻ mới.</p>';
+ const rewardBox='<div class="rewardBox"><h3>Phần thưởng trận này</h3>'+cardLine+(B.mode==='lab'||B.gaveUp?'<p class="info">Không nhận bảo vật / EXP.</p>':gemLine+relicLine+'<p>'+(r&&r.xp?'EXP Chủ công +'+r.xp:'EXP Chủ công +0')+(r&&r.lv?' · Tăng một cấp chủ công!':'')+'</p>')+'</div>';
+ const bonus=replayLine+rewardBox;
  const st=B.stats||{dmg:0,kills:0,skills:0,traps:0};
  const stHtml='<div class="statRow"><div class="statBox"><b>'+st.dmg+'</b><small>Sát thương</small></div><div class="statBox"><b>'+st.kills+'</b><small>Hạ tướng</small></div><div class="statBox"><b>'+st.skills+'</b><small>Chiến pháp</small></div><div class="statBox"><b>'+st.traps+'</b><small>Mật kế</small></div></div>';
  const stRes=B.stage>=0?stageOf(B.stage):null;
@@ -5935,7 +5937,7 @@ function showResult(){
  const nextLabel=B.allCleared?'Chinh phạt lại từ Ch.1':B.chapterCleared!=null?'Sang Chương '+(B.chapterCleared+2):stRes&&B.stage<STAGES.length-1?'Đến Ải kế ('+'Ch.'+(stageOf(B.stage+1).ch+1)+'-'+(stageOf(B.stage+1).idx+1)+')':'Đấu lại';
  popup(titleRes,
  '<div class="avatar">'+face(B.p[B.won===2?0:B.won].lord)+words((B.won===2?'Hòa':label(B.p[B.won]))+' · '+B.round+' vòng',B.endReason)+'</div>'+stHtml+'<p class="info">'+line+'</p>'+bonus+
- '<div class="center">'+bt('leave','Về sảnh','crown')+(B.mode==='story'&&win?bt('nextStory',nextLabel,'flag','gold'):bt('retry','Đấu lại','reset','gold'))+'</div>','outcome',false,true);
+ '<div class="outcomeBtns">'+(B.mode==='story'&&win?bt('nextStory','Đánh '+nextLabel.replace(/^Đến /, ''),'flag','gold')+bt('toJourney','Về Chiến dịch','scroll'):B.mode==='story'?bt('retry','Đánh lại ải này','reset','gold')+bt('toJourney','Về Chiến dịch','scroll'):bt('retry','Đấu lại','reset','gold'))+bt('toDeck','Chuẩn bị bộ bài','cards')+bt('leave','Về sảnh','crown')+'</div>','outcome',false,true);
 }
 async function order(type,args,bot=false){
  if(!B||B.won!==null||animating||(!bot&&busy()))return false;
@@ -6211,7 +6213,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói random mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu random 30 tướng cả 4 phe + 2 trang bị + 1 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.2.6 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.2.7 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -6382,6 +6384,8 @@ function action(cmd){
  if(a==='battleinfo')return battleInfo();
  if(a==='grave')return popup('Mộ bài',B.p.map(p=>'<h3>'+label(p)+' · '+p.grave.length+' tướng</h3><p>'+(p.grave.map(id=>CARDS[id].name).join(', ')||'Chưa có tướng tử trận.')+'</p>').join(''));
  if(a==='leave')return leave();
+ if(a==='toJourney'){B=null;P.match=null;save();viewCh=-1;return change('journey')}
+ if(a==='toDeck'){B=null;P.match=null;save();return change('deck')}
  if(a==='retry'){
   const l=P.lord,stPrev=B.mode==='story'?B.stage:null;rival=B.p[1].lord;trial=B.training===undefined?3:B.training;const mode=B.mode;B=null;P.match=null;save();return launch(mode,true,stPrev)
  }
