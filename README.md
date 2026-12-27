@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.3 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.2.4 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`~444 KB`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~115 KB sau gzip)
@@ -19,7 +19,8 @@
 ## v4.1
 - SR/SSR Entrance: tướng SR/SSR xuất trận có cut-in riêng, hiệu ứng hạ sân theo bậc.
 
-## v4.2.3
+## v4.2.4
+- Cân lại bộ bài địch chiến dịch theo chương: ải 1-1 địch toàn N/R, chương 1 tối đa 1–2 S (Boss 1 SR), SR từ chương 3, SSR từ Boss chương 3; độ hiếm địch tăng dần tới chương 10 (Boss cuối 6 S/4 SR/4 SSR). Đấu tự do/Diễn võ giữ nguyên.
 - Sửa nền đen khung vuông ở VFX skill SR/SSR: 12 flipbook `hk_*` nền đen đặc được khử đen thành alpha thật khi tải (alpha theo độ sáng, màu khử nhân), không còn lộ khung đen trên sân; bỏ cắt ellipse cứng ở sprite sheet chiêu độc quyền để hào quang tan mềm.
 - Thưởng chiến dịch lần đầu: ải thường 50% thẻ mới, Boss chắc chắn 1 thẻ; Đấu tự do 40%, đánh lại 15%/Boss 25%.
 - Trả UI trận đấu về bản v4.1 (tấm thông tin trượt từ đáy, không Quick Bar / tấm chi tiết 2 tab / chip phụ).

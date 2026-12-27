@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.2.3 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
+<title>Hổ Phù v4.2.4 · Đấu Tướng Tam Quốc (Honkai VFX)</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1639,6 +1639,17 @@ const CHAPTER_CAST=[
  {lords:[4,4,4,6,6,4],boss:4,alt:3,bossCards:[81,82,86,92,94],altCards:[42,46,47,48,49],van:92,altVan:51,env:'fire',pill:'Kết liễu +1'},
  {lords:[1,0,1,0,1,1,1],boss:1,alt:3,bossCards:[25,26,27,28,34,38],altCards:[40,42,46,47,48,57],van:38,altVan:50,env:'storm',pill:'V1 +1 phù'}
 ];
+// Trần độ hiếm bộ bài địch theo chương: đầu game địch chủ yếu N/R như đội khởi đầu
+// của người chơi, S xuất hiện dần, SR từ chương 3, SSR từ Boss chương 3 trở đi.
+function enemyTierCaps(stage){
+ const s=stageOf(stage);
+ const table=[[1,0,0],[2,0,0],[3,1,0],[3,1,1],[3,2,1],[4,2,1],[4,2,2],[4,3,2],[5,3,2],[5,3,3]];
+ const c=table[Math.min(9,s.ch)].slice();
+ if(s.idx===0&&s.ch>=2)c[0]=Math.max(1,c[0]-1);
+ if(s.boss){if(s.ch>=1)c[0]+=1;c[1]+=1;if(s.ch>=4)c[2]+=1}
+ if(stage===0)c[0]=0;
+ return {S:c[0],SR:c[1],SSR:c[2]};
+}
 function stageEnemySetup(stage,playerLord){
  const s=stageOf(stage),cast=CHAPTER_CAST[s.ch]||CHAPTER_CAST[0];
  let rv=s.boss?cast.boss:(cast.lords[s.idx]??cast.boss);
@@ -1651,7 +1662,11 @@ function stageEnemySetup(stage,playerLord){
  if(s.ch===8&&(s.idx===3||s.idx===4)&&rf===3)must=[136,137,158,159];
  else if(s.boss||s.idx>=s.totalInCh-2){
   const srcList=useAlt&&cast.altCards?cast.altCards:cast.bossCards;
-  must=srcList.filter(id=>CARDS[id]&&CARDS[id].f===rf);
+  const caps=enemyTierCaps(stage),used={S:0,SR:0,SSR:0};
+  must=srcList.filter(id=>CARDS[id]&&CARDS[id].f===rf).filter(id=>{
+   const r=rarityOf(id);if(r==='N'||r==='R')return true;
+   if(used[r]>=caps[r])return false;used[r]++;return true;
+  });
  }
  const vanCand=useAlt&&cast.altVan!=null?cast.altVan:cast.van;
  const vanguardId=s.boss&&CARDS[vanCand]&&CARDS[vanCand].f===rf?vanCand:null;
@@ -1722,10 +1737,16 @@ function buildEnemyDeck(f,variant,mustCards=[],lordId=f*2,stage=-1){
  const must=[...new Set(mustCards)].filter(id=>isUnit(id)&&CARDS[id].f===f);
  for(const id of must){
   if(base.includes(id))continue;
-  const c=CARDS[id];
-  let idx=base.findLastIndex(x=>isUnit(x)&&!must.includes(x)&&CARDS[x].cost===c.cost);
-  if(idx<0)idx=base.findLastIndex(x=>isUnit(x)&&!must.includes(x)&&CARDS[x].cost>=3);
-  if(idx<0)idx=base.findLastIndex(x=>isUnit(x)&&!must.includes(x));
+  const c=CARDS[id],rank={N:0,R:1,S:2,SR:3,SSR:4};
+  // Thay tướng cùng bậc trước (rồi bậc cao nhất) để thẻ bắt buộc của Boss
+  // không phá trần độ hiếm của chương.
+  let idx=-1,best=null;
+  base.forEach((x,i)=>{
+   if(!isUnit(x)||must.includes(x))return;
+   const diff=rank[rarityOf(x)]-rank[rarityOf(id)];
+   const key=[Math.abs(diff),diff<0?1:0,CARDS[x].cost===c.cost?0:1];
+   if(!best||key[0]<best[0]||(key[0]===best[0]&&(key[1]<best[1]||(key[1]===best[1]&&key[2]<best[2])))){best=key;idx=i}
+  });
   if(idx>=0)base[idx]=id;
  }
  return base;
@@ -2323,7 +2344,19 @@ function deckFor(f,variant=0,lordId=f*2,stage=-1){
  }else{
   const sort=arr=>arr.slice().sort((a,b)=>(a.id*17+variant*7)%41-(b.id*17+variant*7)%41);
   const lowN=Math.min(10,Math.ceil(unitNeed*.45));
-  units=[...sort(pool.filter(c=>c.cost<=2)).slice(0,lowN),...sort(pool.filter(c=>c.cost>2)).slice(0,unitNeed-lowN)].map(c=>c.id);
+  if(stage>=0){
+   // Chiến dịch: chọn tướng theo trần độ hiếm của chương, phần còn lại N/R,
+   // giữ đường cong phí (đủ tướng giá thấp để ra quân đầu trận).
+   const caps=enemyTierCaps(stage),picked=[];
+   for(const r of ['SSR','SR','S'])picked.push(...sort(pool.filter(c=>rarityOf(c.id)===r)).slice(0,caps[r]));
+   const rest=pool.filter(c=>['N','R'].includes(rarityOf(c.id))&&!picked.includes(c));
+   const lowHave=picked.filter(c=>c.cost<=2).length;
+   const fillLow=sort(rest.filter(c=>c.cost<=2)).slice(0,Math.max(0,lowN-lowHave));
+   const fillRest=sort(rest.filter(c=>!fillLow.includes(c))).slice(0,unitNeed-picked.length-fillLow.length);
+   units=[...picked,...fillLow,...fillRest].slice(0,unitNeed).map(c=>c.id);
+  }else{
+   units=[...sort(pool.filter(c=>c.cost<=2)).slice(0,lowN),...sort(pool.filter(c=>c.cost>2)).slice(0,unitNeed-lowN)].map(c=>c.id);
+  }
  }
  const gears=kitSrc.slice(0,gearCount).map(gearCardId);
  const traps=trapList.map(trapCardId);
@@ -2546,7 +2579,7 @@ function enemyScale(stage){
  const mainBr=(ch+s.idx)%3;
  if(pts>=5){tr[mainBr]=3;let rem=pts-3;for(let k=0;k<rem;k++){const br=(mainBr+1+(k%2))%3;tr[br]=Math.min(3,tr[br]+1);}}
  else{for(let k=0;k<pts;k++)tr[(mainBr+k)%3]=Math.min(3,tr[(mainBr+k)%3]+1);}
- const bossHp=[0,2,3,4,5,6,7,9,11,14];
+ const bossHp=[-4,0,3,4,5,6,7,9,11,14];
  const hpBonus=stage===0?-5:stage===1?-3:s.boss?(bossHp[ch]??10):Math.floor(ch/2);
  return {rank,tr,hpBonus};
 }
@@ -3741,7 +3774,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.2.3</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.2.4</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -6174,7 +6207,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói random mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu random 30 tướng cả 4 phe + 2 trang bị + 1 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.2.3 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.2.4 · Honkai WebGL VFX + 16f Flipbooks · VFX SSR Cinema · Âm thanh thật · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Quân Trang · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
