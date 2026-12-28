@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.4.4 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.5.0 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1509,6 +1509,42 @@ body.reduce .arena .lineup{transform:none}
 .enemyShowcase .showLabel span{display:block;font:600 11.5px/1.3 var(--sans);color:#eadff7}
 .gearFlyCard.enemyGearFly .plaque b{font-size:11px;line-height:1.1}
 .gearFlyCard.enemyGearFly .plaque small{display:block;font-size:8px;line-height:1.15}
+
+/* v4.5.0 menu dau game don gian */
+.homeBar{height:auto;flex:none;position:relative;z-index:2;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#050c16f2 30%)}
+.homeBar .hb{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #b29662aa;border-radius:4px;background:linear-gradient(#1d2c3f,#101c2a);color:#f3e3bd;font:600 13px var(--sans);position:relative}
+.homeBar .hb .ic{width:20px;height:20px;color:#e8c98a}
+.homeBar .hb em{position:absolute;top:3px;right:6px;background:#c0392b;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;font-style:normal}
+.homeBar .fightNow{flex:1.7;min-height:58px;border:1px solid #e8b4a0;border-radius:4px;background:linear-gradient(110deg,#7e1f24,#a52a2e 55%,#7e1f24);color:#ffe9c9;font:700 clamp(15px,4.2vw,24px) var(--serif);white-space:nowrap;letter-spacing:.04em;box-shadow:inset 0 0 0 3px #5c1418,inset 0 0 0 4px #e8b4a066,0 6px 20px #000a;display:flex;align-items:center;justify-content:center;gap:8px}
+.homeBar .fightNow .ic{width:24px;height:24px;color:#ffd9a8}
+.lordCircles{position:relative;z-index:1;display:flex;gap:10px;overflow-x:auto;padding:4px 14px 8px;scrollbar-width:none}
+.lordCircles::-webkit-scrollbar{display:none}
+.lordCircles .lc{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#e9dcc0;font:600 12px var(--sans);padding:2px}
+.lordCircles .lc .lordface{width:62px;height:62px;border-radius:50%;border:2px solid #b29662;background-position:50% 22%}
+.lordCircles .lc.chosen .lordface{border-color:#ffd783;box-shadow:0 0 14px #ffb93988}
+.lordCircles .lc.chosen{color:#ffe093}
+.homeChips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.homeChips span{border:1px solid #b2966277;background:#0b1624b8;border-radius:3px;padding:4px 9px;font-size:12.5px;color:#e5ddcd}
+.homeChips b{color:#ffe2a3}
+.fightScreen{max-width:640px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:12px}
+.fightScreen h1{font:700 26px var(--serif);color:#ffe2a3;margin:2px 0}
+.fightBig{min-height:76px;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #e8b4a0;border-radius:5px;background:linear-gradient(110deg,#7e1f24,#a52a2e);color:#ffe9c9;padding:14px 18px;box-shadow:inset 0 0 0 3px #5c1418}
+.fightBig .ic{width:32px;height:32px;color:#ffd9a8;flex:none}
+.fightBig b{font:700 21px var(--serif);display:block}
+.fightBig small{color:#f3d9c2;font-size:13px}
+.fightRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fightCard{min-height:92px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;border:1px solid #b29662aa;border-radius:5px;background:linear-gradient(#1d2c3f,#101c2a);color:#f3e3bd;padding:14px 16px;text-align:left}
+.fightCard .ic{width:26px;height:26px;color:#e8c98a}
+.fightCard b{font:700 18px var(--serif);display:block}.fightCard small{display:block;margin-top:2px}.fightBig small{display:block}
+.fightCard small{color:#c5ced5;font-size:12.5px}
+@media(max-width:640px){
+ .intro{padding-top:clamp(120px,26vh,190px)}
+ .signature p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .homeBar{gap:6px;padding-left:8px;padding-right:8px}
+ .homeBar .hb{font-size:12px;min-height:50px}
+ .lordCircles .lc .lordface{width:54px;height:54px}
+}
+@media(min-width:641px){main.home .intro{justify-content:flex-end;padding-bottom:1.5vh}main.home .intro h1{font-size:min(4.6vw,7.5vh)}main.home .signature{margin-bottom:8px}main.home .rankline{margin-bottom:8px}.lordCircles{padding-left:8%;justify-content:flex-start}.homeBar{padding-left:8%;padding-right:4%}}
 </style>
 </head>
 <body>
@@ -2254,7 +2290,7 @@ const CARDS=LISTS.flatMap((rows,f)=>rows.split('\n').map((line,i)=>{
 }));
 CARDS[100].cd=3;CARDS[134].cd=2;CARDS[131].cd=2; // v3.9 Tôn Kiên/Công Tôn Toản; v4.0.1 Điền Phong CD2
 CARDS[8].hp=3;CARDS[135].hp=3;CARDS[52].hp=3;CARDS[106].hp=4; // v4.4.3 hạ Nhạc Tiến/Triệu Nga/Trương Bào Máu 4→3, Trương Hoành 5→4
-CARDS[42].hp=5;CARDS[82].atk=4; // v4.4.4 Triệu Vân Máu 6→5, Cam Ninh Công 3→4
+CARDS[42].hp=5;CARDS[82].atk=4; // v4.5.0 Triệu Vân Máu 6→5, Cam Ninh Công 3→4
 const ROLE=['Tiên phong','Hộ quân','Mưu sĩ','Kiêu tướng'];
 const power=c=>Math.max(2,c.atk-1);
 const desc=c=>{
@@ -3820,9 +3856,9 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.4.4</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.5.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
- '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
+ (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
  '<span class="sound">'+square('sound',(P.volume||P.bgmVol)?'vol':'mute','Âm thanh')+'</span>'+square('help','help','Cách chơi')+square('settings','settings','Cài đặt')+'</div>';
 }
@@ -3830,7 +3866,7 @@ function change(pg){
  dismiss();page=pg;focus=null;command=null;inkFX.clear();$('announcer').textContent='';
  $('app').className=pg;$('main').className=pg;$('app').dataset.stage=(pg==='duel'&&B&&B.stage>=0)?String(stageOf(B.stage).ch%5):'';
  header();
- if(pg==='home')home();else if(pg==='deck')collection();else if(pg==='tree')talents();else if(pg==='journey')journey();else duel();
+ if(pg==='home')home();else if(pg==='deck')collection();else if(pg==='tree')talents();else if(pg==='journey')journey();else if(pg==='fight')fightMenu();else duel();
  $('main').scrollTop=0;
 }
 function home(){
@@ -3839,9 +3875,35 @@ function home(){
  '<section class="intro" style="--f:'+COLORS[l.f]+'"><div class="kicker">'+seal(l.f)+'<b>'+FACTIONS[l.f].toUpperCase()+'</b><span></span>'+l.title+'</div>'+
  '<h1 class="'+(l.name.length>10?'long':'')+'">'+l.name+'</h1><div class="rankline"><b>Cấp '+lv+'</b>'+progress(lv===13?100:h.xp%100,100)+'<small>'+(lv===13?'Tối đa':(h.xp%100)+' / 100 EXP')+'</small></div>'+
  '<div class="signature"><span class="sigIcon">'+ic(['sword','fan','heart','tree','cards','bolt','fire','flag'][l.id])+'</span><h2>'+l.skill+'<small>Nội tại</small></h2><p>'+l.desc+'</p></div>'+
- '<div class="join">'+(B&&B.p[0].lord===l.id?bt('resume','Tiếp tục','sword','gold big'):bt('story','Xuất trận','sword','gold big'))+bt('versus','Đấu tự do','cards','btn big')+'</div>'+
- '<div class="subcta">'+(B?('Trận đang lưu · '+LORDS[B.p[0].lord].name+' · Vòng '+B.round):!P.lordLocked?'Chạm chân dung để xem trước nội tại, hiệu lệnh và thiên phú.':('Chủ công đã chốt · Ch.'+(stageOf(h.stage).ch+1)+' · Ải '+(stageOf(h.stage).idx+1)+'/'+stageOf(h.stage).totalInCh+' · '+stageOf(h.stage).name))+'</div></section>'+
- '<section id="council"><div class="sectionOrn"><i></i><b>'+(P.lordLocked?'CHỦ CÔNG ĐÃ CHỐT · CHẠM ĐỂ XEM':'CHẠM ĐỂ XEM CHỦ CÔNG')+'</b><i></i></div><div class="groups">'+FACTIONS.map((name,f)=>'<div class="pair" style="--f:'+COLORS[f]+'"><div class="faction"><i></i>'+name+'<i></i></div><div>'+[f*2,f*2+1].map(id=>bt('lord:'+id,face(id)+'<span>'+LORDS[id].name+'</span>'+(P.lordLocked&&P.lord===id?'<em>'+ic('check')+'</em>':''),'','chief'+(P.lordLocked&&P.lord===id?' chosen':''),false)).join('')+'</div></div>').join('')+'</div></section>';
+ '<div class="homeChips"><span>Cấp <b>'+lv+'</b></span>'+(P.lordLocked?'<span>Ch.<b>'+(stageOf(h.stage).ch+1)+'-'+(stageOf(h.stage).idx+1)+'</b> · '+stageOf(h.stage).name+'</span><span>Thẻ <b>'+(P.owned?P.owned.length:0)+'/220</b></span>':'<span>Chưa chốt Chủ công</span>')+(B?'<span>Trận đang lưu · Vòng <b>'+B.round+'</b></span>':'')+'</div></section>'+
+ '<div class="lordCircles" aria-label="Chủ công">'+LORDS.map(x=>bt('lord:'+x.id,face(x.id)+'<span>'+x.name+'</span>','','lc'+(P.lordLocked&&P.lord===x.id?' chosen':''),false,x.name)).join('')+'</div>'+
+ '<nav class="homeBar">'+
+ bt('deck',ic('cards')+'<span>Bộ bài</span>','','hb')+
+ bt('folio:0',ic('scroll')+'<span>Đồ giám</span>','','hb')+
+ bt('tree',ic('tree')+'<span>Thiên phú</span>'+((lv-1-sum(ranks(h)))>0?'<em>'+(lv-1-sum(ranks(h)))+'</em>':''),'','hb')+
+ bt('other',ic('book')+'<span>Khác</span>','','hb')+
+ bt('fight',ic('sword')+'<span>'+(B?'TIẾP TỤC':'CHIẾN NGAY')+'</span>','','fightNow')+
+ '</nav>';
+}
+function fightMenu(){
+ const h=current(),l=LORDS[P.lord],st=stageOf(h.stage);
+ $('main').innerHTML='<div class="fightScreen"><h1>Xuất trận</h1>'+
+ (B?bt('resume',ic('sword')+'<span><b>Tiếp tục trận đang lưu</b><small>'+LORDS[B.p[0].lord].name+' · Vòng '+B.round+'</small></span>','','fightBig'):'')+
+ bt('story',ic('flag')+'<span><b>Đánh ải Ch.'+(st.ch+1)+'-'+(st.idx+1)+(st.boss?' · BOSS':'')+'</b><small>'+st.name+' · Chiến dịch 10 chương</small></span>','','fightBig')+
+ '<div class="fightRow">'+
+ bt('versus',ic('cards')+'<span><b>Đấu tự do</b><small>Chọn đối thủ, có thưởng thẻ</small></span>','','fightCard')+
+ bt('labMode',ic('fan')+'<span><b>Diễn võ</b><small>Thử đội hình, không thưởng</small></span>','','fightCard')+
+ '</div>'+
+ bt('journey',ic('map')+'<span><b>Bản đồ chương</b><small>Xem 10 chương · đánh lại ải đã qua</small></span>','','fightCard')+
+ bt('home',ic('crown')+'<span><b>Về màn chính</b><small>'+l.name+' · Cấp '+lordLevel(h.xp)+'</small></span>','','fightCard')+
+ '</div>';
+}
+function otherMenu(){
+ popup('Khác',
+ buttonRow('gems','medal','Kho bảo vật','Khai Mạch Phù · Thông Linh Ấn · Thiên Mệnh Tỷ')+
+ buttonRow('help','help','Hướng dẫn','Binh pháp, luật chơi và mẹo')+
+ buttonRow('settings','settings','Cài đặt','Âm thanh, nhạc nền, chơi lại từ đầu')+
+ buttonRow('restart','reset','Chơi lại từ đầu','Xóa tiến trình, chọn lại Chủ công'),'otherMenu',true);
 }
 function rankStamp(id){return (P.cards&&P.cards[id])||0}
 function cardShell(id,rank,atk,hp,extra='',inner='',compact=false,atkCl='',hpCl='',onBoard=false){
@@ -6677,7 +6739,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.4.4 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.5.0 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -6767,6 +6829,9 @@ function action(cmd){
   '<p>Cách kiếm: thắng ải thường quay độc lập Bậc I 30%, II 15%, III 5%; thắng Boss chắc chắn 1 Thông Linh Ấn, thêm 50% Khai Mạch Phù và 15% Thiên Mệnh Tỷ; thắng Đấu tự do Bậc I 20%, II 8%, III 2%. Đánh lại ải đã qua thưởng giảm: bảo vật 15/7/2%, Boss đánh lại không chắc chắn Thông Linh Ấn. Thua, Diễn võ, nhận thua không rớt. Hồ sơ mới bắt đầu với 0 bảo vật.</p>'+
   '<p>Bảo hộ độ hiếm: '+P.pity[0]+' lần rớt tướng chưa ra S trở lên (tỷ lệ S hiện '+pityWeights(P.pity).S.toFixed(1)+'%, lần thứ 30 chắc chắn S trở lên) · '+P.pity[1]+' lần chưa ra SR trở lên (tỷ lệ SR hiện '+pityWeights(P.pity).SR.toFixed(1)+'%, lần thứ 60 chắc chắn SR trở lên) · '+P.pity[2]+' lần chưa ra SSR (tỷ lệ SSR hiện '+pityWeights(P.pity).SSR.toFixed(2)+'%, lần thứ 90 chắc chắn SSR).</p>'+
   '<div class="center">'+bt('deck','Mở bộ bài','cards','gold')+'</div>')}
+ if(a==='fight'){if(!P.lordLocked){toast('Hãy chạm vòng tròn Chủ công để xem và chốt trước khi xuất trận.');return}change('fight');return}
+ if(a==='other')return otherMenu();
+ if(a==='labMode'){if(!requireLord())return;rival=(P.lord+2)%8;duelMode='lab';return versus()}
  if(a==='story')return launch('story');
  if(a==='resume')return resume();
  if(a==='versus'){if(!requireLord())return;rival=(P.lord+2)%8;duelMode='quick';return versus()}
