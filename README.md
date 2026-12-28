@@ -1,10 +1,10 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.4 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.5 — GitHub Pages Edition)
 
-## v4.5.4 — Màn Bộ bài chia đôi
+## v4.5.5 — Bộ bài chia đôi, đầu màn một hàng số liệu
 
 - Màn Bộ bài chia đôi như ảnh mẫu: trái là bộ bài hiện tại 30 thẻ, phải là kho thẻ đã sở hữu chưa trong bộ; điện thoại dọc mỗi bên lưới đúng 3 lá một hàng, thẻ scale vừa nửa màn, hai cột cuộn độc lập.
-- Mỗi thẻ có hình, tên, phí/độ hiếm/phe hoặc loại và nút − bỏ khỏi bộ / + thêm vào bộ cao 36px; thêm/bỏ cập nhật hai bên ngay, bộ đầy hoặc chạm giới hạn loại thì mở màn đổi thẻ, bộ chưa đủ 30 lá bấm Lưu báo rõ lý do.
-- Kho có tìm kiếm, lọc loại thẻ/phe/độ hiếm và nút Đặt lại; trên cùng có thống kê tướng/trang bị/mật kế, đường cong phí, Bài gợi ý, Hoàn tác và Lưu bộ bài. Chạm thẻ xem chi tiết/nâng nội tại như cũ.
+- Mỗi thẻ có hình, tên, phí/độ hiếm/phe hoặc loại và nút − bỏ khỏi bộ / + thêm vào bộ nhỏ gọn cao 24px; thêm/bỏ cập nhật hai bên ngay, bộ đầy hoặc chạm giới hạn loại thì mở màn đổi thẻ, bộ chưa đủ 30 lá bấm Lưu báo rõ lý do.
+- Kho có tìm kiếm, lọc loại thẻ/phe/độ hiếm và nút Đặt lại; đầu màn chỉ một hàng "Bộ bài 30/30 · Tướng X · Trang bị Y · Kế Z" cập nhật khi thêm/bỏ thẻ, không còn khối thống kê/đường cong phí; nút Đồ giám, Bài gợi ý, Hoàn tác và Lưu bộ bài giữ gọn. Chạm thẻ xem chi tiết/nâng nội tại như cũ.
 - Giữ nguyên save, bộ bài cũ, cheat và logic trận.
 
 ## v4.5.2 — Màn chọn Chủ công hồ sơ mới
