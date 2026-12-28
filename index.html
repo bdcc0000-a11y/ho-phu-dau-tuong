@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.6.0 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.6.1 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1501,7 +1501,7 @@ body.reduce .arena .lineup{transform:none}
 .gearFlyCard.enemyGearFly .plaque b{font-size:11px;line-height:1.1}
 .gearFlyCard.enemyGearFly .plaque small{display:block;font-size:8px;line-height:1.15}
 
-/* v4.6.0 man chon Chu cong ho so moi: luoi 4x2, khong tranh lon che */
+/* v4.6.1 man chon Chu cong ho so moi: luoi 4x2, khong tranh lon che */
 .pickLord{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 14px calc(12px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0%,#1d2c3f 0%,#0b1625 62%)}
 .pickLord h1{font:700 27px var(--serif);color:#ffe2a3;margin:2px 0 4px;text-align:center}
 .pickLord .pickSub{text-align:center;color:#d8cdb2;font-size:13px;line-height:1.45;margin:0 6px 12px}
@@ -1577,7 +1577,7 @@ body.reduce .arena .lineup{transform:none}
 }
 @media(min-width:641px){main.home .intro{justify-content:flex-end;padding-bottom:1.5vh}main.home .intro h1{font-size:min(4.6vw,7.5vh)}main.home .signature{margin-bottom:8px}main.home .rankline{margin-bottom:8px}.lordCircles{padding-left:8%;justify-content:flex-start}.homeBar{padding-left:8%;padding-right:4%}}
 
-/* v4.6.0 man Bo bai chia doi: trai bo bai, phai kho, moi ben 3 la/hang tren dien thoai */
+/* v4.6.1 man Bo bai chia doi: trai bo bai, phai kho, moi ben 3 la/hang tren dien thoai */
 .deckScreen{width:min(98%,1400px);height:100%;display:flex;flex-direction:column;padding:8px 0 10px;box-sizing:border-box}
 .deckHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .deckHead h1{font-size:22px;color:#ffe3ab;margin:0}
@@ -1632,7 +1632,7 @@ body.reduce .arena .lineup{transform:none}
  .deckPM{width:100%;height:24px;min-height:24px}
 }
 
-/* v4.6.0 man tieu de: tranh chien phu man + ten game lon + the menu don gian */
+/* v4.6.1 man tieu de: tranh chien phu man + ten game lon + the menu don gian */
 #app.title{--header:0px;background:#050b14}
 #app.title #top{display:none}
 main.title{position:relative;overflow:hidden;isolation:isolate}
@@ -1671,6 +1671,97 @@ main.title{position:relative;overflow:hidden;isolation:isolate}
  .titleHero{height:66%;bottom:12%}
  .titleMain{min-height:62px}.titleMain b{font-size:23px}.titleCard{min-height:50px}
 }
+
+/* v4.6.1 UI menu Tam Quoc: son mai den-do son, vien vang kim, an trien, giay da */
+#app:not(.duel){--lac:#17100d;--lac2:#241611;--son:#9c2b23;--son2:#c33d2c;--parch:#f3e3bd;--jade:#7fd8bd;background:radial-gradient(120% 70% at 50% -10%,#5c211a66,transparent 55%),radial-gradient(90% 60% at 85% 110%,#3d2a1066,transparent 60%),linear-gradient(100deg,#0d0908f2,#17100dd9 55%,#0d0908f2),var(--scenery) center/cover}
+#app:not(.duel) main{background:radial-gradient(60% 34% at 12% 0%,#c33d2c14,transparent 70%),radial-gradient(50% 30% at 92% 18%,#e8c98a12,transparent 70%)}
+#app:not(.duel) #top{background:linear-gradient(180deg,#2b1710,#170f0c 72%,#120b09);border-bottom:2px solid #c9a35c;box-shadow:0 2px 0 #7e1f24,0 10px 24px #000a}
+#app:not(.duel) #top:after{background:linear-gradient(90deg,transparent,#e8c98a88 18% 82%,transparent);bottom:2px}
+#app:not(.duel) .brand{color:#ffe6b3;text-shadow:0 2px 0 #5c1418,0 4px 14px #000}
+#app:not(.duel) .brand small{color:#e8c98a}
+#app:not(.duel) .square{border:1px solid #c9a35c55;border-radius:8px;background:linear-gradient(#2b1a12,#17100d);margin-left:6px}
+#app:not(.duel) .currency{color:#ffe6b3}
+#app:not(.duel) .nav.active{background:linear-gradient(transparent,#9c2b2340);color:#ffe6b3}
+#app:not(.duel) .screen{padding-top:2.6vh}
+#app:not(.duel) .sectionhead{border-bottom:3px double #c9a35c99;padding-bottom:12px;margin-bottom:6px}
+#app:not(.duel) .sectionhead h1{color:#ffe6b3;letter-spacing:.04em;text-shadow:0 2px 0 #5c1418,0 5px 16px #000}
+#app:not(.duel) .sectionhead p{color:#e3d3ae}
+#app:not(.duel) .btn,#app:not(.duel) .tab,#app:not(.duel) .choice,#app:not(.duel) .rival,#app:not(.duel) .unitrow{background:linear-gradient(180deg,#2e1c13,#1a110d);border:1px solid #c9a35c88;border-radius:9px;box-shadow:inset 0 0 0 2px #00000055,inset 0 1px 0 #ffe6b333,0 5px 14px #0007;color:#f6e7c6}
+#app:not(.duel) .btn:hover:not(:disabled),#app:not(.duel) .choice:hover:not(:disabled),#app:not(.duel) .rival:hover:not(:disabled){border-color:#ffd783}
+#app:not(.duel) .gold{background:linear-gradient(110deg,#8e2320,#c33d2c 48%,#7e1f24);border:1px solid #ffd9a8;color:#fff3d6;box-shadow:inset 0 0 0 3px #5c1418,inset 0 0 0 4px #ffd9a877,0 6px 18px #0009}
+#app:not(.duel) .gold .ic{color:#ffd9a8}
+#app:not(.duel) .tab.on,#app:not(.duel) .rival.on,#app:not(.duel) .btn.on{background:linear-gradient(180deg,#a52a2e,#6d1a1e);border-color:#ffd783;color:#fff3d6;box-shadow:inset 0 0 0 2px #ffd9a855,0 6px 16px #0008}
+#app:not(.duel) select,#app:not(.duel) input{border:1px solid #c9a35c88;background:linear-gradient(#241611,#140d0a);color:#f6e7c6;border-radius:8px;min-height:42px}
+#app:not(.duel) .filters{margin:16px 0 14px}
+#window{background:radial-gradient(120% 55% at 50% 0%,#4a2018 0%,transparent 55%),linear-gradient(180deg,#241611,#140d0a 78%);border:2px solid #c9a35c;border-radius:12px;box-shadow:inset 0 0 0 3px #0d0908,inset 0 0 0 4px #c9a35c66,0 22px 60px #000c}
+.dialogtitle{border-bottom:3px double #c9a35c99}
+.dialogtitle h2{color:#ffe6b3;text-shadow:0 2px 0 #5c1418}
+#window h3{color:#ffd9a8}
+#window .info,.info{background:#9c2b2322;border-left:3px solid #c33d2c;color:#ffe2c4;border-radius:0 8px 8px 0}
+.trait{border-bottom:1px solid #c9a35c44}
+.trait.activeSkill{background:linear-gradient(90deg,#9c2b2333,transparent);border:1px solid #c9a35c88;border-radius:10px}
+.words b{color:#ffe6b3}
+.words small{color:#e3d3ae}
+.setting{border-bottom:1px solid #c9a35c44}
+.setting input{accent-color:#c33d2c}
+#toast{background:linear-gradient(#2e1c13,#17100d);border:1px solid #ffd783;border-radius:9px;color:#ffe6b3;box-shadow:inset 0 0 0 2px #0006,0 10px 28px #000a}
+.seal{color:#fff3d6;background:linear-gradient(145deg,#c33d2c,#7e1f24);border:1px solid #ffd9a8;box-shadow:inset 0 0 0 2px #5c1418,inset 0 0 0 3px #ffd9a866,0 4px 12px #0008;border-radius:4px}
+.sigIcon{background:linear-gradient(145deg,#9c2b23,#4d1410);border-color:#ffd783}
+.signature h2{color:#ffe6b3}
+.signature h2 small{border-color:#c9a35c;background:#9c2b2333;color:#ffe2c4;border-radius:20px}
+.homeChips span{border:1px solid #c9a35c88;background:#140d0acc;border-radius:20px;color:#f0dfba}
+.homeChips b{color:#ffd783}
+.lordCircles .lc .lordface{border:2px solid #c9a35c;box-shadow:0 0 0 2px #140d0a,0 6px 14px #0009}
+.lordCircles .lc.chosen .lordface{border-color:#ffd783;box-shadow:0 0 0 2px #7e1f24,0 0 18px #c33d2c99}
+.homeBar{background:linear-gradient(transparent,#0d0908f5 34%)}
+.homeBar .hb{background:linear-gradient(180deg,#2e1c13,#17100d);border:1px solid #c9a35c99;border-radius:10px;color:#f6e7c6;box-shadow:inset 0 1px 0 #ffe6b333,0 6px 16px #0008}
+.homeBar .hb .ic{color:#ffd9a8}
+.homeBar .hb em{background:#c33d2c;border:1px solid #ffd9a8}
+.homeBar .fightNow{background:linear-gradient(110deg,#7e1f24,#c33d2c 52%,#7e1f24);border:1px solid #ffd9a8;border-radius:10px;box-shadow:inset 0 0 0 3px #5c1418,inset 0 0 0 4px #ffd9a877,0 8px 22px #000a}
+.pickLord{background:radial-gradient(120% 55% at 50% 0%,#5c211a88,transparent 58%),linear-gradient(180deg,#1d120d,#0d0908 70%)}
+.pickLord h1{color:#ffe6b3;text-shadow:0 2px 0 #5c1418,0 5px 16px #000;letter-spacing:.05em}
+.pickLord .pickSub{color:#e3d3ae}
+.pickGrid .pk{background:linear-gradient(180deg,#2e1c13,#17100d);border:1px solid #c9a35c99;border-radius:12px;box-shadow:inset 0 0 0 2px #0006,inset 0 1px 0 #ffe6b333,0 8px 18px #0008}
+.pickGrid .pk:active{border-color:#ffd783;background:linear-gradient(180deg,#6d1a1e,#2b1210)}
+.pickGrid .pk .lordface{border:2px solid #ffd783;box-shadow:0 0 0 2px #140d0a,0 6px 14px #0009}
+.pickFoot{color:#cbb894}
+.fightScreen h1{color:#ffe6b3;text-shadow:0 2px 0 #5c1418;letter-spacing:.04em}
+.fightBig{background:linear-gradient(110deg,#7e1f24,#c33d2c 55%,#7e1f24);border:1px solid #ffd9a8;border-radius:12px;box-shadow:inset 0 0 0 3px #5c1418,inset 0 0 0 4px #ffd9a866,0 10px 24px #0009}
+.fightCard{background:linear-gradient(180deg,#2e1c13,#17100d);border:1px solid #c9a35c99;border-radius:12px;box-shadow:inset 0 0 0 2px #0006,inset 0 1px 0 #ffe6b333,0 8px 18px #0008}
+.fightCard .ic{color:#ffd9a8}
+.fightCard b{color:#ffe6b3}
+.fightCard small{color:#e3d3ae}
+.deckHead h1{color:#ffe6b3;text-shadow:0 2px 0 #5c1418}
+.deckHead h1 .deckLine{color:#ffd9a8}
+.deckPane{border:1px solid #c9a35c99;background:linear-gradient(180deg,#241611e6,#140d0ae6);border-radius:12px;box-shadow:inset 0 0 0 2px #0006,0 8px 20px #0008}
+.deckPane h2{color:#ffe6b3;border-bottom:3px double #c9a35c77;padding-bottom:5px}
+.deckPane h2 span{color:#ffd9a8}
+.deckTileBar{background:linear-gradient(#2e1c13,#1a110d);border-color:#c9a35c88;color:#f0dfba}
+.deckHeadBtns .btn{min-height:40px}
+.khoFilters select,.khoFilters input,.khoFilters .btn{min-height:40px}
+.node{background:linear-gradient(180deg,#2e1c13,#17100d);border:1px solid #c9a35c77;border-radius:12px;box-shadow:inset 0 0 0 2px #0006,0 8px 18px #0007}
+.node+.node:before{background:linear-gradient(#c9a35c,#7e1f24)}
+.node.available{border-color:#ffd783;background:linear-gradient(130deg,#6d2a1acc,#2b1710);box-shadow:inset 0 0 0 2px #ffd9a855,0 0 18px #c33d2c44}
+.node.taken{background:linear-gradient(120deg,#173d33,#10241f);border-color:#7fd8bd}
+.branches h2,.quest h2{color:#ffe6b3;text-shadow:0 2px 0 #5c1418}
+.treeNote b{color:#ffd783}
+.collection .paper{box-shadow:0 6px 16px #000a}
+.titleKicker{color:#ffd9a8}
+.titleName{color:#ffe9b8}
+.titleMain{background:linear-gradient(135deg,#c33d2c,#7e1f24 58%,#4d1410);border:1px solid #ffd9a8;box-shadow:inset 0 0 0 3px #ffd9a855,inset 0 -8px 18px #0006,0 14px 34px #000c}
+.titleCard.restart{background:linear-gradient(135deg,#2e1c13,#17100d);border:1px solid #c9a35c}
+.titleCard.settings{background:linear-gradient(135deg,#8a6420,#4d3510);border:1px solid #ffd783}
+main.home .landscape{background:linear-gradient(90deg,#0d0908f5,#1d120dcc 32%,#2b171066 65%,#0d0908a8),linear-gradient(0deg,#0d0908 0%,#0d09089c 17%,transparent 50%),var(--scenery) center/cover}
+main.home:before{background:linear-gradient(90deg,#0d090842,transparent 63%,#0d090814),linear-gradient(0deg,#0d0908 0%,#0d0908e8 14%,#0d090803 42%)}
+.intro h1{background:linear-gradient(#fff6dc 13%,#ffe2a3 52%,#c9a35c);background-clip:text}
+.kicker b{color:#ffd9a8}
+.rankline .bar i{background:linear-gradient(90deg,#c33d2c,#ffd783)}
+.chief{border-color:#c9a35c88;border-radius:10px}
+.chief.chosen{border-color:#ffd783;box-shadow:0 0 0 2px #7e1f24,0 0 18px #c33d2c88}
+.avatar .lordface{border:2px solid #ffd783;border-radius:10px;box-shadow:0 8px 18px #0009}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#8a6420;border-radius:6px}::-webkit-scrollbar-track{background:#140d0a}
+@media(max-width:640px){.deckHeadBtns .btn{min-height:40px}.khoFilters select,.khoFilters input,.khoFilters .btn{min-height:40px}}
+
 </style>
 </head>
 <body>
@@ -3982,7 +4073,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.6.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.6.1</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -4004,7 +4095,7 @@ function titleScreen(){
  '<nav class="titleMenu" aria-label="Menu chính">'+main+'<div class="titleRow">'+
  bt('restart',ic('reset')+'<span>Chơi lại</span>','','titleCard restart')+
  bt('settings',ic('settings')+'<span>Cài đặt</span>','','titleCard settings')+
- '</div><div class="titleVer">v4.6.0 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
+ '</div><div class="titleVer">v4.6.1 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
 }
 function home(){
  const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp);
@@ -6898,7 +6989,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.6.0 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.6.1 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
