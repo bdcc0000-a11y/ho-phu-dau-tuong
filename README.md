@@ -1,4 +1,11 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.4 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.7.0 — GitHub Pages Edition)
+
+## v4.7.0 — Mỗi Chủ công thêm 6 kỹ năng thiên phú + ảnh bảo vật vẽ tay
+
+- Mỗi Chủ công thêm 6 kỹ năng thiên phú riêng theo điển tích, chia đều 3 cây: mỗi cây thêm bậc 7 và bậc 8 tông sư (song hiệu ứng), tổng mỗi cây 8 bậc, mỗi Chủ công 24 kỹ năng. Cây hiển thị 3 nhánh × 8 bậc icon riêng dây nối, bậc tông sư viền vàng.
+- Giữ cấp tối đa 13 / 12 điểm: đào sâu một cây tới bậc 8 tốn 8 điểm, còn 4 điểm cây khác. Học đủ 3 bậc đầu mở bậc cao, đủ 6 bậc mở bậc tông sư. Save cũ giữ nguyên điểm/bậc đã học, kỹ năng mới nằm bậc thêm phía dưới.
+- AI địch chương cao đào sâu cây chính tới bậc 7–8 (Boss cuối bậc 8), Đấu tự do gương điểm, Diễn võ tắt thiên phú như cũ. Mô phỏng sâu cây mới 170/320 so với phân bổ cũ 168/320.
+- Ba bảo vật có ảnh vẽ tay riêng: Khai Mạch Phù phù ngọc xanh, Thông Linh Ấn ấn rồng vàng, Thiên Mệnh Tỷ ngọc tỷ đỏ-vàng (`assets/img/gem0-2.webp`, preload). Kho bảo vật gọn 3 thẻ hình lớn + số lượng + mở nội tại thứ mấy, hợp thành/phân tách nút hình gọn vừa màn hình. Chi tiết thẻ mục úp skill hiện hình bảo vật + số đang có, chữ tối thiểu.
 
 ## v4.6.4 — Cây thiên phú có hình skill từ trên xuống
 
