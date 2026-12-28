@@ -1,4 +1,10 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.2 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.3 — GitHub Pages Edition)
+
+## v4.6.3 — Hàng nút dưới màn chính đẹp chuẩn một hàng
+
+- Năm nút Bộ bài · Đồ giám · Thiên phú · Khác · TIẾP TỤC/CHIẾN NGAY cùng một hàng, cùng chiều cao; bốn nút phụ bằng nhau, nút chính rộng hơn, đỏ son nổi bật.
+- Icon trên, chữ dưới một dòng duy nhất (Thiên phú không còn xuống hai dòng), căn giữa khít khung ở 375px; chấm đỏ điểm Thiên phú nằm góc trên phải, không đè icon/chữ.
+- Sơn mài đen–đỏ son viền vàng, hiệu ứng chạm nhẹ, safe-area Safari; chức năng, cheat, save và logic giữ nguyên.
 
 ## v4.6.2 — UI menu còn sót + căn chữ khít khung toàn game
 
@@ -42,7 +48,7 @@
 - Trương Bào Máu 4→3, Trương Hoành Máu 5→4.
 
 ## Cấu trúc thư mục
-- `index.html` (`522.151 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
+- `index.html` (`543.851 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
 - `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
