@@ -1,4 +1,11 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.3 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.4 — GitHub Pages Edition)
+
+## v4.6.4 — Cây thiên phú có hình skill từ trên xuống
+
+- Màn Thiên phú thành cây kỹ năng thật: 3 nhánh dọc cạnh nhau, gốc nhánh ghi tên + tiến độ x/6, mỗi bậc là nút tròn (3 bậc cao hình thoi) có icon skill riêng, nối bằng đường dây sáng từ trên xuống.
+- Trạng thái rõ: đã học xanh ngọc kèm dấu tích, học được đỏ son viền vàng nhấp nháy kèm dấu +, chưa mở khóa mờ kèm khóa và điều kiện. Chạm nút mở tấm chi tiết tên/mô tả/trạng thái, nút Học tốn 1 điểm ngay trong tấm.
+- Điện thoại 375×667 thấy đủ 3 nhánh × 6 bậc trong một màn, đầu màn gọn tên/cấp/điểm còn lại/phân bổ lại, chữ khít khung không cắt.
+- Giữ nguyên cơ chế 12 điểm, 3 nhánh, học đủ 3 bậc đầu mở 3 bậc cao, save cũ, cheat và logic trận.
 
 ## v4.6.3 — Hàng nút dưới màn chính đẹp chuẩn một hàng
 
@@ -48,7 +55,7 @@
 - Trương Bào Máu 4→3, Trương Hoành Máu 5→4.
 
 ## Cấu trúc thư mục
-- `index.html` (`543.851 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
+- `index.html` (`556.422 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
 - `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)

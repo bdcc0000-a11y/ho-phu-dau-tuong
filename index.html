@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.6.3 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.6.4 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1857,7 +1857,7 @@ main.home .homeChips span:not(:first-child){flex:none}
 }
 
 
-/* v4.6.3 hang nut duoi man chinh: 5 nut cung hang, cung chieu cao, chu mot dong */
+/* v4.6.4 hang nut duoi man chinh: 5 nut cung hang, cung chieu cao, chu mot dong */
 .homeBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.65fr);align-items:stretch;gap:7px;padding:12px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0d0908f7 30%)}
 .homeBar .hb,.homeBar .fightNow{box-sizing:border-box;width:100%;height:60px;min-height:60px;margin:0;overflow:visible;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}
 .homeBar .hb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px 5px;border:1px solid #c9a35cb8;border-radius:12px;background:linear-gradient(180deg,#382116,#1c110c 58%,#140d0a);color:#f6e7c6;box-shadow:inset 0 1px 0 #ffe6b340,inset 0 0 0 2px #00000055,0 7px 16px #0009;position:relative}
@@ -1884,6 +1884,120 @@ main.home .homeChips span:not(:first-child){flex:none}
  .homeBar .fightNow{font-size:13.5px;gap:4px}
  .homeBar .fightNow .ic{width:17px;height:17px}
 }
+
+
+/* v4.6.4 Cay thien phu: 3 nhanh doc, nut icon noi duong sang tu tren xuong */
+.treebox{width:min(97%,1120px);padding:12px 0 18px}
+.talentHead{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.talentWho{display:flex;align-items:center;gap:10px;min-width:0}
+.talentWho .lordface{width:48px;height:52px;border:2px solid #ffd783;border-radius:10px;box-shadow:0 6px 16px #0009}
+.talentWho h1{font-size:clamp(20px,3vw,30px);color:#ffe6b3;line-height:1.12;white-space:nowrap}
+.talentWho p{font-size:12.5px;color:#e3d3ae;line-height:1.3;max-width:620px}
+.talentPts{flex:none;text-align:center;padding:7px 12px;border:1px solid #ffd783;border-radius:999px;background:linear-gradient(180deg,#6d1a1e,#2b1210);color:#fff3d6;box-shadow:inset 0 0 0 2px #ffd9a855,0 6px 16px #0008}
+.talentPts b{display:block;font:800 20px/1 var(--serif);color:#ffe2a3}
+.talentPts span{font-size:10.5px;letter-spacing:.04em}
+.talentReset{flex:none;min-height:40px;padding:8px 12px}
+.talentNote{margin:8px 0 10px;text-align:center;color:#e9dcc0;font-size:12.5px;line-height:1.35}
+.talentNote b{color:#ffd783}
+.skillBranches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.skillBranch{position:relative;overflow:hidden;border:1px solid #c9a35c88;border-radius:16px;background:radial-gradient(120% 34% at 50% 0%,#7e1f2455,transparent 62%),linear-gradient(180deg,#2b1a12f2,#140d0af5);box-shadow:inset 0 0 0 2px #0007,inset 0 1px 0 #ffe6b333,0 12px 28px #0009;padding:10px 8px 12px}
+.skillBranch:before{content:'';position:absolute;inset:5px;border:1px solid #ffd9a822;border-radius:12px;pointer-events:none}
+.branchHead{position:relative;z-index:2;text-align:center;padding:2px 2px 8px;border-bottom:3px double #c9a35c66}
+.branchSeal{width:42px;height:42px;margin:0 auto 4px;display:grid;place-items:center;rotate:45deg;border:1px solid #ffd783;background:linear-gradient(135deg,#8e2320,#3d1410);box-shadow:inset 0 0 0 3px #140d0a,inset 0 0 0 4px #ffd9a866,0 6px 16px #0009}
+.branchSeal .ic{width:24px;height:24px;rotate:-45deg;color:#ffe2a3}
+.branchHead h2{font-size:19px;color:#ffe6b3;line-height:1.15;text-shadow:0 2px 0 #5c1418}
+.branchHead small{display:block;margin-top:2px;color:#ffd9a8;font-weight:700;font-size:11.5px;letter-spacing:.08em}
+.branchPips{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.branchPips i{width:18px;height:4px;border-radius:99px;background:#ffffff22;box-shadow:inset 0 0 0 1px #c9a35c55}
+.branchPips i.on{background:linear-gradient(90deg,#7fd8bd,#ffd783);box-shadow:0 0 8px #ffd78388}
+.skillPath{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.skillPath:before,.skillPath:after{content:'';position:absolute;left:50%;top:34px;bottom:42px;width:4px;translate:-50% 0;border-radius:99px;background:#5c4630;box-shadow:inset 0 0 0 1px #0008}
+.skillPath:after{bottom:auto;height:var(--fill,0%);background:linear-gradient(180deg,#ffe2a3,#c33d2c);box-shadow:0 0 12px #ffd78399}
+.skillNode{position:relative;z-index:2;width:100%;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px;color:#f6e7c6;-webkit-tap-highlight-color:transparent}
+.skillMedal{position:relative;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:2px solid #8a6a3d;background:radial-gradient(circle at 35% 28%,#5a3a22,#241611 62%,#120b08);box-shadow:inset 0 0 0 3px #140d0a,inset 0 0 0 4px #ffd9a844,0 7px 16px #000a;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease}
+.skillMedal .ic{width:29px;height:29px;color:#d8c9a8;filter:drop-shadow(0 2px 2px #000)}
+.skillMedal em{position:absolute;right:-5px;bottom:-3px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #ffe2a3;background:#2b1a12;color:#ffe2a3;font:800 11px/1 var(--sans);box-shadow:0 3px 8px #000b}
+.skillMedal em .ic{width:12px;height:12px;color:inherit}
+.skillName{max-width:100%;font:700 12.5px/1.15 var(--serif);color:#f3e3bd;text-align:center;overflow-wrap:break-word}
+.skillTier{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:#c9a35c}
+.skillNode.taken .skillMedal{border-color:#7fd8bd;background:radial-gradient(circle at 35% 28%,#2f7a68,#173d33 62%,#0d211c);box-shadow:inset 0 0 0 3px #0d211c,inset 0 0 0 4px #b9f2df77,0 0 16px #7fd8bd55,0 7px 16px #000a}
+.skillNode.taken .skillMedal .ic{color:#d9fff2}
+.skillNode.taken .skillMedal em{background:#1e7a4f;color:#eafff5}
+.skillNode.taken .skillName{color:#d9fff2}
+.skillNode.available .skillMedal{border-color:#ffd783;background:radial-gradient(circle at 35% 28%,#a52a2e,#6d1a1e 62%,#2b1210);animation:talentPulse 1.25s ease-in-out infinite}
+.skillNode.available .skillMedal .ic{color:#fff3d6}
+.skillNode.available .skillMedal em{background:#c33d2c;color:#fff}
+.skillNode.available .skillName{color:#ffe6b3}
+.skillNode.locked{opacity:.58;filter:grayscale(.45)}
+.skillNode.locked .skillMedal{border-color:#6d5a42}
+.skillNode.advanced .skillMedal{border-radius:15px;rotate:45deg}
+.skillNode.advanced .skillMedal>.ic{rotate:-45deg}
+.skillNode.advanced .skillMedal em{rotate:-45deg;right:-8px;bottom:-8px}
+.skillNode:active .skillMedal{transform:scale(.94)}
+@keyframes talentPulse{0%,100%{box-shadow:inset 0 0 0 3px #2b1210,inset 0 0 0 4px #ffd9a866,0 0 0 0 #ffd78355,0 7px 16px #000a}50%{box-shadow:inset 0 0 0 3px #2b1210,inset 0 0 0 4px #ffd9a8aa,0 0 0 7px #ffd78300,0 0 22px #c33d2c88}}
+.talentDetail{text-align:center}
+.talentDetail .skillMedal{width:76px;height:76px;margin:4px auto 10px}
+.talentDetail .skillMedal .ic{width:42px;height:42px}
+.talentDetail .skillMedal em{width:25px;height:25px;font-size:14px}
+.talentDetail h3{margin:0 0 4px;font-size:24px;color:#ffe6b3}
+.talentDetail .branchLine{color:#ffd9a8;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.talentDetail p{max-width:430px;margin:10px auto;line-height:1.55}
+.talentState{display:inline-block;padding:6px 12px;border:1px solid #c9a35c88;border-radius:999px;background:#140d0a88;color:#f6e7c6;font-size:13px;font-weight:700}
+.talentState.taken{border-color:#7fd8bd;color:#b9f2df}.talentState.available{border-color:#ffd783;color:#ffe2a3}
+@media(max-width:640px){
+ .treebox{width:97%;padding:8px 0 12px}
+ .talentHead{gap:7px}.talentWho{gap:7px}.talentWho .lordface{width:38px;height:42px;border-radius:8px}
+ .talentWho h1{font-size:18px}.talentWho p{display:none}
+ .talentPts{padding:5px 9px}.talentPts b{font-size:17px}.talentPts span{font-size:9.5px}
+ .talentReset{min-height:36px;padding:6px 8px;font-size:12px}
+ .talentNote{margin:6px 0 7px;font-size:11.5px}
+ .skillBranches{gap:6px}.skillBranch{border-radius:13px;padding:8px 3px 9px}
+ .branchSeal{width:34px;height:34px}.branchSeal .ic{width:20px;height:20px}
+ .branchHead{padding-bottom:6px}.branchHead h2{font-size:15.5px}.branchHead small{font-size:10.5px}
+ .branchPips{gap:3px;margin-top:5px}.branchPips i{width:13px}
+ .skillPath{padding-top:5px}.skillPath:before,.skillPath:after{top:29px;bottom:36px;width:3px}
+ .skillNode{min-height:72px;gap:2px;padding:3px 1px}
+ .skillMedal{width:46px;height:46px}.skillMedal .ic{width:26px;height:26px}
+ .skillMedal em{width:17px;height:17px;right:-4px;bottom:-2px}
+ .skillName{font-size:11px}.skillTier{font-size:8.5px}
+}
+@media(max-width:640px) and (max-height:640px){
+ .talentNote{display:none}.skillNode{min-height:64px}.skillMedal{width:42px;height:42px}.skillMedal .ic{width:24px;height:24px}
+ .branchSeal{width:30px;height:30px}.branchHead h2{font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.skillNode.available .skillMedal{animation:none}}
+
+
+/* v4.6.4 tinh chinh cay vua 375x667, khong de ten/bac cao */
+.talentWho{flex:1}.talentWho>div{min-width:0}.talentWho h1{overflow:hidden;text-overflow:ellipsis}
+.talentDetail .skillMedal em .ic{width:16px;height:16px}
+@media(max-width:640px){
+ .talentHead{gap:6px}.talentWho h1{font-size:17px}.talentPts{padding:4px 8px}.talentReset{font-size:11.5px;padding:6px 7px}
+ .talentNote{font-size:11px;line-height:1.25}
+ .branchHead{padding-bottom:5px}.branchSeal{width:29px;height:29px;margin-bottom:2px}.branchSeal .ic{width:17px;height:17px}
+ .branchHead h2{font-size:14.5px}.branchHead small{margin-top:1px}.branchPips{margin-top:4px}
+ .skillPath{padding-top:3px}.skillPath:before,.skillPath:after{top:25px;bottom:31px}
+ .skillNode{min-height:61px;padding:2px 1px;gap:1px}
+ .skillMedal{width:40px;height:40px}.skillMedal .ic{width:23px;height:23px}
+ .skillNode.advanced .skillMedal{width:35px;height:35px;margin:3px 0}
+ .skillNode.advanced .skillMedal>.ic{width:21px;height:21px}
+ .skillName{font-size:10.5px;line-height:1.08}.skillTier{font-size:8px}
+}
+
+
+@media(max-width:640px){
+ .talentWho p{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .talentNote{display:none}
+ .skillNode{min-height:58px}.skillMedal{width:38px;height:38px}.skillMedal .ic{width:22px;height:22px}
+ .skillNode.advanced .skillMedal{width:33px;height:33px;margin:2px 0}
+ .skillNode.advanced .skillMedal em{right:-13px;bottom:auto;top:50%;translate:0 -50%}
+ .branchHead{padding-bottom:4px}.branchSeal{width:27px;height:27px}
+}
+
+
+.skillNode{min-height:76px}.skillNode.advanced .skillMedal{margin:4px 0}
+.skillNode.advanced .skillMedal em{right:-14px;bottom:auto;top:50%;translate:0 -50%}
+@media(max-width:640px){.skillNode{min-height:58px}.skillNode.advanced .skillMedal{margin:2px 0}}
 
 </style>
 </head>
@@ -4196,7 +4310,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.6.3</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.6.4</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -4218,7 +4332,7 @@ function titleScreen(){
  '<nav class="titleMenu" aria-label="Menu chính">'+main+'<div class="titleRow">'+
  bt('restart',ic('reset')+'<span>Chơi lại</span>','','titleCard restart')+
  bt('settings',ic('settings')+'<span>Cài đặt</span>','','titleCard settings')+
- '</div><div class="titleVer">v4.6.3 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
+ '</div><div class="titleVer">v4.6.4 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
 }
 function home(){
  const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp);
@@ -4421,14 +4535,58 @@ function replaceMenu(id){
  const rowSub=k=>isUnit(k)?'Tướng · '+CARDS[k].cost+'p':isGear(k)?gearTypes[Math.floor(gearIdx(k)/10)]+' · 1p':'Mật kế · 1p';
  popup('Đổi thẻ cho '+cardName(id),'<p>Chọn một lá rời bộ bài (giữ nguyên bậc nâng của tướng).</p><div class="swapgrid">'+candidates.map(k=>bt('swap:'+id+':'+k,rowIcon(k)+'<span><b>'+cardName(k)+'</b><small> · '+rowSub(k)+'</small></span>','','unitrow')).join('')+'</div>','swap',true);
 }
+const TALENT_ICON_RULES=[
+ [/hỏa|thiêu|cháy|lửa/i,'fire'],[/mật kế|kế|mưu|cẩm nang|thiên cơ/i,'fan'],
+ [/úp|mai phục|ẩn|phục kích|ám/i,'eye'],[/hồi.*máu|an dân|phát chẩn|nhân|đức/i,'heart'],
+ [/giáp|thủ|trấn|hộ|thành|trại|ổ bạc|mi ổ/i,'shield'],[/rút|lá bài|tay bài|tích trữ/i,'cards'],
+ [/hổ phù|thần tốc|tốc|liên kích|xung kích/i,'bolt'],[/tử|hút hồn|khủng bố/i,'skull'],
+ [/kỵ|mã|thủy|thuyền|trường giang/i,'wing'],[/lương|kho|quân nhu|hậu thuẫn|viện binh/i,'scroll'],
+ [/uy|danh|thế gia|tam công|soái|hiệu lệnh/i,'crown'],[/quân|đội|hội|đồng|kề vai|liên minh/i,'flag'],
+ [/sát|trảm|công|đột|phá|chiến|bạo|huyết/i,'sword']
+];
+const talentIcon=(branchIcon,tier,title,desc)=>{
+ const text=title+' '+desc;
+ for(const [re,icon] of TALENT_ICON_RULES)if(re.test(text))return icon;
+ const pool=[branchIcon,'sword','shield','flag','bolt','heart','cards','crown'];
+ return pool[(tier+pool.indexOf(branchIcon)+pool.length)%pool.length];
+};
+const talentState=(rank,tier,pts)=>{
+ if(tier<rank)return 'taken';
+ if(tier===rank)return pts>0?'available':'next';
+ return 'locked';
+};
+const talentCondition=(rank,tier,pts)=>{
+ if(tier<rank)return 'Đã học · Đang có hiệu lực từ trận mới';
+ if(tier===rank)return pts>0?'Có thể học ngay · Tốn 1 điểm thiên phú':'Chưa còn điểm · Lên cấp Chủ công để nhận điểm';
+ if(tier===3&&rank<3)return 'Chưa mở khóa · Học đủ 3 bậc đầu của nhánh trước';
+ return 'Chưa mở khóa · Học bậc '+(tier)+' của nhánh trước';
+};
+function talentDetail(branch,tier){
+ const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp),pts=lv-1-sum(ranks(h)),rank=ranks(h)[branch];
+ const [branchName,branchIcon,list]=lordTree(l.id)[branch],[title,desc]=list[tier],state=talentState(rank,tier,pts);
+ const icon=talentIcon(branchIcon,tier,title,desc),mark=state==='taken'?'check':state==='available'?'plus':'lock';
+ popup('Thiên phú · '+branchName,
+  '<div class="talentDetail"><span class="skillMedal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[icon]+'"/></svg><em>'+ic(mark)+'</em></span>'+
+  '<div class="branchLine">'+branchName+' · Bậc '+(tier+1)+'/6'+(tier>=3?' · Bậc cao':'')+'</div><h3>'+title+'</h3><p>'+desc+'</p>'+
+  '<span class="talentState '+state+'">'+talentCondition(rank,tier,pts)+'</span>'+
+  '<div class="center">'+bt('close','Đóng')+(state==='available'?bt('learn:'+branch+':'+tier,'Học · 1 điểm','check','gold'):'')+'</div></div>','talentDetail');
+}
 function talents(){
- const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp),pts=lv-1-sum(ranks(h));
- $('main').innerHTML='<div class="screen treebox"><div class="sectionhead"><div class="avatar">'+face(l.id)+'<div><h1>'+l.name+' · Cấp '+lv+'</h1><p>'+l.skill+' · '+l.desc+'</p></div></div>'+bt('resetTree','Phân bổ lại','reset','btn',!sum(ranks(h)))+'</div>'+
- '<div class="treeNote">'+ic('tree')+'<b>Còn '+pts+' điểm thiên phú · Cây riêng của '+l.name+'</b><span>Mỗi cấp nhận 1 điểm, tối đa 12 điểm ở cấp 13. Học đủ 3 bậc đầu để mở 3 bậc cao của nhánh.</span></div>'+
- '<div class="branches">'+lordTree(l.id).map(([n,k,list],j)=>'<section><h2>'+ic(k)+n+' · '+ranks(h)[j]+'/6</h2>'+list.map(([title,d],i)=>{
- let taken=i<ranks(h)[j],unlocked=i===ranks(h)[j]&&pts>0;
- return bt('learn:'+j+':'+i,words((i+1)+'. '+title,d),taken?'check':unlocked?'plus':'lock','node '+(taken?'taken':unlocked?'available':''),!unlocked)
- }).join('')+'</section>').join('')+'</div><p class="note">Kinh nghiệm chủ công và điểm thiên phú được lưu riêng cho từng người. Thay đổi áp dụng từ trận mới. Diễn võ tắt cây thiên phú để thử sức mạnh thẻ.</p></div>';
+ const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp),pts=lv-1-sum(ranks(h)),rankList=ranks(h);
+ $('main').innerHTML='<div class="screen treebox">'+
+ '<div class="talentHead"><div class="talentWho">'+face(l.id)+'<div><h1>'+l.name+'</h1><p>Cấp '+lv+' · '+l.skill+'</p></div></div>'+
+ '<div class="talentPts"><b>'+pts+'</b><span>ĐIỂM CÒN LẠI</span></div>'+bt('resetTree','Phân bổ lại','reset','btn talentReset',!sum(rankList))+'</div>'+
+ '<p class="talentNote">Chạm từng nút để xem kỹ năng. Học từ trên xuống · <b>đủ 3 bậc đầu mở 3 bậc cao</b> · tối đa 12 điểm ở cấp 13.</p>'+
+ '<div class="skillBranches">'+lordTree(l.id).map(([n,k,list],j)=>{
+  const rank=rankList[j],fill=rank<=0?0:rank>=6?100:((rank-0.5)/5*100);
+  return '<section class="skillBranch" aria-label="Nhánh '+n+'"><div class="branchHead"><span class="branchSeal">'+ic(k)+'</span><h2>'+n+'</h2><small>'+rank+'/6 BẬC</small>'+
+  '<span class="branchPips">'+list.map((_,i)=>'<i class="'+(i<rank?'on':'')+'"></i>').join('')+'</span></div>'+
+  '<div class="skillPath" style="--fill:'+fill+'%">'+list.map(([title,d],i)=>{
+   const state=talentState(rank,i,pts),icon=talentIcon(k,i,title,d),mark=state==='taken'?'check':state==='available'?'plus':'lock';
+   return '<button data-do="talent:'+j+':'+i+'" class="skillNode '+state+(i>=3?' advanced':'')+'" aria-label="'+n+' bậc '+(i+1)+': '+title+'. '+talentCondition(rank,i,pts)+'">'+
+   '<span class="skillMedal">'+ic(icon)+'<em>'+ic(mark)+'</em></span><span class="skillName">'+title+'</span><span class="skillTier">BẬC '+(i+1)+(i>=3?' · CAO':'')+'</span></button>';
+  }).join('')+'</div></section>';
+ }).join('')+'</div></div>';
 }
 function journey(){
  const h=current(),l=LORDS[P.lord],curCh=stageOf(h.stage).ch;
@@ -7112,7 +7270,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.6.3 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.6.4 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -7276,6 +7434,7 @@ function action(cmd){
   const derr2=deckError(playerDeck(P));if(derr2)return toast(derr2);
   save();change('home');toast('Đã lưu bộ bài trộn phe 30 lá.');return
  }
+ if(a==='talent')return talentDetail(i,j);
  if(a==='learn'){
   if(ranks(current())[i]===j&&trainHero(P,P.lord,i)){const sc=document.querySelector('.treebox'),top=sc?.scrollTop,mt=$('main').scrollTop;save();change('tree');$('main').scrollTop=mt;document.querySelector('.treebox').scrollTop=top;chime('win');toast('Đã học '+lordTree(P.lord)[i][2][j][0])}return
  }
