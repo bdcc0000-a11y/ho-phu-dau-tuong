@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.5.0 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.5.1 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1510,7 +1510,7 @@ body.reduce .arena .lineup{transform:none}
 .gearFlyCard.enemyGearFly .plaque b{font-size:11px;line-height:1.1}
 .gearFlyCard.enemyGearFly .plaque small{display:block;font-size:8px;line-height:1.15}
 
-/* v4.5.0 menu dau game don gian */
+/* v4.5.1 menu dau game don gian */
 .homeBar{height:auto;flex:none;position:relative;z-index:2;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#050c16f2 30%)}
 .homeBar .hb{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #b29662aa;border-radius:4px;background:linear-gradient(#1d2c3f,#101c2a);color:#f3e3bd;font:600 13px var(--sans);position:relative}
 .homeBar .hb .ic{width:20px;height:20px;color:#e8c98a}
@@ -1538,11 +1538,33 @@ body.reduce .arena .lineup{transform:none}
 .fightCard b{font:700 18px var(--serif);display:block}.fightCard small{display:block;margin-top:2px}.fightBig small{display:block}
 .fightCard small{color:#c5ced5;font-size:12.5px}
 @media(max-width:640px){
- .intro{padding-top:clamp(120px,26vh,190px)}
- .signature p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .homeBar{gap:6px;padding-left:8px;padding-right:8px}
- .homeBar .hb{font-size:12px;min-height:50px}
- .lordCircles .lc .lordface{width:54px;height:54px}
+ #app.home{--header:54px}
+ #app.home #top{padding:0 10px}
+ main.home{overflow:hidden}
+ main.home .heroScene{width:82%;right:-8%;height:308px;top:0;background-size:auto 108%;background-position:72% 0%;mask-image:linear-gradient(90deg,transparent 0%,black 34%),linear-gradient(0deg,transparent 0%,black 30%)}
+ main.home .intro{padding:158px 14px 6px;flex:none;gap:3px}
+ main.home .kicker{font-size:12.5px}
+ main.home .intro h1{font-size:37px;line-height:1.05}
+ main.home .rankline{margin:1px 0 4px}
+ main.home .signature{min-height:0;margin-bottom:2px;padding-left:44px}
+ main.home .signature h2{font-size:17px}
+ main.home .signature p{font-size:13px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ main.home .homeChips{margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+ main.home .homeChips span{font-size:11.5px;padding:3px 7px;white-space:nowrap}
+ main.home .lordCircles{gap:3px;padding:8px 8px 4px;flex:none;overflow:visible}
+ main.home .lordCircles .lc{gap:2px;font-size:9.5px;flex:1;min-width:0;padding:2px 0}
+ main.home .lordCircles .lc .lordface{width:39px;height:39px}
+ .homeBar{gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom));margin-top:auto}
+ .homeBar .hb{font-size:12px;min-height:48px}
+ .homeBar .fightNow{min-height:52px}
+}
+@media(max-width:640px) and (max-height:640px){
+ main.home .heroScene{height:262px}
+ main.home .intro{padding-top:128px}
+ main.home .intro h1{font-size:33px}
+ main.home .lordCircles .lc .lordface{width:37px;height:37px}
+ .homeBar .hb{min-height:44px}
+ .homeBar .fightNow{min-height:48px}
 }
 @media(min-width:641px){main.home .intro{justify-content:flex-end;padding-bottom:1.5vh}main.home .intro h1{font-size:min(4.6vw,7.5vh)}main.home .signature{margin-bottom:8px}main.home .rankline{margin-bottom:8px}.lordCircles{padding-left:8%;justify-content:flex-start}.homeBar{padding-left:8%;padding-right:4%}}
 </style>
@@ -2290,7 +2312,7 @@ const CARDS=LISTS.flatMap((rows,f)=>rows.split('\n').map((line,i)=>{
 }));
 CARDS[100].cd=3;CARDS[134].cd=2;CARDS[131].cd=2; // v3.9 Tôn Kiên/Công Tôn Toản; v4.0.1 Điền Phong CD2
 CARDS[8].hp=3;CARDS[135].hp=3;CARDS[52].hp=3;CARDS[106].hp=4; // v4.4.3 hạ Nhạc Tiến/Triệu Nga/Trương Bào Máu 4→3, Trương Hoành 5→4
-CARDS[42].hp=5;CARDS[82].atk=4; // v4.5.0 Triệu Vân Máu 6→5, Cam Ninh Công 3→4
+CARDS[42].hp=5;CARDS[82].atk=4; // v4.5.1 Triệu Vân Máu 6→5, Cam Ninh Công 3→4
 const ROLE=['Tiên phong','Hộ quân','Mưu sĩ','Kiêu tướng'];
 const power=c=>Math.max(2,c.atk-1);
 const desc=c=>{
@@ -3856,7 +3878,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.5.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.5.1</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -3875,7 +3897,7 @@ function home(){
  '<section class="intro" style="--f:'+COLORS[l.f]+'"><div class="kicker">'+seal(l.f)+'<b>'+FACTIONS[l.f].toUpperCase()+'</b><span></span>'+l.title+'</div>'+
  '<h1 class="'+(l.name.length>10?'long':'')+'">'+l.name+'</h1><div class="rankline"><b>Cấp '+lv+'</b>'+progress(lv===13?100:h.xp%100,100)+'<small>'+(lv===13?'Tối đa':(h.xp%100)+' / 100 EXP')+'</small></div>'+
  '<div class="signature"><span class="sigIcon">'+ic(['sword','fan','heart','tree','cards','bolt','fire','flag'][l.id])+'</span><h2>'+l.skill+'<small>Nội tại</small></h2><p>'+l.desc+'</p></div>'+
- '<div class="homeChips"><span>Cấp <b>'+lv+'</b></span>'+(P.lordLocked?'<span>Ch.<b>'+(stageOf(h.stage).ch+1)+'-'+(stageOf(h.stage).idx+1)+'</b> · '+stageOf(h.stage).name+'</span><span>Thẻ <b>'+(P.owned?P.owned.length:0)+'/220</b></span>':'<span>Chưa chốt Chủ công</span>')+(B?'<span>Trận đang lưu · Vòng <b>'+B.round+'</b></span>':'')+'</div></section>'+
+ '<div class="homeChips">'+(P.lordLocked?'<span>Ch.<b>'+(stageOf(h.stage).ch+1)+'-'+(stageOf(h.stage).idx+1)+'</b> · '+stageOf(h.stage).name+'</span><span>Thẻ <b>'+(P.owned?P.owned.length:0)+'/220</b></span>':'<span>Chưa chốt Chủ công</span>')+(B?'<span>Trận đang lưu · Vòng <b>'+B.round+'</b></span>':'')+'</div></section>'+
  '<div class="lordCircles" aria-label="Chủ công">'+LORDS.map(x=>bt('lord:'+x.id,face(x.id)+'<span>'+x.name+'</span>','','lc'+(P.lordLocked&&P.lord===x.id?' chosen':''),false,x.name)).join('')+'</div>'+
  '<nav class="homeBar">'+
  bt('deck',ic('cards')+'<span>Bộ bài</span>','','hb')+
@@ -6739,7 +6761,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.5.0 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.5.1 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){

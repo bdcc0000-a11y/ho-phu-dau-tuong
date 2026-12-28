@@ -1,6 +1,6 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.0 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.1 — GitHub Pages Edition)
 
-## v4.5.0 — Menu đầu game đơn giản, vào trận 2 chạm
+## v4.5.1 — Menu đầu game đơn giản, vào trận 2 chạm
 
 - Màn chính: chân dung Chủ công lớn, tên/phe/nội tại, tiến trình gọn (cấp, ải hiện tại, số thẻ), hàng vòng tròn 8 Chủ công chạm để xem/chốt.
 - Hàng nút dưới: Bộ bài · Đồ giám · Thiên phú · Khác (Kho bảo vật/Hướng dẫn/Cài đặt/Chơi lại) + nút lớn CHIẾN NGAY.
