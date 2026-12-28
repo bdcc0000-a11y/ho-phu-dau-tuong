@@ -1,4 +1,11 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.2 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.3 — GitHub Pages Edition)
+
+## v4.5.3 — Màn Bộ bài chia đôi
+
+- Màn Bộ bài chia đôi như ảnh mẫu: trái là bộ bài hiện tại 30 thẻ, phải là kho thẻ đã sở hữu chưa trong bộ; điện thoại dọc mỗi bên lưới đúng 3 lá một hàng, thẻ scale vừa nửa màn, hai cột cuộn độc lập.
+- Mỗi thẻ có hình, tên, phí/độ hiếm/phe hoặc loại và nút − bỏ khỏi bộ / + thêm vào bộ cao 36px; thêm/bỏ cập nhật hai bên ngay, bộ đầy hoặc chạm giới hạn loại thì mở màn đổi thẻ, bộ chưa đủ 30 lá bấm Lưu báo rõ lý do.
+- Kho có tìm kiếm, lọc loại thẻ/phe/độ hiếm và nút Đặt lại; trên cùng có thống kê tướng/trang bị/mật kế, đường cong phí, Bài gợi ý, Hoàn tác và Lưu bộ bài. Chạm thẻ xem chi tiết/nâng nội tại như cũ.
+- Giữ nguyên save, bộ bài cũ, cheat và logic trận.
 
 ## v4.5.2 — Màn chọn Chủ công hồ sơ mới
 
@@ -25,7 +32,7 @@
 - Trương Bào Máu 4→3, Trương Hoành Máu 5→4.
 
 ## Cấu trúc thư mục
-- `index.html` (`517.860 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
+- `index.html` (`522.151 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
 - `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
