@@ -1,4 +1,4 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.1 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.2 — GitHub Pages Edition)
 
 ## Cấu trúc thư mục
 - `index.html` (`508.580 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
@@ -15,6 +15,9 @@
 4. Chờ 30 giây mở link `https://<username>.github.io/<repo>/` trên PC hoặc iPhone SE 2!
 
 > **Lưu ý:** Mã mở khóa 160 tướng (`DEV_CHEAT=true`) đang bật theo chốt của chủ dự án để kiểm tra; đổi thành `false` nếu muốn tắt.
+
+## v4.4.2 — Cân bằng Nam Hoa Lão Tiên
+- Nam Hoa Lão Tiên (N, giá 5): Thiên Thư gây 2 sát thương lên tướng địch đang ngửa và 1 lên tướng đang úp (trước 3/2), hồi chiêu 3 lượt giữ nguyên.
 
 ## v4.4.1 — Trình diễn thẻ địch rõ hình/tên
 - Địch gắn trang bị: thẻ trang bị phóng lớn giữa màn kèm tên trang bị, tướng nhận và mô tả, giữ khoảng 1,15s (tăng tốc 1,05s, giảm chuyển động 0,95s) rồi mới nhập vào thẻ tướng địch; thẻ trang bị bay sau đó cũng lớn hơn, đọc được tên/mô tả, chữ nổi chỉ số tăng giữ nguyên.
