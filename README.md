@@ -1,4 +1,10 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.1 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.2 — GitHub Pages Edition)
+
+## v4.6.2 — UI menu còn sót + căn chữ khít khung toàn game
+
+- Popup (Trợ giúp Binh pháp, Đại thắng/Bại trận, Cài đặt, chi tiết thẻ, Đấu tự do) sơn mài đen–đỏ son viền vàng khớp menu; nút Trợ giúp hết chữ vàng trên nền vàng, chữ xuống dòng vừa khung.
+- Đồ giám, dải chương Chiến dịch, chip sảnh có trận đang lưu hết lệch tông/cắt mép.
+- Rà toàn game: chữ trong ô/nút/chip/thẻ căn khít, không tràn/cắt/lệch ở 375×667; bố cục mỗi màn gọn trong 1 màn hình, danh sách dài cuộn trong khung riêng.
 
 ## v4.6.1 — UI menu sơn mài Tam Quốc
 
