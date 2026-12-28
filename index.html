@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.4.3 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.4.4 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -2103,7 +2103,7 @@ PASS.push(
 ACT.push(
  ["enemy","Gây {B} sát thương. Nếu mục tiêu còn sống, nó mất 1 công và bản thân nhận 2 giáp; nếu mục tiêu tử trận, rút 1 lá."],
  ["all","Gây 2 sát thương lên toàn bộ tướng địch. Tướng địch nào bị hạ, toàn quân ta nhận 1 giáp; không hạ được ai thì bản thân tăng 1 công."],
- ["self","Bản thân nhận 5 giáp và Hộ vệ đến khi rời sân, giảm 1 công toàn bộ tướng địch đang ngửa. Chủ công nhận 1 giáp."],
+ ["self","Bản thân nhận 4 giáp và Hộ vệ đến khi rời sân, giảm 1 công toàn bộ tướng địch đang ngửa. Chủ công nhận 1 giáp."],
  ["enemy","Gây {P} sát thương, cộng 1 cho mỗi giáp bản thân đang có (tối đa +3), rồi tiêu sạch giáp bản thân để nhận lại 2 giáp."],
  ["enemy","Bắn xuyên tuyến: gây {M} sát thương lên mục tiêu và 2 sát thương lên tướng địch ở ô xa nhất phía đối diện (nếu khác mục tiêu)."],
  ["self","Toàn quân ta nhận 2 giáp; tướng ta ở ô giữa nhận thêm 2 giáp và Hộ vệ. Chủ công hồi 2 máu."],
@@ -2118,8 +2118,8 @@ ACT.push(
  ["other","Đồng minh khác đã dùng lượt được đánh thường thêm một lần, nhận 2 giáp và giảm 1 lượt hồi chiến pháp."],
  ["enemy","Hổ Báo đột kích: gây {M} sát thương, cộng 1 cho mỗi đồng minh kề bên bản thân. Nếu hạ được mục tiêu, nhận 1 Hổ phù."],
  ["enemy","Thanh Long trảm: gây {B} sát thương xuyên 2 giáp. Nếu mục tiêu tử trận, toàn quân ta tăng 1 công; nếu còn sống, nó bị khóa hành động lượt kế."],
- ["all","Hét vang Trường Bản: gây 1 sát thương lên toàn bộ tướng địch, giảm 1 công của chúng và khóa hành động của tướng địch ít máu nhất lượt kế."],
- ["enemy","Thất tiến thất xuất: gây {M} sát thương, bản thân nhận 3 giáp và hồi 2 máu. Nếu mục tiêu tử trận, giảm 1 lượt hồi chiến pháp của bản thân."],
+ ["all","Hét vang Trường Bản: gây 2 sát thương lên toàn bộ tướng địch, giảm 1 công của chúng và khóa hành động của tướng địch ít máu nhất lượt kế."],
+ ["enemy","Thất tiến thất xuất: gây {M} sát thương, bản thân nhận 2 giáp và hồi 2 máu. Nếu mục tiêu tử trận, giảm 1 lượt hồi chiến pháp của bản thân."],
  ["enemy","Thiết kỵ xung phong: gây {P} sát thương, cộng 2 nếu bản thân ở ô biên (1 hoặc 5), cộng 1 nếu mục tiêu ở ô giữa."],
  ["enemy","Bách bộ xuyên dương: gây {B} sát thương xuyên toàn bộ giáp mục tiêu. Nếu mục tiêu không có giáp, gây thêm 2."],
  ["enemy","Tử Ngọ kỳ binh: gây {M} sát thương. Nếu phe ta ít quân hơn phe địch, gây thêm 3 và rút 1 lá; ngược lại bản thân nhận 2 giáp."],
@@ -2134,11 +2134,11 @@ ACT.push(
  ["self","Lão binh bất khuất: hồi 4 máu, nhận 3 giáp và tăng 1 công. Nếu còn tối đa nửa máu, hồi thêm 3."],
  ["ally","Vác đao hộ chủ: một tướng ta hồi 3 máu và nhận 2 giáp; chủ công nhận 2 giáp. Nếu chọn chính mình, tăng thêm 1 công."],
  ["all","Xích Bích phần thiên: gây 2 sát thương và thiêu đốt 2 lượt lên toàn bộ tướng địch. Tướng địch đang cháy sẵn chịu thêm 2 sát thương."],
- ["enemy","Hỏa thiêu liên doanh: gây {S} sát thương và thiêu đốt 2 lượt mục tiêu cùng tướng địch kề bên nó. Mỗi tướng cháy sẵn trong số đó giúp bản thân nhận 1 giáp."],
+ ["enemy","Hỏa thiêu liên doanh: gây 3 sát thương lên mục tiêu và 2 sát thương lên tướng địch kề bên nó, thiêu đốt 2 lượt cả hai. Mỗi tướng cháy sẵn trong số đó giúp bản thân nhận 1 giáp."],
  ["enemy","Bách kỵ kiếp trại: gây {M} sát thương, cướp 1 Hổ phù của địch cho lượt này của ta (ta nhận 1 phù) và rút 1 lá nếu hạ được mục tiêu."],
  ["enemy","Song kích liên hoàn: gây {S} sát thương hai lần lên mục tiêu. Lần thứ hai chỉ tung ra nếu mục tiêu còn sống, và gây thêm 1 nếu mục tiêu mất giáp sau lần đầu."],
  ["enemy","Bạch y độ Giang: gây {M} sát thương. Nếu mục tiêu đang úp, gây thêm 3 và bản thân nhận 2 giáp; nếu mục tiêu ngửa, giảm 1 công của nó."],
- ["self","Phân lương kết minh: rút 2 lá, hồi 2 máu chủ công và toàn quân ta nhận 1 giáp."],
+ ["self","Phân lương kết minh: rút 2 lá, hồi 2 máu chủ công và toàn quân ta nhận 2 giáp."],
  ["enemy","Khổ nhục kế: bản thân mất 2 máu để gây {H} sát thương và thiêu đốt 2 lượt mục tiêu. Nếu bản thân còn sống, nhận 3 giáp."],
  ["self","Tam triều nguyên lão: toàn quân ta nhận 2 giáp, bản thân nhận Hộ vệ và tăng 1 công. Chủ công hồi 1 máu cho mỗi đồng minh trên sân (tối đa 3)."],
  ["enemy","Liệt diễm tiễn: gây {M} sát thương và thiêu đốt 1 lượt. Nếu mục tiêu ở ô biên, gây thêm 2."],
@@ -2150,7 +2150,7 @@ ACT.push(
  ["all","Di Lăng liệt hỏa: gây 1 sát thương và thiêu đốt 2 lượt lên toàn bộ tướng địch; tướng địch ở ô giữa chịu thêm 2 sát thương."],
  ["enemy","Kiêu cơ song kiếm: gây {M} sát thương lên mục tiêu và 2 sát thương lên tướng địch công cao nhất khác (nếu có)."],
  ["enemy","Thiên hạ vô song: gây {H} sát thương xuyên 3 giáp. Nếu mục tiêu còn sống, bản thân mất 2 máu; nếu mục tiêu tử trận, bản thân tăng 1 công."],
- ["enemy","Ly gián liên hoàn: gây {S} sát thương, giảm 2 công mục tiêu và khiến tướng địch công cao nhất khác chịu 2 sát thương."],
+ ["enemy","Ly gián liên hoàn: gây 2 sát thương, giảm 2 công mục tiêu và khiến tướng địch công cao nhất khác chịu 2 sát thương."],
  ["enemy","Hổ Lao đoạn hồn: gây {B} sát thương. Nếu mục tiêu có giá tối đa 3 phù, gây thêm 3."],
  ["all","Thái Bình yêu thuật: gây 2 sát thương lên toàn bộ tướng địch và khóa hành động của một tướng địch ngẫu nhiên còn sống trong lượt kế."],
  ["enemy","Địa Công lôi: gây {M} sát thương và khóa hành động mục tiêu lượt kế. Tướng địch kề bên mục tiêu chịu 1 sát thương."],
@@ -2254,6 +2254,7 @@ const CARDS=LISTS.flatMap((rows,f)=>rows.split('\n').map((line,i)=>{
 }));
 CARDS[100].cd=3;CARDS[134].cd=2;CARDS[131].cd=2; // v3.9 Tôn Kiên/Công Tôn Toản; v4.0.1 Điền Phong CD2
 CARDS[8].hp=3;CARDS[135].hp=3;CARDS[52].hp=3;CARDS[106].hp=4; // v4.4.3 hạ Nhạc Tiến/Triệu Nga/Trương Bào Máu 4→3, Trương Hoành 5→4
+CARDS[42].hp=5;CARDS[82].atk=4; // v4.4.4 Triệu Vân Máu 6→5, Cam Ninh Công 3→4
 const ROLE=['Tiên phong','Hộ quân','Mưu sĩ','Kiêu tướng'];
 const power=c=>Math.max(2,c.atk-1);
 const desc=c=>{
@@ -3168,7 +3169,7 @@ function cast(b,u,v){
   case 39:hit(v,d);heal(b,p,3);break;
   case 40:{hit(v,d+2);if(v.hp>0){v.atk=Math.max(1,v.atk-1);armor(u,2)}else draw(b,p)}break;
   case 41:{let k=0;for(const x of fields(e)){hit(x,2);if(!x.hp)k++}if(k)fields(p).forEach(x=>armor(x,1));else u.atk++}break;
-  case 42:{armor(u,5);u.guard=true;fields(e).filter(x=>!x.hidden).forEach(x=>x.atk=Math.max(1,x.atk-1));armor(p,1)}break;
+  case 42:{armor(u,4);u.guard=true;fields(e).filter(x=>!x.hidden).forEach(x=>x.atk=Math.max(1,x.atk-1));armor(p,1)}break;
   case 43:{const n=Math.min(3,u.armor);hit(v,d+n);u.armor=Math.max(0,u.armor-2)}break;
   case 44:{hit(v,d+1);const far=fields(e).filter(x=>x!==v&&x.hp>0).sort((a,z)=>Math.abs(z.pos-u.pos)-Math.abs(a.pos-u.pos))[0];if(far)hit(far,2)}break;
   case 45:{fields(p).forEach(x=>armor(x,x.pos===2?4:2));const mid=p.board[2];if(mid&&mid.hp>0)mid.guard=true;heal(b,p,2)}break;
@@ -3183,8 +3184,8 @@ function cast(b,u,v){
   case 54:{v.ready=true;v.only=true;armor(v,2);v.wait=Math.max(0,v.wait-1)}break;
   case 55:{hit(v,d+1+nearby(p,u).length);if(!v.hp)gain(p,1)}break;
   case 56:{hit(v,d+2,2);if(!v.hp)fields(p).forEach(x=>x.atk++);else v.freeze=Math.max(1,v.freeze)}break;
-  case 57:{for(const x of fields(e)){hit(x,1);if(x.hp>0)x.atk=Math.max(1,x.atk-1)}const low=fields(e).filter(x=>x.hp>0).sort((a,z)=>a.hp-z.hp)[0];if(low)low.freeze=Math.max(1,low.freeze)}break;
-  case 58:{hit(v,d+1);armor(u,3);heal(b,u,2);if(!v.hp)u.wait=Math.max(0,u.wait-1)}break;
+  case 57:{for(const x of fields(e)){hit(x,2);if(x.hp>0)x.atk=Math.max(1,x.atk-1)}const low=fields(e).filter(x=>x.hp>0).sort((a,z)=>a.hp-z.hp)[0];if(low)low.freeze=Math.max(1,low.freeze)}break;
+  case 58:{hit(v,d+1);armor(u,2);heal(b,u,2);if(!v.hp)u.wait=Math.max(0,u.wait-1)}break;
   case 59:{const edge=u.pos===0||u.pos===4;hit(v,d+(edge?2:0)+(v.pos===2?1:0),edge?2:0)}break;
   case 60:{const noArm=!v.armor;hit(v,d+2+(noArm?2:0),99)}break;
   case 61:{const fewer=fields(p).length<fields(e).length;hit(v,d+1+(fewer?3:0));if(fewer)draw(b,p);else armor(u,2)}break;
@@ -3199,11 +3200,11 @@ function cast(b,u,v){
   case 70:{heal(b,u,4);armor(u,3);u.atk++;if(u.hp*2<=u.max)heal(b,u,3)}break;
   case 71:{heal(b,v,3);armor(v,2);armor(p,2);if(v===u)u.atk++}break;
   case 72:{for(const x of fields(e)){const was=x.burn>0;hit(x,2+(was?2:0));if(x.hp>0)x.burn=Math.min(4,x.burn+2)}}break;
-  case 73:{const grp=[v,...nearby(e,v)];let g=0;for(const x of grp){if(x.burn)g++;hit(x,x===v?d-1:1);if(x.hp>0)x.burn=Math.min(4,x.burn+2)}armor(u,g)}break;
+  case 73:{const grp=[v,...nearby(e,v)];let g=0;for(const x of grp){if(x.burn)g++;hit(x,x===v?d:2);if(x.hp>0)x.burn=Math.min(4,x.burn+2)}armor(u,g)}break;
   case 74:{hit(v,d+1);gain(p,1);if(!v.hp)draw(b,p)}break;
   case 75:{hit(v,d-1);if(v.hp>0)hit(v,d-1+(!v.armor?1:0))}break;
   case 76:{const wasHidden=targetWasHidden;hit(v,d+1+(wasHidden?3:0));if(wasHidden)armor(u,2);else if(v.hp>0)v.atk=Math.max(1,v.atk-1)}break;
-  case 77:{draw(b,p,2);heal(b,p,2);fields(p).forEach(x=>armor(x,1))}break;
+  case 77:{draw(b,p,2);heal(b,p,2);fields(p).forEach(x=>armor(x,2))}break;
   case 78:{hurt(b,u,2,null,'sac');hit(v,d+4);if(v.hp>0)v.burn=Math.min(4,v.burn+2);if(u.hp>0)armor(u,3)}break;
   case 79:{fields(p).forEach(x=>armor(x,2));u.guard=true;u.atk++;heal(b,p,Math.min(3,fields(p).length))}break;
   case 80:{hit(v,d+1+((v.pos===0||v.pos===4)?2:0));if(v.hp>0)v.burn=Math.min(4,v.burn+1)}break;
@@ -3215,7 +3216,7 @@ function cast(b,u,v){
   case 86:{for(const x of fields(e)){hit(x,1+(x.pos===2?2:0));if(x.hp>0)x.burn=Math.min(4,x.burn+2)}}break;
   case 87:{hit(v,d+1);const top=fields(e).filter(x=>x!==v&&x.hp>0).sort((a,z)=>z.atk-a.atk)[0];if(top)hit(top,2)}break;
   case 88:{hit(v,d+4,3);if(v.hp>0)hurt(b,u,2,null,'sac');else u.atk++}break;
-  case 89:{hit(v,d-1);if(v.hp>0)v.atk=Math.max(1,v.atk-2);const top=fields(e).filter(x=>x!==v&&x.hp>0).sort((a,z)=>z.atk-a.atk)[0];if(top)hit(top,2)}break;
+  case 89:{hit(v,d);if(v.hp>0)v.atk=Math.max(1,v.atk-2);const top=fields(e).filter(x=>x!==v&&x.hp>0).sort((a,z)=>z.atk-a.atk)[0];if(top)hit(top,2)}break;
   case 90:{hit(v,d+2+(card(v).cost<=3?3:0))}break;
   case 91:{for(const x of fields(e))hit(x,2);const alive=fields(e).filter(x=>x.hp>0);if(alive.length){const x=alive[Math.floor(rng(b)*alive.length)];x.freeze=Math.max(1,x.freeze)}}break;
   case 92:{hit(v,d+1);if(v.hp>0)v.freeze=Math.max(1,v.freeze);for(const x of nearby(e,v))hit(x,1)}break;
@@ -3343,7 +3344,7 @@ function think(b){
     case 39:s+=Math.min(3,p.max-p.hp);break;
     case 40:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+(t.hp<=d+2?3:0)+(!t.hidden&&t.atk>=4?1.5:0));break;
     case 41:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(n*2.2+foes.filter(x=>x.hp+x.armor<=2).length*3);break;
-    case 42:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(3+foes.filter(x=>!x.hidden).length*1.4+(p.hp<=12?2:0));break;
+    case 42:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2.6+foes.filter(x=>!x.hidden).length*1.4+(p.hp<=12?2:0));break;
     case 43:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(1+Math.min(3,u.armor)*1.6);break;
     case 44:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+(foes.length>=2?2.5:0));break;
     case 45:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+own.length*1.8+(p.hp<p.max?1:0));break;
@@ -3359,7 +3360,7 @@ function think(b){
     case 55:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+nearby(p,u).length*1.5+(t.hp<=d+2?2:0));break;
     case 56:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(3+(t.hp+t.armor<=d+3?4:0)+(own.length>=2?1.5:0));break;
     case 57:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(n*2+1);break;
-    case 58:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2.5+Math.min(2,u.max-u.hp)+(t.hp<=d+1?2:0));break;
+    case 58:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2.1+Math.min(2,u.max-u.hp)+(t.hp<=d+1?2:0));break;
     case 59:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+((u.pos===0||u.pos===4)?2.5:0)+(t.pos===2?1:0));break;
     case 60:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(3+(!t.hidden&&t.armor?2.5:1));break;
     case 61:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+(own.length<foes.length?4:0.5));break;
@@ -3378,7 +3379,7 @@ function think(b){
     case 74:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(3+(t.hp<=d+1?2.5:0));break;
     case 75:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(3.5+(t.hp<=2*d?2:0));break;
     case 76:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+(t.hidden?4:0.5));break;
-    case 77:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(p.hand.length<=3?7.5:4);break;
+    case 77:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(p.hand.length<=3?7.5:4)+own.length*.5;break;
     case 78:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(u.hp>3?5:1);break;
     case 79:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2.5+own.length*1.7);break;
     case 80:s=4.2+(ACT[c.act][0]==='enemy'&&d>=h?2.5:0)+(2+((t.pos===0||t.pos===4)?2.5:0));break;
@@ -3819,7 +3820,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.4.3</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.4.4</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  '<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>')+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -6676,7 +6677,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.4.3 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.4.4 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){

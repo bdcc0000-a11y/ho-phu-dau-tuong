@@ -1,4 +1,10 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.3 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.4 — GitHub Pages Edition)
+
+## v4.4.4 — Cân bằng trọn gói SR/SSR theo rà soát 28/12
+
+- Hạ Triệu Vân (Máu 6→5, giáp chiêu 3→2) và Điển Vi (giáp chiêu 5→4).
+- Nâng Cam Ninh (Công 3→4), Điêu Thuyền (sát thương chiêu chính 1→2), Lục Tốn (chiêu chính 2→3, tướng kề 1→2), Trương Phi (sát thương toàn quân địch 1→2) và Lỗ Túc (giáp toàn quân 1→2).
+- Mô tả chiêu, dự báo và AI khớp số mới; không đổi độ hiếm, save hay cơ chế chiêu.
 
 ## v4.4.3 — Hạ cân bằng Triệu Nga, Nhạc Tiến, Trương Bào, Trương Hoành
 
@@ -6,7 +12,7 @@
 - Trương Bào Máu 4→3, Trương Hoành Máu 5→4.
 
 ## Cấu trúc thư mục
-- `index.html` (`508.580 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
+- `index.html` (`508.855 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
 - `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
