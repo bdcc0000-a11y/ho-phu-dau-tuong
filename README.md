@@ -1,4 +1,10 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.1 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.2 — GitHub Pages Edition)
+
+## v4.5.2 — Màn chọn Chủ công hồ sơ mới
+
+- Hồ sơ mới/chơi lại từ đầu vào thẳng màn Chọn Chủ công: lưới 4×2 đủ 8 Chủ công, chân dung lớn kèm tên, phe và nội tại, vừa trọn màn điện thoại không cuộn.
+- Chạm Chủ công xem hồ sơ, nút Chọn/Chốt rõ ràng; chốt xong về màn chính v4.5.1 và nhận gói khởi đầu như cũ.
+- Giữ nguyên logic trận, cân bằng, save cũ và cheat mở full tướng.
 
 ## v4.5.1 — Menu đầu game đơn giản, vào trận 2 chạm
 
@@ -19,7 +25,7 @@
 - Trương Bào Máu 4→3, Trương Hoành Máu 5→4.
 
 ## Cấu trúc thư mục
-- `index.html` (`514.338 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
+- `index.html` (`517.860 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
 - `assets/img/` — 21 ảnh WebP (nền, 8 Chủ công, 8 atlas tướng, 3 khung bậc, mặt vá)
 - `assets/vfx/` — 64 Sprite Sheet VFX 5-frame alpha + 12 flipbook 16-frame `hk_*.webp` (lazy-load theo chiêu thức)
 - `assets/sfx/` — 59 file âm thanh MP3 thu âm thật (tải nền bằng `fetch` + `requestIdleCallback`)
