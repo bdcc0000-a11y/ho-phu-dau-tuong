@@ -1,4 +1,9 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.2 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.4.3 — GitHub Pages Edition)
+
+## v4.4.3 — Hạ cân bằng Triệu Nga, Nhạc Tiến, Trương Bào, Trương Hoành
+
+- Triệu Nga và Nhạc Tiến (R giá 2): Máu 4→3, sát thương chiêu nền giảm 1 (Báo Cừu 4→3, Đăng Thành Tiên Phong 5→4), giữ bậc R và cơ chế chiêu độc quyền.
+- Trương Bào Máu 4→3, Trương Hoành Máu 5→4.
 
 ## Cấu trúc thư mục
 - `index.html` (`508.580 byte`, thuần code sạch, 0 Base64 ảnh/nhạc/font — ~154 KB sau gzip)
