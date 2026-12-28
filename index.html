@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.5.5 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.6.0 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -1501,7 +1501,7 @@ body.reduce .arena .lineup{transform:none}
 .gearFlyCard.enemyGearFly .plaque b{font-size:11px;line-height:1.1}
 .gearFlyCard.enemyGearFly .plaque small{display:block;font-size:8px;line-height:1.15}
 
-/* v4.5.5 man chon Chu cong ho so moi: luoi 4x2, khong tranh lon che */
+/* v4.6.0 man chon Chu cong ho so moi: luoi 4x2, khong tranh lon che */
 .pickLord{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 14px calc(12px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0%,#1d2c3f 0%,#0b1625 62%)}
 .pickLord h1{font:700 27px var(--serif);color:#ffe2a3;margin:2px 0 4px;text-align:center}
 .pickLord .pickSub{text-align:center;color:#d8cdb2;font-size:13px;line-height:1.45;margin:0 6px 12px}
@@ -1512,6 +1512,7 @@ body.reduce .arena .lineup{transform:none}
 .pickGrid .pk b{font:700 13.5px var(--sans);line-height:1.15;text-align:center}
 .pickGrid .pk small{font-size:11px;line-height:1.1}
 .pickFoot{text-align:center;color:#aeb9c4;font-size:12px;margin:12px 4px 0;line-height:1.45}
+@media(max-width:640px){.titleName{font-size:52px}.titleMain{min-height:64px}.titleCard{min-height:52px}}
 @media(max-width:640px) and (max-height:640px){
  .pickLord{padding-top:8px}.pickLord h1{font-size:23px}.pickLord .pickSub{font-size:12px;margin-bottom:8px}
  .pickGrid{gap:7px}.pickGrid .pk .lordface{width:min(15vw,58px);height:min(15vw,58px)}
@@ -1565,6 +1566,7 @@ body.reduce .arena .lineup{transform:none}
  .homeBar .hb{font-size:12px;min-height:48px}
  .homeBar .fightNow{min-height:52px}
 }
+@media(max-width:640px){.titleName{font-size:52px}.titleMain{min-height:64px}.titleCard{min-height:52px}}
 @media(max-width:640px) and (max-height:640px){
  main.home .heroScene{height:262px}
  main.home .intro{padding-top:128px}
@@ -1575,7 +1577,7 @@ body.reduce .arena .lineup{transform:none}
 }
 @media(min-width:641px){main.home .intro{justify-content:flex-end;padding-bottom:1.5vh}main.home .intro h1{font-size:min(4.6vw,7.5vh)}main.home .signature{margin-bottom:8px}main.home .rankline{margin-bottom:8px}.lordCircles{padding-left:8%;justify-content:flex-start}.homeBar{padding-left:8%;padding-right:4%}}
 
-/* v4.5.5 man Bo bai chia doi: trai bo bai, phai kho, moi ben 3 la/hang tren dien thoai */
+/* v4.6.0 man Bo bai chia doi: trai bo bai, phai kho, moi ben 3 la/hang tren dien thoai */
 .deckScreen{width:min(98%,1400px);height:100%;display:flex;flex-direction:column;padding:8px 0 10px;box-sizing:border-box}
 .deckHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .deckHead h1{font-size:22px;color:#ffe3ab;margin:0}
@@ -1628,6 +1630,46 @@ body.reduce .arena .lineup{transform:none}
  .deckTileBar{flex-direction:column;align-items:stretch;gap:2px;padding:3px 2px 2px;min-height:0}
  .deckTileBar span{text-align:center;font-size:9px;line-height:1.15;letter-spacing:-.02em}
  .deckPM{width:100%;height:24px;min-height:24px}
+}
+
+/* v4.6.0 man tieu de: tranh chien phu man + ten game lon + the menu don gian */
+#app.title{--header:0px;background:#050b14}
+#app.title #top{display:none}
+main.title{position:relative;overflow:hidden;isolation:isolate}
+.titleScene{position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,#050b1433 0%,transparent 34%,transparent 58%,#030812d9 88%,#02060df2),var(--scenery) center/cover}
+.titleHero{position:absolute;z-index:-2;right:-12%;bottom:15%;width:92%;height:60%;background-repeat:no-repeat;background-size:cover;background-position:64% 0%;filter:drop-shadow(-18px 18px 28px #000c);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%),linear-gradient(0deg,transparent 0%,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 24%),linear-gradient(0deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-composite:intersect;animation:heroIn .6s ease both}
+.titleShade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030812b8 0%,transparent 58%),linear-gradient(0deg,#02060df0 0%,transparent 42%)}
+.titleWrap{height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(22px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center}
+.titleKicker{font:800 12px var(--sans);letter-spacing:.34em;color:#ffdca8;text-shadow:0 2px 10px #000;margin-left:.34em}
+.titleName{margin:12px 0 0;font:900 clamp(54px,16vw,92px)/.98 var(--serif);letter-spacing:.04em;color:#ffe9b8;text-shadow:0 3px 0 #6d3410,0 6px 22px #000,0 0 42px #ff8a2a66}
+.titleSub{margin-top:7px;font:800 clamp(16px,4.8vw,25px) var(--serif);letter-spacing:.28em;margin-left:.28em;color:#fff3d6;text-shadow:0 2px 12px #000}
+.titleRule{display:flex;align-items:center;gap:10px;width:min(280px,72vw);margin:13px auto 0;color:#ffd783}
+.titleRule:before,.titleRule:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#e8c98a)}
+.titleRule:after{background:linear-gradient(90deg,#e8c98a,transparent)}
+.titleMenu{height:auto;flex:none;margin-top:auto;margin-inline:auto;width:min(360px,100%);display:flex;flex-direction:column;gap:9px}.titleMenu>*{width:100%}
+.titleMain{min-height:72px;border:1px solid #ffd9a8;border-radius:14px;background:linear-gradient(135deg,#b8322e,#7e1f24 58%,#5c1418);color:#fff3d6;box-shadow:inset 0 0 0 3px #ffffff22,inset 0 -8px 18px #0005,0 14px 34px #000c;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px}
+.titleMain .ic{width:34px;height:34px;color:#ffd9a8;flex:none}
+.titleMain b{display:block;font:900 27px var(--serif);letter-spacing:.08em;line-height:1.05}
+.titleMain small{display:block;margin-top:3px;font:700 12.5px var(--sans);color:#ffe2c4}
+.titleRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.titleCard{min-height:58px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;font:800 15px var(--sans);box-shadow:inset 0 0 0 2px #ffffff1f,inset 0 -7px 16px #0005,0 10px 24px #000a}
+.titleCard .ic{width:23px;height:23px;flex:none}
+.titleCard.restart{background:linear-gradient(135deg,#256d8f,#123d5c);border:1px solid #8fd3ef}
+.titleCard.settings{background:linear-gradient(135deg,#8a6420,#4d3510);border:1px solid #ffd783}
+.titleVer{margin-top:11px;font:700 11.5px var(--sans);letter-spacing:.14em;color:#e8dcc2;text-shadow:0 2px 8px #000}
+@media(min-width:641px){
+ .titleHero{right:2%;bottom:0;width:min(58vw,760px);height:88%}
+ .titleWrap{align-items:flex-start;text-align:left;padding:7vh 7vw calc(34px + env(safe-area-inset-bottom))}
+ .titleName{font-size:clamp(76px,9vw,132px)}
+ .titleRule{margin-left:0}
+ .titleMenu{width:380px}
+}
+@media(max-width:640px){.titleName{font-size:52px}.titleMain{min-height:64px}.titleCard{min-height:52px}}
+@media(max-width:640px) and (max-height:640px){
+ .titleWrap{padding-top:calc(18px + env(safe-area-inset-top))}
+ .titleName{font-size:52px}.titleSub{font-size:15px}.titleRule{margin-top:8px}
+ .titleHero{height:66%;bottom:12%}
+ .titleMain{min-height:62px}.titleMain b{font-size:23px}.titleCard{min-height:50px}
 }
 </style>
 </head>
@@ -3940,7 +3982,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.5.5</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.6.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -3950,8 +3992,19 @@ function change(pg){
  dismiss();page=pg;focus=null;command=null;inkFX.clear();$('announcer').textContent='';
  $('app').className=pg;$('main').className=pg;$('app').dataset.stage=(pg==='duel'&&B&&B.stage>=0)?String(stageOf(B.stage).ch%5):'';
  header();
- if(pg==='home')home();else if(pg==='deck')collection();else if(pg==='tree')talents();else if(pg==='journey')journey();else if(pg==='fight')fightMenu();else duel();
+ if(pg==='title')titleScreen();else if(pg==='home')home();else if(pg==='deck')collection();else if(pg==='tree')talents();else if(pg==='journey')journey();else if(pg==='fight')fightMenu();else duel();
  $('main').scrollTop=0;
+}
+function titleScreen(){
+ const h=current(),lv=lordLevel(h.xp),st=stageOf(h.stage),hero=P.lordLocked?P.lord:5;
+ const main=P.lordLocked?bt('titleStart',ic('sword')+'<span><b>TIẾP TỤC</b><small>'+LORDS[P.lord].name+' · Cấp '+lv+' · Ch.'+(st.ch+1)+'-'+(st.idx+1)+(B?' · Trận đang lưu vòng '+B.round:'')+'</small></span>','','titleMain')
+  :bt('titleStart',ic('sword')+'<span><b>BẮT ĐẦU</b><small>Chọn Chủ công · Nhận gói khởi đầu</small></span>','','titleMain');
+ $('main').innerHTML='<div class="titleScene"></div><div class="titleHero" style="background-image:'+lordArt(hero).replaceAll('"',"'")+'"></div><div class="titleShade"></div>'+
+ '<section class="titleWrap"><div class="titleKicker">TAM QUỐC · ĐẤU TƯỚNG</div><h1 class="titleName">HỔ PHÙ</h1><div class="titleSub">ĐẤU TƯỚNG TAM QUỐC</div><div class="titleRule">'+ic('sword')+'</div>'+
+ '<nav class="titleMenu" aria-label="Menu chính">'+main+'<div class="titleRow">'+
+ bt('restart',ic('reset')+'<span>Chơi lại</span>','','titleCard restart')+
+ bt('settings',ic('settings')+'<span>Cài đặt</span>','','titleCard settings')+
+ '</div><div class="titleVer">v4.6.0 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
 }
 function home(){
  const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp);
@@ -6803,7 +6856,7 @@ function init(){
   }
  }catch{saveOK=false}
  P=x||newProfile();B=P.match;preloadCardArt();filterF=-1;if(P._migratedStarter){delete P._migratedStarter;save()}document.body.classList.toggle('reduce',!!P.less);
- if(B)resume();else change('home');
+ change('title');
 }
 function resume(){
  if(!B)return change('home');
@@ -6845,7 +6898,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.5.5 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.6.0 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -6896,6 +6949,7 @@ function action(cmd){
  if((animating||aiLock)&&a!=='sound')return;
  cheatTrack(a);
  if(a==='close'){if(modal==='outcome')return;dismiss();return}
+ if(a==='titleStart'){change('home');return}
  if(a==='home'){change('home');return}
  if(a==='deck'){if(!requireLord())return;setDeckFilter(-1);return}
  if(a==='tree'){if(!requireLord())return;change(a);return}

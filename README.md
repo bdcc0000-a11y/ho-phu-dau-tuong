@@ -1,6 +1,6 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.5.5 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.6.0 — GitHub Pages Edition)
 
-## v4.5.5 — Bộ bài chia đôi, đầu màn một hàng số liệu
+## v4.6.0 — Bộ bài chia đôi, đầu màn một hàng số liệu
 
 - Màn Bộ bài chia đôi như ảnh mẫu: trái là bộ bài hiện tại 30 thẻ, phải là kho thẻ đã sở hữu chưa trong bộ; điện thoại dọc mỗi bên lưới đúng 3 lá một hàng, thẻ scale vừa nửa màn, hai cột cuộn độc lập.
 - Mỗi thẻ có hình, tên, phí/độ hiếm/phe hoặc loại và nút − bỏ khỏi bộ / + thêm vào bộ nhỏ gọn cao 24px; thêm/bỏ cập nhật hai bên ngay, bộ đầy hoặc chạm giới hạn loại thì mở màn đổi thẻ, bộ chưa đủ 30 lá bấm Lưu báo rõ lý do.
