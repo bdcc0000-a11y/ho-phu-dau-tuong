@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.7.2 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.8.0 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -2039,6 +2039,7 @@ const LORDS=[
  ['Đổng Trác','Tướng quốc','Bạo quyền','Triệu hồi đầu mỗi lượt cho chủ công 1 giáp và tướng đó 1 giáp. Hiến tế cho tướng mới +1 công, +1 giáp, +1 máu tối đa, hồi chủ công 1 máu và rút 1 lá.','Đổi quân yếu lấy một mãnh tướng áp đảo chiến trường.'],
  ['Viên Thiệu','Minh chủ liên quân','Hội minh','Từ tướng thứ hai triệu hồi trong cùng lượt, mỗi tướng mới nhận 1 giáp.','Triệu tập nhiều đạo quân giá thấp để giành lợi thế quân số.']
 ].map(([name,title,skill,desc,slogan],id)=>({id,name,title,skill,desc,slogan,f:id>>1}));
+const FACTION_PASSIVE=[['Ngụy Võ Uy Chấn','3 Ngụy: tướng Ngụy vào sân +1 giáp · 4 Ngụy: đầu lượt tướng Ngụy yếu máu nhất +1 giáp · 5 Ngụy: tướng Ngụy vào sân +1 Công'],['Tiềm Long Tại Uyên','3 Ngụy: tướng Ngụy vào sân giảm 1 hồi chiêu · 4 Ngụy: lật mật kế tướng Ngụy +1 giáp · 5 Ngụy: đầu lượt địch mạnh nhất tăng 1 hồi chiêu'],['Nhân Nghĩa Tụ Tâm','3 Thục: đầu lượt tướng Thục yếu máu nhất hồi 1 · 4 Thục: tướng Thục vào sân +1 máu tối đa · 5 Thục: Chủ công +1 giáp đầu lượt'],['Bát Trận Liên Hoàn','3 Thục: tướng Thục kề đồng đội vào sân +1 giáp · 4 Thục: dùng chiêu, tướng Thục khác giảm 1 hồi chiêu · 5 Thục: đầu lượt khóa chiêu một tướng địch'],['Giang Đông Cố Thủ','3 Ngô: tướng Ngô ô biên vào sân +1 giáp · 4 Ngô: tay ≥5 lá đầu lượt tướng Ngô +1 giáp · 5 Ngô: tướng Ngô miễn bỏng/đóng băng'],['Tiểu Bá Vương Uy','3 Ngô: tướng Ngô vào sân +1 Công · 4 Ngô: hạ địch tướng Ngô +1 giáp · 5 Ngô: đầu lượt tướng Ngô mạnh nhất đánh thêm nửa Công'],['Ma Vương Thống Lĩnh','3 Quần: hiến tế rẻ thêm 1 phù · 4 Quần: tướng Quần mất, Quần còn lại +1 Công · 5 Quần: đầu lượt Chủ công hồi 2, Quần yếu nhất mất 1'],['Thập Bát Lộ Hội Quân','3 Quần: gọi tướng Quần thứ hai +1 giáp · 4 Quần: đầu lượt +1 Hổ phù · 5 Quần: tướng Quần vào sân +1 máu tối đa +1 giáp']];
 const LORD_TREES=[
  // 0: Tào Tháo — Đồ sát Snowball / Quyền mưu Hậu cần / Thiết quân Cơ động
  [
@@ -2887,7 +2888,7 @@ const masteryArts=[
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const card=u=>CARDS[u.id],has=(u,p)=>u&&u.id!=null&&card(u).pass.slice(0,1+Math.max(0,Math.min(3,u.rank||0))).includes(p);
 const lt=(p,l,n)=>!!(p&&p.lord===l&&p.tree[Math.floor(n/3)]>n%3);
-const sacDiscount=p=>lt(p,6,1)?4:3;
+const sacDiscount=p=>(lt(p,6,1)?4:3)+(p.lord===6&&facTier(p)>=3?1:0);
 const skillBonus=(b,u,v)=>{
  const p=b.p[u.f];let x=0;
  if(v&&v.f!==u.f&&v.burn&&lt(p,3,2))x+=2;
@@ -3256,7 +3257,11 @@ function draw(b,p,n=1){
   if(p.hand.length<8)p.hand.push(p.deck.shift());
  }
 }
-function gain(p,n){p.mana=Math.min(10,p.mana+n)}
+function gain(p,n){if(n>0&&p.summons>=2+(p.extraSummons||0))p.extraSummons=(p.extraSummons||0)+1;p.mana=Math.min(10,p.mana+n)}
+const summonCap=p=>2+(p.extraSummons||0);
+const sameFac=(p,u)=>u&&u.id!=null&&!u.hidden&&card(u).f===(p.lord>>1);
+const facCount=p=>fields(p).filter(u=>sameFac(p,u)).length;
+const facTier=p=>Math.min(5,facCount(p));
 const nearby=(p,u)=>fields(p).filter(x=>Math.abs(x.pos-u.pos)===1);
 function aid(b,p,u,n,wounded=false){
  const a=fields(p).filter(x=>x!==u&&(!wounded||x.hp<x.max)).sort((x,y)=>x.hp-y.hp)[0];
@@ -3412,10 +3417,11 @@ function spawn(b,p,id,pos,hidden=false,tribute=false,vanguard=false,revived=fals
  if(p.lord===6&&tribute){u.atk+=1;u.max++;u.hp++;armor(u,1);heal(b,p,1);draw(b,p)}
  if(p.lord===7&&p.summons>=2){armor(u,1)}
  if(!vanguard)inspire(b,p,(hidden?'H':'')+(tribute?'I':'')+(p.summons===1?'F':'Q')+(nearby(p,u).length?'N':'')+(c.cost<=2?'B':c.cost>=4?'Z':'')+(pos===2?'C':pos===0||pos===4?'E':''),u);
+ if(sameFac(p,u)){const t=facTier(p);if(t>=3){flash(b,u,FACTION_PASSIVE[p.lord][0]+' '+t,'buff');if(p.lord===0){armor(u,1);if(t>=5)u.atk++}else if(p.lord===1)u.wait=Math.max(0,u.wait-1);else if(p.lord===2&&t>=4){u.max++;u.hp++}else if(p.lord===3&&nearby(p,u).length)armor(u,1);else if(p.lord===4&&(pos===0||pos===4))armor(u,1);else if(p.lord===5)u.atk++;else if(p.lord===7){if(p.summons===2)armor(u,1);if(t>=5){u.max++;u.hp++;armor(u,1)}}}}
  return u;
 }
 function begin(b,f){
- const p=b.p[f];b.side=f;if(b.won===null&&b.round>1&&b.p.every(q=>!fields(q).length&&![...q.hand,...q.deck].some(isUnit))){b.won=b.p[0].hp===b.p[1].hp?2:(b.p[0].hp>b.p[1].hp?0:1);b.endReason=b.won===2?'Hết tướng hai bên, máu chủ công ngang nhau — hòa trận.':'Hết tướng hai bên, phân định theo máu chủ công.';log(b,b.endReason);return}p.summons=0;p.attacks=0;p.spells=0;p.kill=false;p.swaps=0;p.surviveBuff=false;p.hideRefund=false;p.rushHeal=false;p.ultShield=false;if(b.round>1||f===1)b.mulligan=false;
+ const p=b.p[f];b.side=f;if(b.won===null&&b.round>1&&b.p.every(q=>!fields(q).length&&![...q.hand,...q.deck].some(isUnit))){b.won=b.p[0].hp===b.p[1].hp?2:(b.p[0].hp>b.p[1].hp?0:1);b.endReason=b.won===2?'Hết tướng hai bên, máu chủ công ngang nhau — hòa trận.':'Hết tướng hai bên, phân định theo máu chủ công.';log(b,b.endReason);return}p.summons=0;p.extraSummons=0;p.attacks=0;p.spells=0;p.kill=false;p.swaps=0;p.surviveBuff=false;p.hideRefund=false;p.rushHeal=false;p.ultShield=false;if(b.round>1||f===1)b.mulligan=false;
  const stInfo=b.stage>=0?stageOf(b.stage):null;
  p.cap=Math.min(7,2+b.round)+Number(b.round===1&&(lt(p,0,4)||lt(p,3,3)||lt(p,5,1)||(stInfo&&stInfo.rule==='endgame')))-Number(f===1&&b.stage===0&&b.round===1);
  if(f&&b.round===1&&b.stage!==0)p.cap++;p.mana=p.cap;
@@ -3433,6 +3439,7 @@ function begin(b,f){
  if(lt(p,2,4)&&fields(p).length>=3)armor(p,2);
  if(lt(p,4,2)&&b.round>=3&&p.hand.length>=4)armor(p,1);
  if(lt(p,7,4)&&fields(p).length>=3)aid(b,p,null,1,true);
+ {const t=facTier(p),same=fields(p).filter(u=>sameFac(p,u));if(t>=3){if(p.lord===0&&t>=4&&same.length)armor(same.sort((a,z)=>a.hp-z.hp)[0],1);else if(p.lord===1&&t>=5){const e=fields(b.p[1-f]).filter(x=>!x.hidden).sort((a,z)=>z.atk-a.atk)[0];if(e)e.wait=Math.min(3,e.wait+1)}else if(p.lord===2){if(same.length)heal(b,same.sort((a,z)=>a.hp-z.hp)[0],1);if(t>=5)armor(p,1)}else if(p.lord===3&&t>=5){const e=fields(b.p[1-f]).filter(x=>!x.hidden).sort((a,z)=>z.atk-a.atk)[0];if(e)e.freeze=Math.max(1,e.freeze)}else if(p.lord===4){if(t>=4&&p.hand.length>=5)same.forEach(u=>armor(u,1));if(t>=5)same.forEach(u=>{u.burn=0;u.freeze=0})}else if(p.lord===5&&t>=5&&same.length){const top=same.sort((a,z)=>z.atk-a.atk)[0],e=fields(b.p[1-f]).filter(x=>!x.hidden).sort((a,z)=>a.hp-z.hp)[0];if(e)hurt(b,e,Math.ceil(top.atk/2),top,'skill')}else if(p.lord===6&&t>=5){heal(b,p,2);if(same.length)hurt(b,same.sort((a,z)=>a.hp-z.hp)[0],1,null,'sac')}else if(p.lord===7&&t>=4)gain(p,1)}}
  inspire(b,p,(b.round>=5?'L':'')+(b.round%2?'':'R')+(p.hand.length>=5?'D':'')+(fields(p).length>=3?'W':'')+(b.round<=2?'V':'')+(p.hp*2<=p.max?'U':''));
  if(stInfo&&stInfo.rule==='windfire'&&!f&&b.round%2===0&&fields(p).length){
   const hot=fields(b.p[1]).sort((a,z)=>z.hp-a.hp)[0];
@@ -3470,7 +3477,7 @@ function popTrap(b,p,i){
  if(p.trap!==i)return false;
  p.trap=null;
  inspire(b,p,'T');
- if(p.lord===1){armor(p,2);draw(b,p,2);gain(p,2);fields(p).forEach(u=>u.atk++)}
+ if(p.lord===1){armor(p,2);draw(b,p,2);gain(p,2);fields(p).forEach(u=>u.atk++);if(facTier(p)>=4)fields(p).filter(u=>sameFac(p,u)).forEach(u=>armor(u,1))}
  if(lt(p,1,2)){heal(b,p,2);gain(p,1)}
  if(!b.stats)b.stats={dmg:0,kills:0,skills:0,traps:0};
  if(p.f===0)b.stats.traps++;
@@ -3497,8 +3504,10 @@ function retire(b,u,source,sacrifice=false,kind=''){
   if(kind==='attack'&&source.hp>0&&lt(owner,0,1))source.atk++;
   if(kind==='attack'&&source.hp>0&&!owner.rushHeal&&lt(owner,5,2)){owner.rushHeal=true;heal(b,source,2)}
   if(has(source,15)&&!source.stole&&b.side===source.f){source.stole=true;gain(owner,1)}
+  if(owner.lord===5&&facTier(owner)>=4)fields(owner).filter(u=>sameFac(owner,u)).forEach(u=>armor(u,1));
   if(owner.lord===0&&!owner.kill&&b.side===owner.f){owner.kill=true;gain(owner,3);draw(b,owner);armor(owner,1);heal(b,owner,1);if(lt(owner,0,5))heal(b,owner,2)}
  }
+ if(p.lord===6&&facTier(p)>=4)fields(p).filter(u=>sameFac(p,u)).forEach(u=>u.atk++);
  if(lt(p,2,7)){const a=fields(p).sort((x,y)=>x.hp-y.hp)[0];if(a){a.atk++;armor(a,1)}}
  if(lt(p,7,7)&&p.grave.length>=3&&(p.reinforceUsed||0)<2){p.reinforceUsed=(p.reinforceUsed||0)+1;draw(b,p,1)}
  eliteRetire(b,u,source,kind);for(const a of fields(p))eliteAllyRetire(b,a,u);
@@ -3548,7 +3557,7 @@ function legalSkills(b,u){
  return [u];
 }
 function canPay(p,id,sac=-1){
- return isUnit(id)&&p.hand.includes(id)&&p.summons<2&&(sac<0?p.mana>=CARDS[id].cost:CARDS[id].cost>=4&&p.board[sac]&&p.mana>=Math.max(0,CARDS[id].cost-sacDiscount(p)));
+ return isUnit(id)&&p.hand.includes(id)&&p.summons<summonCap(p)&&(sac<0?p.mana>=CARDS[id].cost:CARDS[id].cost>=4&&p.board[sac]&&p.mana>=Math.max(0,CARDS[id].cost-sacDiscount(p)));
 }
 function summon(b,id,pos,hidden=false,sac=-1){
  const p=b.p[b.side];
@@ -3787,6 +3796,7 @@ function cast(b,u,v){
   case 103:{hit(v,d+Math.min(3,p.grave.length));if(!v.hp)heal(b,u,3)}break;
   case 19:heal(b,p,3);draw(b,p);break;
  }
+ if(p.lord===3&&facTier(p)>=4)fields(p).filter(x=>x!==u&&sameFac(p,x)).forEach(x=>x.wait=Math.max(0,x.wait-1));
  if(first)inspire(b,p,'S',u);
  if(u.hp>0)eliteCast(b,u,v);
  if(u.hp>0&&has(u,39))heal(b,p,1);if(u.hp>0&&worn(p,u,32))armor(u,1);if(u.hp>0&&worn(p,u,37))heal(b,p,1);if(u.hp>0&&worn(p,u,38))heal(b,u,1);
@@ -3831,8 +3841,8 @@ function think(b){
  const hasTeamUlt=b.round>=3&&canLordPower(b,b.side)&&[0,2,6].includes(p.lord)&&readyUnits.length>=2;
  const hasDetonate=readyUnits.some(u=>canCast(u)&&[22,52,72,73].includes(actOf(u)));
  const hasIgniter=readyUnits.some(u=>canCast(u)&&[2,32,52,63,72,73,78,80,86].includes(actOf(u)));
- const canSummonMore=p.summons<2&&slots.length>0&&p.hand.some(id=>canPay(p,id));
- if(p.summons<2){
+ const canSummonMore=p.summons<summonCap(p)&&slots.length>0&&p.hand.some(id=>canPay(p,id));
+ if(p.summons<summonCap(p)){
   for(const id of p.hand){
    if(!isUnit(id))continue;
    const c=CARDS[id];
@@ -3886,7 +3896,7 @@ function think(b){
     case 27:s+=1+nearby(e,t).filter(x=>!x.hidden).length;break;
     case 28:s=2+Math.min(3,t.max-t.hp)+(t!==u&&t.wait&&t.ready?5:0);break;
     case 29:s=3+nearby(p,u).length*2;break;
-    case 30:s=p.summons<2&&slots.length&&p.hand.some(id=>isUnit(id)&&CARDS[id].cost>p.mana&&CARDS[id].cost<=p.mana+2)?9:1;break;
+    case 30:s=p.summons<summonCap(p)&&slots.length&&p.hand.some(id=>isUnit(id)&&CARDS[id].cost>p.mana&&CARDS[id].cost<=p.mana+2)?9:1;break;
     case 31:s=p.grave.length&&p.hand.length<8?6:1;break;
     case 32:s=3*n+(hasDetonate&&foes.some(x=>!x.burn)?5.5:0);break;
     case 33:s=u.hp*2<=u.max?7:4;break;
@@ -4383,7 +4393,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.7.2</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.8.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -4405,7 +4415,7 @@ function titleScreen(){
  '<nav class="titleMenu" aria-label="Menu chính">'+main+'<div class="titleRow">'+
  bt('restart',ic('reset')+'<span>Chơi lại</span>','','titleCard restart')+
  bt('settings',ic('settings')+'<span>Cài đặt</span>','','titleCard settings')+
- '</div><div class="titleVer">v4.7.2 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
+ '</div><div class="titleVer">v4.8.0 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
 }
 function home(){
  const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp);
@@ -6785,7 +6795,7 @@ function instruction(){
  if(B.round===1&&!fields(e).length)return 'Lượt đầu chưa thể đánh chủ công. Dùng thẻ hỗ trợ hoặc kết lượt.';
  if(B.round===1&&p.summons===0)return 'Chọn lá Tướng, Trang bị hoặc Mật kế trên tay để ra trận.';
  if(fields(p).some(u=>u.ready))return 'Chọn tướng viền xanh để đánh hoặc dùng chiến pháp.';
- if(p.summons<2&&free(B,p).length&&p.hand.some(id=>canPay(p,id)))return 'Bạn còn có thể triệu hồi thêm tướng.';
+ if(p.summons<summonCap(p)&&free(B,p).length&&p.hand.some(id=>canPay(p,id)))return 'Bạn còn có thể triệu hồi thêm tướng.';
  if(p.mana>=1&&fields(p).length&&p.hand.some(id=>isGear(id)&&fields(p).some(u=>canAttach(B,gearIdx(id),u.pos))))return 'Bạn có Trang bị trên tay có thể gắn cho tướng.';
  if(p.trap===null&&p.mana>=trapCost(p)&&p.hand.some(isTrap))return 'Bạn có Mật kế trên tay có thể úp trước khi kết lượt.';
  return 'Chọn Kết lượt để đối phương hành động.';
@@ -6797,7 +6807,7 @@ function duel(){
   let usable=false,shell='';
   if(isUnit(id)){
    const c=CARDS[id];
-   usable=p.summons<2&&(free(B,p).length&&p.mana>=c.cost||c.cost>=4&&p.mana>=Math.max(0,c.cost-sacDiscount(p))&&fields(p).length);
+   usable=p.summons<summonCap(p)&&(free(B,p).length&&p.mana>=c.cost||c.cost>=4&&p.mana>=Math.max(0,c.cost-sacDiscount(p))&&fields(p).length);
    shell=cardShell(id,(p.ranks&&p.ranks[id])||0,c.atk,c.hp,gearChip(p.gear,id),'',true);
   }else if(isGear(id)){
    const g=gearIdx(id);
@@ -6884,9 +6894,9 @@ function commandPanel(){
    '<div class="orderbuttons">'+bt('set:'+t,ok?(fee?'Úp kế · '+fee+' phù':'Úp kế (Free)'):p.trap!==null?'Đã có kế':'Thiếu phù','fan','gold',!ok)+bt('cancel','Đóng','close','btn')+'</div>'+square('cancel','close','Đóng lệnh')+'</section>';
  }
  const c=CARDS[id];
- const fee=c.cost,disc=sacDiscount(p),normal=free(B,p).length&&canPay(p,id),tribute=fee>=4&&fields(p).length&&p.mana>=Math.max(0,fee-disc)&&p.summons<2;
+ const fee=c.cost,disc=sacDiscount(p),normal=free(B,p).length&&canPay(p,id),tribute=fee>=4&&fields(p).length&&p.mana>=Math.max(0,fee-disc)&&p.summons<summonCap(p);
  const attackOK=u&&u.ready&&targets(B,0).length,spellOK=u&&legalSkills(B,u).length;
- const reason=!u?(p.summons>=2?'Đã gọi đủ 2 tướng.':!normal&&!tribute?(!free(B,p).length?'Không còn ô trống.':'Thiếu Hổ phù.'):!normal?'Có thể hiến tế để giảm '+disc+' phù.':'Triệu hồi để đánh ngay. Úp bài để mai phục.'):
+ const reason=!u?(p.summons>=summonCap(p)?'Đã gọi đủ tướng lượt này.':!normal&&!tribute?(!free(B,p).length?'Không còn ô trống.':'Thiếu Hổ phù.'):!normal?'Có thể hiến tế để giảm '+disc+' phù.':'Triệu hồi để đánh ngay. Úp bài để mai phục.'):
  !u.ready?(u.frozenTurn?'Đang bị khóa.':u.hidden?'Mai phục đến lượt sau.':'Đã hành động.'):u.only?'Chỉ được đánh thường.':u.wait?'Hồi chiêu '+u.wait+' lượt.':!spellOK?(c.act===11?'Cần ô trống và tướng ≤ 3 phù trong mộ.':c.act===17?'Cần đồng minh đã hành động.':'Chưa có mục tiêu hợp lệ.'):'';
  const hint=reason||(attackOK?'Đánh thường có thể bị phản đòn. Chiến pháp tránh phản đòn.':'Lượt đầu chưa thể đánh chủ công.');
  const pair=bondIndex.get(id);
@@ -6905,7 +6915,7 @@ function inspectUnit(u){
 }
 function inspectLord(p){
  const l=LORDS[p.lord];
- popup(l.name+' '+ftag(l.f),'<div class="avatar">'+face(p.lord)+words(l.skill,l.desc)+'</div><p>Chủ công · '+p.hp+'/'+p.max+' máu · '+p.armor+' giáp · Phản đòn 2</p><p class="info">'+(fields(p).length?'Được bảo vệ bởi '+fields(p).length+' tướng trên sân.':'Không còn tướng bảo vệ.')+'</p>');
+ popup(l.name+' '+ftag(l.f),'<div class="avatar">'+face(p.lord)+words(l.skill,l.desc)+words(FACTION_PASSIVE[l.id][0]+' · Mốc phe '+facCount(p)+'/5',FACTION_PASSIVE[l.id][1])+'</div><p>Chủ công · '+p.hp+'/'+p.max+' máu · '+p.armor+' giáp · Phản đòn 2</p><p class="info">'+(fields(p).length?'Được bảo vệ bởi '+fields(p).length+' tướng trên sân.':'Không còn tướng bảo vệ.')+'</p>');
 }
 function highlight(kind,pos){
  const u=B.p[0].board[pos];
@@ -7262,7 +7272,7 @@ function parseSave(raw,repair=false){
   }
   for(let i=0;i<2;i++){
    const p=b.p[i];if(p.gear===undefined)p.gear=noGear();if(!validGear(p.gear,p.lord>>1))return null;
-   if(!arr(p.tree,3)||!p.tree.every(n=>num(n,6))||sum(p.tree)>12||!num(p.lv,13,1)||!num(p.cap,10)||!num(p.fatigue)||(p.relic!==undefined&&(!Array.isArray(p.relic)||p.relic.some(x=>!num(x,5))))||p.f!==i||!num(p.lord,7)||!arr(p.board,5)||!cardIds(p.deck)||!ids(p.grave)||!cardIds(p.hand)||p.hand.length>8||!arr(p.tree,3)||(p.relic!==undefined&&!ids(p.relic))||!num(p.mana,10)||!num(p.max,65,1)||!num(p.hp,p.max)||!num(p.armor,12)||!num(p.summons,2)||!(p.trap===null||num(p.trap,TRAPS.length-1)))return null;
+   if(!arr(p.tree,3)||!p.tree.every(n=>num(n,6))||sum(p.tree)>12||!num(p.lv,13,1)||!num(p.cap,10)||!num(p.fatigue)||(p.relic!==undefined&&(!Array.isArray(p.relic)||p.relic.some(x=>!num(x,5))))||p.f!==i||!num(p.lord,7)||!arr(p.board,5)||!cardIds(p.deck)||!ids(p.grave)||!cardIds(p.hand)||p.hand.length>8||!arr(p.tree,3)||(p.relic!==undefined&&!ids(p.relic))||!num(p.mana,10)||!num(p.max,65,1)||!num(p.hp,p.max)||!num(p.armor,12)||!num(p.summons,5)||!(p.trap===null||num(p.trap,TRAPS.length-1)))return null;
    const all=[...p.hand,...p.grave,...p.deck];
    for(const [slot,u] of p.board.entries())if(u){if(!u.elite||typeof u.elite!=='object')u.elite={};if(u.lead===undefined)u.lead=u.born===1&&slot===2&&b.round===1;if(typeof u.lead!=='boolean')return null;
     if(u.wait==null||!Number.isSafeInteger(u.wait))u.wait=0;
@@ -7345,7 +7355,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.7.2 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.8.0 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -7369,7 +7379,7 @@ function reviewLord(i){
  popup('Hồ sơ chủ công · '+(i+1)+'/8',
  '<div class="lordBio">'+face(i)+'<div><b>'+l.name+'</b><small>'+FACTIONS[l.f]+' · '+l.title+'</small><p>'+l.slogan+'</p></div></div>'+
  '<p class="info">Độ khó khởi đầu gợi ý: <b>'+['Khó','Rất khó · cần mật kế','Trung bình','Trung bình','Trung bình','Dễ · hợp người mới','Khó','Trung bình'][i]+'</b></p>'+
- '<div class="ability"><b>Nội tại · '+l.skill+'</b><p>'+l.desc+'</p><b>Hiệu lệnh · '+power[0]+'</b><p>'+power[1]+'</p></div>'+
+ '<div class="ability"><b>Nội tại · '+l.skill+'</b><p>'+l.desc+'</p><b>Nội tại phe · '+FACTION_PASSIVE[l.id][0]+'</b><p>'+FACTION_PASSIVE[l.id][1]+'</p><b>Hiệu lệnh · '+power[0]+'</b><p>'+power[1]+'</p></div>'+
  '<details><summary>Thiên phú · 3 nhánh</summary>'+lordTree(i).map(([n,k,nodes])=>'<h3>'+n+'</h3>'+nodes.map(([s,d])=>'<p><strong>'+s+'</strong> · '+d+'</p>').join('')).join('')+'</details>'+
  '<div class="lordNav">'+bt('lord:'+((i+7)%8),'‹','','btn',false,'Chủ công trước')+(P.lordLocked?bt('close','Đóng hồ sơ'):bt('chooseLord:'+i,'Chọn '+l.name,'','gold'))+bt('lord:'+((i+1)%8),'›','','btn',false,'Chủ công tiếp theo')+'</div><small>'+(P.lordLocked?'Đã khóa '+LORDS[P.lord].name+' · Chỉ xem hồ sơ':'Đang xem thử · Chưa khóa lựa chọn')+'</small>','lordReview')
 }
