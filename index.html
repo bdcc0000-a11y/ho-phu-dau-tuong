@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1a">
 <link rel="icon" href="data:,">
-<title>Hổ Phù v4.8.0 · Đấu Tướng Tam Quốc</title>
+<title>Hổ Phù v4.8.1 · Đấu Tướng Tam Quốc</title>
 <style>:root{--scenery:url('./assets/img/scenery.webp');--lord0:url('./assets/img/lord0.webp');--d0:url('./assets/img/d0.webp');--lord1:url('./assets/img/lord1.webp');--d1:url('./assets/img/d1.webp');--lord2:url('./assets/img/lord2.webp');--d2:url('./assets/img/d2.webp');--lord3:url('./assets/img/lord3.webp');--d3:url('./assets/img/d3.webp');--lord4:url('./assets/img/lord4.webp');--d4:url('./assets/img/d4.webp');--lord5:url('./assets/img/lord5.webp');--d5:url('./assets/img/d5.webp');--lord6:url('./assets/img/lord6.webp');--d6:url('./assets/img/d6.webp');--lord7:url('./assets/img/lord7.webp');--d7:url('./assets/img/d7.webp');}
 :root{color-scheme:dark;--sans:"Inter",Arial,sans-serif;--ink:#08101b;--gold:#efca85;--gold2:#b48845;--pale:#fff1d2;--muted:#b8c3d0;--line:1px solid #af8f515f;--serif:"Lora",Georgia,serif;--aqua:#8ee1cf;--rose:#ff9a86;--header:clamp(66px,8.4vh,88px)}
 *{box-sizing:border-box}
@@ -4393,7 +4393,7 @@ function chime(type='tap'){
 }
 function header(){
  const inBattle=page==='duel',h=current(),pts=lordLevel(h.xp)-1-sum(ranks(h));
- $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.8.0</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
+ $('top').innerHTML=bt(inBattle?'pause':'home',emblem+'<span>HỔ PHÙ<small>ĐẤU TƯỚNG · v4.8.1</small></span>'+(inBattle?'<span class="pauseGlyph">'+ic('pause')+'</span><span class="pauseSymbol">Ⅱ  Tạm dừng</span>':''),'','brand',false,inBattle?'Tạm dừng':'Hổ Phù')+
  (inBattle?'<div class="battleName">'+ic('flag')+(B.mode==='story'?'Ch.'+(stageOf(B.stage).ch+1)+'-'+(stageOf(B.stage).idx+1)+' · '+stageOf(B.stage).name+(stageRulePill(B.stage)?bt('battleinfo',stageRulePill(B.stage),'','rulePill'+(stageOf(B.stage).boss?' bossPill':''),false,'Xem luật ải'):''):B.mode==='lab'?'Diễn võ · Bậc '+(B.training??3):'Đấu tự do')+'</div>':
  (page==='home'?'':'<nav>'+[['home','Chủ công','crown'],['deck','Bộ bài','cards'],['tree','Thiên phú','tree'],['journey','10 Chương','map']].map(([a,t,k])=>bt(a,t+(a==='tree'&&pts?'<em>'+pts+'</em>':''),k,'nav'+(page===a?' active':''))).join('')+'</nav>'))+
  '<div class="utilities">'+(inBattle?square('log','scroll','Chiến báo'):bt('gems','<b>'+(P.gems||[0,0,0]).join('·')+'</b>','medal','currency',false,'Kho bảo vật I · II · III'))+
@@ -4415,7 +4415,7 @@ function titleScreen(){
  '<nav class="titleMenu" aria-label="Menu chính">'+main+'<div class="titleRow">'+
  bt('restart',ic('reset')+'<span>Chơi lại</span>','','titleCard restart')+
  bt('settings',ic('settings')+'<span>Cài đặt</span>','','titleCard settings')+
- '</div><div class="titleVer">v4.8.0 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
+ '</div><div class="titleVer">v4.8.1 · 220 THẺ · 10 CHƯƠNG</div></nav></section>';
 }
 function home(){
  const l=LORDS[P.lord],h=current(),lv=lordLevel(h.xp);
@@ -4434,7 +4434,7 @@ function home(){
  '<div class="lordCircles" aria-label="Chủ công">'+LORDS.map(x=>bt('lord:'+x.id,face(x.id)+'<span>'+x.name+'</span>','','lc'+(P.lordLocked&&P.lord===x.id?' chosen':''),false,x.name)).join('')+'</div>'+
  '<nav class="homeBar">'+
  bt('deck',ic('cards')+'<span>Bộ bài</span>','','hb')+
- bt('folio:0',ic('scroll')+'<span>Đồ giám</span>','','hb')+
+ bt('folio:5',ic('scroll')+'<span>Danh tướng</span>','','hb')+
  bt('tree',ic('tree')+'<span>Thiên phú</span>'+((lv-1-sum(ranks(h)))>0?'<em>'+(lv-1-sum(ranks(h)))+'</em>':''),'','hb')+
  bt('other',ic('book')+'<span>Khác</span>','','hb')+
  bt('fight',ic('sword')+'<span>'+(B?'TIẾP TỤC':'CHIẾN NGAY')+'</span>','','fightNow')+
@@ -4577,8 +4577,8 @@ function bondInfo(id,inMatch,side){
 function bondGuide(){
  return '<h3>Hợp kích danh tướng</h3><p>Đặt hai tướng cùng cặp sát nhau và lật ngửa. Tia vàng nối hai lá khi cả hai được +1 Công lúc đánh thường và phản đòn. Tách cặp sẽ mất thưởng. Chiến pháp giữ nguyên sức mạnh.</p>'+FACTIONS.map((f,k)=>'<details class="kinList"><summary>'+f+' · 8 cặp</summary>'+BONDS.filter(([a])=>CARDS[a].f===k).map(([a,z,n])=>'<p><b>'+n+'</b><br>'+CARDS[a].name+' & '+CARDS[z].name+'</p>').join('')+'</details>').join('');
 }
-function details(id,inMatch=false,side=0){
- if(!inMatch&&!ownsCard(P,id))return popup('Chưa sở hữu','<p>Thẻ này chưa sở hữu nên không hiện trong mục Bộ bài. Thắng trận có tỷ lệ nhận thêm thẻ mới.</p><div class="center">'+bt('close','Đóng','','gold')+'</div>');
+function details(id,inMatch=false,side=0,viewAll=false){
+ if(!inMatch&&!viewAll&&!ownsCard(P,id))return popup('Chưa sở hữu','<p>Thẻ này chưa sở hữu nên không hiện trong mục Bộ bài. Thắng trận có tỷ lệ nhận thêm thẻ mới.</p><div class="center">'+bt('close','Đóng','','gold')+'</div>');
  const deck=playerDeck(P),picked=deck.includes(id),cnt=deckCounts(deck);
  if(isGear(id)){
   const g=gearIdx(id),tp=gearTypes[Math.floor(g/10)];
@@ -4596,14 +4596,14 @@ function details(id,inMatch=false,side=0){
  }
  const c=CARDS[id],rank=inMatch?((B.p[side].ranks&&B.p[side].ranks[id])||0):rankStamp(id);
  const gems=P.gems||[0,0,0];
- const upgradeHtml=inMatch?'':'<div class="gemBox"><div class="gemSlots">'+[1,2,3].map(t=>{
+ const upgradeHtml=(inMatch||viewAll)?'':'<div class="gemBox"><div class="gemSlots">'+[1,2,3].map(t=>{
    const done=rank>=t,can=rank===t-1&&gems[t-1]>0;
    const label=done?'✓ Đã mở':can?'Mở nội tại '+(t+1):rank<t-1?'🔒 Mở bậc trước':'Thiếu bảo vật';
    return '<div class="gemSlot '+(done?'done':can?'':'locked')+'"><img src="./assets/img/gem'+(t-1)+'.webp" alt="'+GEM_NAMES[t-1]+'"><div class="gemHave">'+GEM_NAMES[t-1].split(' (')[0]+' ×'+gems[t-1]+'</div>'+bt('upgrade:'+id+':'+t,label,'','btn',!can)+'</div>';
  }).join('')+'</div>'+(rank?'<div class="center" style="margin-top:8px">'+bt('recall:'+id,'Thu hồi bảo vật đã nâng','reset','btn')+'</div>':'')+'</div>';
  popup(c.name+' '+ftag(c.f)+rarityTag(id),'<div class="detailwrap"><div class="cardleft">'+cardShell(id,rank,c.atk,c.hp)+'<div>'+ROLE[c.role]+' · Độ hiếm '+rarityOf(id)+(rank?' · Bậc '+rank+' '+rankStars(rank):' · Chưa nâng bậc')+'</div>'+
  bt('demo:'+id+':'+(inMatch?side+1:0),'Xem chiêu','bolt','btn testSkill')+'</div><div class="traits">'+(inMatch?gearInfo(B.p[side].gear,id):'')+bondInfo(id,inMatch,side)+skillLines(c,rank)+'</div></div>'+upgradeHtml+
- (inMatch?'':'<div class="center">'+
+ ((inMatch||viewAll)?'<div class="center">'+bt('folio:5','Về Danh tướng lục','book','gold')+'</div>':'<div class="center">'+
  bt('toggleCard:'+id,picked?'Bỏ khỏi bộ bài':deck.length>=DECK_SIZE?'Đổi vào bộ bài':'Thêm vào bộ bài',picked?'minus':'plus','gold')+'</div>'),'detail',true);
 }
 function replaceMenu(id){
@@ -4721,11 +4721,11 @@ const _plateImgs=[];function preloadCardArt(){if(_plateImgs.length)return;for(le
 const gearPic=artTile,planPic=i=>artTile(40+i);
 let lastFolio=0;
 function folio(k=0,scroll=0){
- if(!Number.isInteger(k)||k<0||k>4)k=0;
- const labels=['Mật kế','Vũ khí','Giáp','Ngựa','Ngọc'];
- const ids=k===0?TRAPS.map((_,i)=>200+i):Array.from({length:10},(_,i)=>160+(k-1)*10+i);
+ if(!Number.isInteger(k)||k<0||k>5)k=5;
+ const labels=['Mật kế','Vũ khí','Giáp','Ngựa','Ngọc','Danh tướng'];
+ const ids=k===5?Array.from({length:160},(_,i)=>i):k===0?TRAPS.map((_,i)=>200+i):Array.from({length:10},(_,i)=>160+(k-1)*10+i);
  lastFolio=k;
- popup('Đồ giám · '+ids.length+' '+labels[k].toLowerCase(),'<div class="fTabs">'+labels.map((n,i)=>bt('folio:'+i,n,'','tab '+(i===k?'on':''))).join('')+'</div><p class="fNote">Chạm để xem · ✓ Đã sở hữu</p><div class="fGrid">'+ids.map(id=>thumbId(id,'study:'+id,ownsCard(P,id)?'<span class="checked">'+ic('check')+'</span>':'')).join('')+'</div>','folio',true);
+ popup((k===5?'Danh tướng lục · 160 tướng · Đã có '+ids.filter(id=>ownsCard(P,id)).length+'/160':'Đồ giám · '+ids.length+' '+labels[k].toLowerCase()),'<div class="fTabs">'+labels.map((n,i)=>bt('folio:'+i,n,'','tab '+(i===k?'on':''))).join('')+'</div><p class="fNote">Chạm để xem · ✓ Đã sở hữu</p><div class="fGrid">'+ids.map(id=>thumbId(id,(k===5?'view:':'study:')+id,ownsCard(P,id)?'<span class="checked">'+ic('check')+'</span>':'')).join('')+'</div>','folio',true);
  $('window').scrollTop=scroll
 }
 let folioY=0;
@@ -7355,7 +7355,7 @@ function settings(){
  '<div class="center">'+bt('export','Xuất bản lưu','scroll')+bt('import','Nhập bản lưu','book')+'<input type="file" id="savefile" accept=".json,application/json" hidden></div>'+
  '<h3>Chủ công</h3><p>'+(P.lordLocked?'Đã chốt <b>'+LORDS[P.lord].name+'</b>, không đổi được nữa. Muốn chọn chủ công khác và nhận gói ngẫu nhiên mới, hãy chơi lại từ đầu (xóa toàn bộ tiến trình, thẻ và bộ bài).':'Chưa chốt chủ công. Về sảnh chạm chọn một chủ công để chốt và nhận gói khởi đầu ngẫu nhiên 30 tướng cả 4 phe + 2 trang bị + 2 mật kế.')+'</p>'+
  '<div class="center">'+bt('restart','Chơi lại từ đầu','reset')+'</div>'+
- '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.8.0 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
+ '<p><small>'+P.wins+' trận thắng / '+P.plays+' trận tính thưởng · Hổ Phù Đấu Tướng v4.8.1 · WebGL VFX + Flipbook 16 khung · VFX SSR Cinema · Tiếng hiệu ứng ghi thật, nhạc nền tổng hợp · 20 mật kế · 64 tướng chiêu độc quyền · bậc SSR · Bộ Bài Nhất Thể 30 Lá (Tướng · Trang Bị · Mật Kế)</small></p>'+
  (page==='duel'?buttonRow('pause','flag','Tạm dừng','Về sảnh hoặc nhận thua.'):''));
 }
 function download(){
@@ -7484,6 +7484,7 @@ function action(cmd){
  if(a==='reel')return previewSkill(i>=40?CARDS[((i-40)>>4)*40+((i-40)%16)].id:warCard(i).id,0,true);
  if(a==='demo')return previewSkill(i,j);
  if(a==='detail')return details(i);
+ if(a==='view')return details(i,false,0,true);
  if(a==='upgrade'){
   if(!ownsCard(P,i))return toast('Tướng chưa sở hữu, không thể nâng bậc.');
   if(upgradeCard(P,i,j)){save();refreshCollection();details(i);chime('win');toast(CARDS[i].name+' · Đã mở nội tại '+j+' '+rankStars(j))}else{
