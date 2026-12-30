@@ -1,6 +1,6 @@
-# Hổ Phù · Đấu Tướng Tam Quốc (v4.8.5 — GitHub Pages Edition)
+# Hổ Phù · Đấu Tướng Tam Quốc (v4.8.6 — GitHub Pages Edition)
 
-## v4.8.5 — Thiên phú buff riêng phe của Chủ công
+## v4.8.6 — Thiên phú buff riêng phe của Chủ công
 
 - Mỗi Chủ công đổi 2–3 kỹ năng thiên phú bậc cao thành buff riêng cho tướng cùng phe của mình: Tào Tháo/Tư Mã Ý buff tướng phe Ngụy, Lưu Bị/Gia Cát Lượng buff tướng phe Thục, Tôn Quyền/Tôn Sách buff tướng phe Ngô, Đổng Trác/Viên Thiệu buff tướng phe Quần hùng. Cộng kỹ năng vốn đã buff phe, mỗi Chủ công có 3–4 kỹ năng buff phe mình (giáp, hồi máu, giảm hồi chiêu, hết bỏng/đóng băng, tăng máu tối đa), mô tả ghi rõ "tướng phe X".
 - Bộ bài trộn phe không bị phạt chỉ số: tướng phe khác giữ nguyên, chỉ không nhận phần buff phe. Save cũ giữ nguyên điểm/bậc đã học, chỉ nội dung kỹ năng đổi. AI địch hưởng buff phe mình tương tự khi thiên phú đủ bậc.
